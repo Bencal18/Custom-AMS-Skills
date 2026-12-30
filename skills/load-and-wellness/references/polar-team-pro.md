@@ -212,5 +212,4 @@ These sources support the facts in this file:
 - Polar, "Polar Running Power" white paper (2018-07-17): <https://polar.com/img/static/whitepapers/pdf/polar-running-power-white-paper.pdf>, accessed 2026-10-02.
 - Polar, "Heart Rate Zones" guide: <https://www.polar.com/en/guide/heart-rate-zones>, accessed 2026-10-02.
 - Polar, "How many players can there be on a team?": <https://support.polar.com/en/support/how_many_players_can_there_be_on_a_team>, accessed 2026-10-02.
-- Polar, "Expert Insights: How TPS Turku Use Polar Team Pro to Develop Young Players" (sensor sampling rates): <https://www.polar.com/blog/tps-turku-use-polar-team-pro/>, accessed 2026-10-02.
 - Falk Neto et al., Edwards and Banister TRIMP definitions, Frontiers in Physiology, 2020: <https://pmc.ncbi.nlm.nih.gov/articles/PMC7435063/>, accessed 2026-10-02.

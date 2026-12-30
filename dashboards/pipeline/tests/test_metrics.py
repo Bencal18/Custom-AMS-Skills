@@ -201,6 +201,162 @@ def test_week_with_no_data_has_no_total():
     assert np.isnan(w.srpe_week_au) and w.week_label == "No data, 0 of 7 days"
 
 
+def make_games(n_earlier, chosen, earlier=None):
+    """Game values for one athlete: earlier games one week apart, then the chosen game. Each value fills every measure."""
+    vals = list(earlier or [70.0, 90.0] * (n_earlier // 2) + [80.0] * (n_earlier % 2)) + [chosen]
+    v = pd.DataFrame({"athlete_id": "A1", "date": pd.date_range("2026-08-22", periods=len(vals), freq="7D"),
+                      "played": "yes", "game_number": range(len(vals))})
+    v["session_id"] = [f"S{i}" for i in v.game_number]
+    v["game_label"] = v.date.dt.strftime("%Y-%m-%d")
+    for key, _, _ in bm.GAME_MEASURES:
+        v[key], v[f"{key}_missing"] = vals, ""
+    return v
+
+
+def last_game(values, season_start="2026-08-22"):
+    return bm.game_report(values, season_start).sort_values("date").iloc[-1]
+
+
+def test_usual_game_leaves_out_the_chosen_game_and_matches_the_band_by_hand():
+    r = last_game(make_games(10, 100.0))
+    # Ten earlier games: five of 70 and five of 90. Mean 80, SD sqrt(1000 / 9) = 10.5409.
+    assert r.hsr_m_usual == 80.0 and r.hsr_m_n == 10
+    assert r.hsr_m_pct_of_usual == pytest.approx(125.0)
+    # t(0.975, 9) = 2.262157, so the band is 2.262157 x 10.5409 x sqrt(1.1) = 25.009.
+    assert r.hsr_m_band_low == pytest.approx(54.991, abs=0.001)
+    assert r.hsr_m_band_high == pytest.approx(105.009, abs=0.001)
+    assert r.hsr_m_state == "Within usual variation" == r.state_label
+    assert r.hsr_m_cell == "100 (125% of 80, n 10)"
+    assert last_game(make_games(10, 105.1)).hsr_m_state == "Outside usual variation"
+    assert last_game(make_games(10, 54.9)).hsr_m_state == "Outside usual variation"
+
+
+def test_game_band_matches_the_worked_example():
+    # The made-up high-intensity distances in docs/calculations.md, "In-game load and game report values".
+    earlier = [1390, 1710, 1525, 1560, 1740, 1450, 1615, 1330, 1805, 1475]
+    c = bm.compare_with_usual(1890, earlier)
+    assert c["usual"] == 1560 and round(c["pct_of_usual"], 1) == 121.2
+    assert (round(c["band_low"]), round(c["band_high"])) == (1189, 1931)
+    assert c["state"] == "Within usual variation"
+
+
+def test_nine_earlier_games_give_no_band():
+    r = last_game(make_games(9, 500.0))
+    assert r.hsr_m_n == 9 and r.hsr_m_usual == 80.0
+    assert np.isnan(r.hsr_m_band_low) and np.isnan(r.hsr_m_band_high)
+    assert r.hsr_m_state == "Fewer than 10 earlier games"
+    assert last_game(make_games(10, 500.0)).hsr_m_state == "Outside usual variation"
+
+
+def test_missing_earlier_values_and_games_before_the_season_do_not_count():
+    r = last_game(make_games(3, 60.0, earlier=[100.0, np.nan, 50.0]))
+    assert r.hsr_m_n == 2 and r.hsr_m_usual == 75.0
+    r = last_game(make_games(3, 60.0, earlier=[100.0, np.nan, 50.0]), season_start="2026-08-29")
+    assert r.hsr_m_n == 1 and r.hsr_m_usual == 50.0
+    first = bm.game_report(make_games(3, 60.0), "2026-08-22").iloc[0]
+    assert first.hsr_m_n == 0 and np.isnan(first.hsr_m_usual)
+    assert first.hsr_m_cell == "70 (no earlier games)"
+
+
+def test_zero_usual_gives_no_percentage():
+    r = last_game(make_games(10, 12.0, earlier=[0.0] * 10))
+    assert r.hsr_m_usual == 0 and np.isnan(r.hsr_m_pct_of_usual)
+    assert r.hsr_m_cell == "12 (usual is 0, n 10)"
+
+
+def test_state_label_names_the_exceptions():
+    v = make_games(10, 80.0)
+    v.loc[10, "top_speed_m_s"] = 200.0
+    assert last_game(v).state_label == "Outside usual variation: top speed. Within usual variation: the rest."
+
+
+GAME_SESSIONS = pd.DataFrame([
+    {"session_id": "none", "session_date": "NA", "start_time_local": "NA", "session_type": "none"},
+    {"session_id": "S1", "session_date": "2026-09-05", "start_time_local": "19:00", "session_type": "match"},
+    {"session_id": "S2", "session_date": "2026-09-06", "start_time_local": "15:30", "session_type": "practice"}])
+
+
+def one_game(rows_by_athlete):
+    """The report for one game. Each athlete maps to a list of (measure, value, status)."""
+    measures = pd.DataFrame([
+        {"athlete_id": aid, "measure_date": "2026-09-05", "session_id": "S1", "measure_name": n, "value": v, "status": s}
+        for aid, items in rows_by_athlete.items() for n, v, s in items],
+        columns=["athlete_id", "measure_date", "session_id", "measure_name", "value", "status"])
+    roster = pd.DataFrame({"athlete_id": list(rows_by_athlete), "date": pd.Timestamp("2026-09-05")})
+    report = bm.game_report(bm.game_values(measures, GAME_SESSIONS, roster), "2026-08-22")
+    return report.set_index("athlete_id"), bm.game_summary(report)
+
+
+FULL_GAME = [("session_duration", "80", "ok"), ("hsr_distance", "800", "ok"), ("top_speed", "8.5", "ok"),
+             ("session_rpe_cr10", "7", "ok")]
+
+
+def test_did_not_play_is_never_zero():
+    r, s = one_game({"A1": FULL_GAME, "A2": [], "A3": [("session_duration", "0", "ok"), ("hsr_distance", "150", "ok")]})
+    expected = {"A2": ("not in file", "Not in the file"), "A3": ("no", "Did not play")}  # No row at all, and 0 minutes
+    assert r.loc["A1", "hsr_m_per_min"] == 10.0 and r.loc["A1", "srpe_load_au"] == 560
+    for aid, (played, wording) in expected.items():
+        assert r.loc[aid, "played"] == played and r.loc[aid, "state_label"] == wording
+        for key, _, _ in bm.GAME_MEASURES:
+            assert np.isnan(r.loc[aid, key])
+            assert r.loc[aid, f"{key}_cell"] == r.loc[aid, f"{key}_state"] == wording
+    assert s.summary_label.iloc[0] == "Game on 2026-09-05. Players with all 5 values: 1 of 1 who played. Players not in the file: 1."
+
+
+def test_zero_minutes_is_not_a_session():
+    m = pd.DataFrame({"athlete_id": ["A1", "A2"], "measure_date": "2026-09-05", "session_id": "S1",
+                      "measure_name": "session_duration", "value": ["0", "80"], "status": "ok"})
+    loads = bm.session_loads(m)
+    assert list(loads.athlete_id) == ["A2"] and np.isnan(loads.srpe_load_au.iloc[0])  # A2 has no rating
+
+
+def test_summary_counts_results_outside_the_band():
+    report = pd.DataFrame({"date": pd.Timestamp("2026-09-05"), "session_id": "S1", "game_label": "2026-09-05",
+                           "athlete_id": ["A1", "A2"], "played": "yes"})
+    for key, _, _ in bm.GAME_MEASURES:
+        report[key], report[f"{key}_state"] = 1.0, "Within usual variation"
+    report.loc[0, "hsr_m_state"] = "Outside usual variation"
+    s = bm.game_summary(report).iloc[0]
+    assert (s.results_with_band, s.results_outside, s.outside_expected_by_chance) == (10, 1, 0.5)
+    assert s.summary_label.endswith("Results outside usual variation: 1 of 10, about 0.5 expected by chance.")
+
+
+def test_device_failure_is_missing_with_the_reason():
+    failed = [x if x[0] != "hsr_distance" else ("hsr_distance", "NA", "device_failure") for x in FULL_GAME]
+    no_rating = [x for x in FULL_GAME if x[0] != "session_rpe_cr10"]
+    r, s = one_game({"A1": failed, "A2": no_rating, "A3": FULL_GAME})
+    for key in ("hsr_m", "hsr_m_per_min"):
+        assert np.isnan(r.loc["A1", key]) and r.loc["A1", f"{key}_state"] == "No data"
+        assert r.loc["A1", f"{key}_cell"] == "No data: device failure"
+    assert r.loc["A1", "top_speed_m_s"] == 8.5
+    assert r.loc["A2", "srpe_load_au_cell"] == "No data: not recorded"
+    assert (s.players_played.iloc[0], s.players_with_data.iloc[0]) == (3, 1)
+
+
+def test_failed_minutes_are_missing_not_did_not_play():
+    r, _ = one_game({"A1": [("session_duration", "NA", "not_recorded")] + FULL_GAME[1:]})
+    assert r.loc["A1", "played"] == "yes" and r.loc["A1", "hsr_m"] == 800
+    assert r.loc["A1", "hsr_m_per_min_cell"] == "No data: minutes not recorded"
+
+
+def test_no_games_gives_empty_tables():
+    none = GAME_SESSIONS[GAME_SESSIONS.session_type != "match"]
+    measures = pd.DataFrame(columns=["athlete_id", "measure_date", "session_id", "measure_name", "value", "status"])
+    roster = pd.DataFrame({"athlete_id": ["A1"], "date": pd.to_datetime(["2026-09-05"])})
+    report = bm.game_report(bm.game_values(measures, none, roster), "2026-08-22")
+    assert report.empty and bm.game_summary(report).empty
+
+
+def test_sample_game_report_matches_the_sample_measures():
+    m = pd.read_csv(ROOT / "data" / "sample" / "measures.csv", dtype=str, keep_default_na=False)
+    g = pd.read_csv(ROOT / "data" / "metrics" / "game_report.csv")
+    assert not g.duplicated(["athlete_id", "session_id"]).any()
+    speed = m[(m.measure_name == "top_speed") & (m.athlete_id == "A0001")].sort_values("measure_date").value.astype(float)
+    last = g[g.athlete_id == "A0001"].iloc[-1]
+    assert last.top_speed_m_s == speed.iloc[-1]
+    assert last.top_speed_m_s_usual == pytest.approx(speed.iloc[:-1].mean(), abs=1e-4)
+
+
 def make_tests():
     """Three athletes, mean of 1 trial each day for simplicity. Baseline 2026-07-07 to 2026-07-21."""
     rows = []

@@ -77,7 +77,7 @@ The table counts what this page covers for each product. "Listed by the vendor" 
 | Vector Core, live (Vector app) | 13 rows ([Vector App Parameter Definitions](https://core.catapultsports.com/hc/en-us/articles/7209931599887-Catapult-Vector-App-Parameter-Definitions)); the launch post says 11 live metrics ([Vector Core launch](https://www.catapult.com/blog/vector-core-load-management-simplified)) | 13 | |
 | Vector 7, Bluetooth live (Vector app and watch) | 12 rows ([Vector 7 Bluetooth Live Parameters](https://support.catapultsports.com/hc/en-us/articles/14824357639311-Catapult-Vector-App-Bluetooth-Live-Parameters-VECTOR-7)) | 12 | Bands 1 to 8 counted as one row, as Catapult lists them |
 | Vector Live app, custom parameters | 19 named outputs in three groups: velocity, Player Load, and heart rate ([Custom Parameters in the Vector Live App](https://support.catapultsports.com/hc/en-us/articles/15764414194703-How-to-Create-Custom-Parameters-in-the-Vector-Live-App)) | 19 | Covered in three blocks |
-| Vector Pro and Plus with OpenField Console and Cloud | Full list Not published (sign-in) | 40 further blocks beyond the Vector Core lists, plus 117 sport-specific table rows | See [Pages not publicly readable](#pages-not-publicly-readable) |
+| Vector Pro and Plus with OpenField Console and Cloud | Full list Not published (sign-in) | 40 further blocks beyond the Vector Core lists, plus 113 sport-specific table rows | See [Pages not publicly readable](#pages-not-publicly-readable) |
 | Connect API | 20 sensor stream field names (19 on the Sensor Data page plus `pli` on the endpoint page), 2 effort types, 28 event types ([Connect API: Events Data](https://docs.connect.catapultsports.com/reference/events-data), [Connect API: Sensor Data](https://docs.connect.catapultsports.com/reference/sensor-data-10hz), [Connect API: Efforts Data](https://docs.connect.catapultsports.com/reference/efforts-data)) | All 20 field names (18 table rows: `lat` and `long` share a row, `id` is in a note), 2 effort types, 28 event types | Account parameter list needs a token |
 | Catapult One | 12 in the coach guide plus `Power` in the player guide ([Catapult One Complete Metrics Guide](https://onesupport.catapultsports.com/hc/en-us/articles/7443807365775-Catapult-One-Complete-Metrics-Guide-for-Coaches), [Catapult One Players Metrics Explanation](https://onesupport.catapultsports.com/hc/en-us/articles/7443807410447-Catapult-One-Players-Metrics-Explanation)) | 13 | |
 | Perch | No single public list; full export list on unreadable pages | 16 metric blocks plus 11 aggregate and export rows | See [Perch](#perch-weight-room-velocity-based-training) |
@@ -97,7 +97,7 @@ Metric blocks by area:
 | Jumps | 5 | |
 | Intervals and repeated efforts | 7 | |
 | Running symmetry | 4 | |
-| Sport-specific (basketball, tennis, rugby union, rugby league, football, ice hockey, American football, baseball, cricket) | 0 | 117 |
+| Sport-specific (basketball, tennis, rugby union, rugby league, football, ice hockey, American football, baseball, cricket) | 0 | 113 |
 | Connect API exports | 0 | 18 sensor field rows |
 | Perch | 16 | 11 |
 | **Total** | **111** | |
@@ -1008,7 +1008,7 @@ The fields for this metric are:
 - **Inputs:** Tri-axial accelerometer. On the X7, 400 Hz smoothed to 100 Hz ([What is Player Load? (Vector Core)](https://core.catapultsports.com/hc/en-us/articles/7209578939151-What-is-Player-Load)).
 - **Units:** Arbitrary units (AU) ([What is Player Load? (Vector Core)](https://core.catapultsports.com/hc/en-us/articles/7209578939151-What-is-Player-Load)). The acceleration unit inside the formula (g or m/s²) is Not published on the Catapult page. The worked example assumes g.
 - **Variants:** `Player Load Per Minute`, instantaneous Player Load, `PlayerLoad 2D`, Player Load bands, Maximum Intensity Player Load intervals, Catapult One `Player Load`.
-- **Comparison with standard methods or other vendors:** Standard methods: Catapult says the formula was developed at the Australian Institute of Sport for rugby union and cites three supporting papers ([What is Player Load? (Vector Core)](https://core.catapultsports.com/hc/en-us/articles/7209578939151-What-is-Player-Load)). The three papers are: [Scott et al. 2013](https://doi.org/10.1123/ijspp.8.2.195), [Colby et al. 2014](https://doi.org/10.1519/JSC.0000000000000362), [Barron et al. 2014](https://doi.org/10.1080/24748668.2014.11868754). A reliability study on Catapult MinimaxX devices reported within-device and between-device CVs near 1% in the lab and 1.9% between devices in matches ([Boyd et al. 2011](https://doi.org/10.1123/ijspp.6.3.311)). Other vendors: Kinexon `Accumulated Acceleration Load` is described as a volume metric based on a three-dimensional IMU acceleration pattern ([Kinexon: three player metrics](https://kinexon-sports.com/blog/data-analytics-in-sports/)). Kinexon does not publish its formula, so you cannot convert between the two.
+- **Comparison with standard methods or other vendors:** Standard methods: Catapult says the formula was developed for rugby union and cites three supporting papers ([What is Player Load? (Vector Core)](https://core.catapultsports.com/hc/en-us/articles/7209578939151-What-is-Player-Load)). The three papers are: [Scott et al. 2013](https://doi.org/10.1123/ijspp.8.2.195), [Colby et al. 2014](https://doi.org/10.1519/JSC.0000000000000362), [Barron et al. 2014](https://doi.org/10.1080/24748668.2014.11868754). A reliability study on Catapult MinimaxX devices reported within-device and between-device CVs near 1% in the lab and 1.9% between devices in matches ([Boyd et al. 2011](https://doi.org/10.1123/ijspp.6.3.311)). Other vendors: Kinexon `Accumulated Acceleration Load` is described as a volume metric based on a three-dimensional IMU acceleration pattern ([Kinexon: three player metrics](https://kinexon-sports.com/blog/data-analytics-in-sports/)). Kinexon does not publish its formula, so you cannot convert between the two.
 - **What changes the number:**
   - Running style: Catapult says Player Load is dominated by running impacts and is not directly comparable between players. Players with similar match distance can range from 400 to 800 ([What is Player Load? (Vector Core)](https://core.catapultsports.com/hc/en-us/articles/7209578939151-What-is-Player-Load)).
   - Device position: In treadmill running, Player Load was higher at the centre of mass than at the scapulae (223.4 versus 185.5 AU), and the vertical axis contributed about 55.7% at the scapulae ([Barrett et al. 2014](https://doi.org/10.1123/ijspp.2013-0418)).
@@ -1497,7 +1497,7 @@ The fields for this metric are:
 - **Inputs:** `Distance`, `HS Distance`, `Accel&Decel Efforts`, benchmark averages.
 - **Units:** %.
 - **Variants:** Against MD or other day codes, team, position, or athlete averages ([Understanding Volume, Intensity and Overall Load](https://core.catapultsports.com/hc/en-us/articles/7257535900687-Understanding-Volume-Intensity-and-Overall-Load)).
-- **Comparison with standard methods or other vendors:** Standard methods: Catapult says the model is adapted from an Owens (2017) model and is similar to a model by Jack Sharkey ([Understanding Volume, Intensity and Overall Load](https://core.catapultsports.com/hc/en-us/articles/7257535900687-Understanding-Volume-Intensity-and-Overall-Load)). The Owens reference is not given in full. Not published. Other vendors: Not published.
+- **Comparison with standard methods or other vendors:** Standard methods: Catapult says the model is adapted from an Owens (2017) model ([Understanding Volume, Intensity and Overall Load](https://core.catapultsports.com/hc/en-us/articles/7257535900687-Understanding-Volume-Intensity-and-Overall-Load)). The Owens reference is not given in full. Not published. Other vendors: Not published.
 - **What changes the number:** Tagging (`Full` and day codes), the benchmark that applies, band and effort settings. A training day reported as 60% volume means 60% of the match workload ([Catapult Fundamentals: internal and external load](https://www.catapult.com/blog/fundamentals-internal-external-load-performance-questions)).
 - **Source links:** [Post-Activity Parameters](https://core.catapultsports.com/hc/en-us/articles/7209919599375-Post-Activity-Parameters), [Understanding Volume, Intensity and Overall Load](https://core.catapultsports.com/hc/en-us/articles/7257535900687-Understanding-Volume-Intensity-and-Overall-Load), [Catapult Fundamentals: internal and external load](https://www.catapult.com/blog/fundamentals-internal-external-load-performance-questions).
 
@@ -2177,16 +2177,9 @@ Default values for all four are Not published. The Ice Hockey Parameter Definiti
 | `ice_hockey_bout`: `duration` | Bout length | s |
 | `ice_hockey_mp`: `movement_type` | Skating, Skating_High, Dynamic, Dynamic_High, Rotation_High, Mobile, Engaged, Ready (Passive not reported) | code |
 
-Source: [Connect API: Events Data](https://docs.connect.catapultsports.com/reference/events-data). Catapult says it offers 45 hockey-specific metrics in a downloadable brochure ([LA Kings goalie metrics](https://www.catapult.com/blog/la-kings-goalie-metrics-360-view-of-every-player)). The brochure was not read for this page.
+Source: [Connect API: Events Data](https://docs.connect.catapultsports.com/reference/events-data).
 
-Ice hockey goalie analytics need S7, G7, or T6 devices, Console 3.4 or later, the IceHockeyModule, and a position abbreviation of `G` or `GK` ([How to Detect Ice Hockey Goalie Analytics](https://support.catapultsports.com/hc/en-us/articles/4406552770831-How-to-Detect-Ice-Hockey-Goalie-Analytics)). The definitions article needs a sign-in. Catapult's public blog names four metrics ([LA Kings goalie metrics](https://www.catapult.com/blog/la-kings-goalie-metrics-360-view-of-every-player)):
-
-| Vendor name | Vendor definition (paraphrased) | Unit |
-|---|---|---|
-| `Down Count` | Times the goalie drops from feet to knees in a blocking position | count |
-| `Goalie Load` | Volume of goalie work in a session | Not published |
-| `Goalie Load per Minute` | Goalie Load over session duration | Not published |
-| `Asymmetry` | Volume and intensity of left and right movements | Not published |
+Ice hockey goalie analytics need S7, G7, or T6 devices, Console 3.4 or later, the IceHockeyModule, and a position abbreviation of `G` or `GK` ([How to Detect Ice Hockey Goalie Analytics](https://support.catapultsports.com/hc/en-us/articles/4406552770831-How-to-Detect-Ice-Hockey-Goalie-Analytics)). The definitions article needs a sign-in.
 
 Catapult's Ice Hockey Auto Shift Detection identifies active shifts from the wearables. Per-minute values computed over active shifts differ sharply from values over the whole session ([Ice Hockey Auto Shift Detection](https://www.catapult.com/blog/ice-hockey-auto-shift-detection-a-cleaner-way-to-compare-ice-hockey-workloads)).
 
@@ -2225,8 +2218,8 @@ Catapult states that cricket parameter definitions are not public ([How to Detec
 
 | Vendor name (Connect API event) | Attributes | Units |
 |---|---|---|
-| `cricket_delivery_au` (with Cricket Australia) | `delivery_velocity`, `runup_distance`, `delivery_load`, `delivery_yaw`, `delivery_roll`, `delivery_resultant`, `runup_velocity`, `delivery_runup_avg_velocity`, `delivery_runup_max_velocity` | km/h, m, smoothed PlayerLoad units, deg/s, deg/s, g, m/s, m/s, m/s |
-| `cricket_delivery` (with the ECB) | `confidence`, `total_load`, `max_load`, `max_runup_velocity`, `delivery_runup_velocity`, `peak_rotation`, `delivery_velocity` | %, accumulated PlayerLoad units, smoothed PlayerLoad units, m/s, m/s, deg/s, m/s |
+| `cricket_delivery_au` | `delivery_velocity`, `runup_distance`, `delivery_load`, `delivery_yaw`, `delivery_roll`, `delivery_resultant`, `runup_velocity`, `delivery_runup_avg_velocity`, `delivery_runup_max_velocity` | km/h, m, smoothed PlayerLoad units, deg/s, deg/s, g, m/s, m/s, m/s |
+| `cricket_delivery` | `confidence`, `total_load`, `max_load`, `max_runup_velocity`, `delivery_runup_velocity`, `peak_rotation`, `delivery_velocity` | %, accumulated PlayerLoad units, smoothed PlayerLoad units, m/s, m/s, deg/s, m/s |
 
 ## Connect API exports
 
@@ -2332,7 +2325,7 @@ The fields for this metric are:
 - **Inputs:** 3D path.
 - **Units:** m/s.
 - **Variants:** Rep level and set level (set average, best rep, set minimum) in reports ([Perch Insights](https://perch.catapultsports.com/hc/en-us/articles/13220993284751-Perch-Insights), [Analyzing Evaluate Assessments](https://perch.catapultsports.com/hc/en-us/articles/13220048058767-Analyzing-Evaluate-Assessments-on-Perch)). Strength movements default to mean metrics ([How Do I View an Individual Athlete's Data?](https://perch.catapultsports.com/hc/en-us/articles/13220975840015-How-Do-I-View-an-Individual-Athlete-s-Data-in-Perch)).
-- **Comparison with standard methods or other vendors:** Standard methods: Perch credits the five zones to research by Dr. Bryan Mann ([Setting Goals in the Perch App](https://perch.catapultsports.com/hc/en-us/articles/13220123005583-Setting-Goals-in-the-Perch-App)). That research was not read for this page. Other vendors: Not published.
+- **Comparison with standard methods or other vendors:** Standard methods: Perch credits the five zones to outside research ([Setting Goals in the Perch App](https://perch.catapultsports.com/hc/en-us/articles/13220123005583-Setting-Goals-in-the-Perch-App)). That research was not read for this page. Other vendors: Not published.
 - **What changes the number:** Rep start and end detection. Olympic-lift phase rule.
 - **Source links:** [Metrics Measured by Perch](https://perch.catapultsports.com/hc/en-us/articles/13221007932175-Metrics-Measured-by-Perch), [Setting Goals in the Perch App](https://perch.catapultsports.com/hc/en-us/articles/13220123005583-Setting-Goals-in-the-Perch-App), [Perch Insights](https://perch.catapultsports.com/hc/en-us/articles/13220993284751-Perch-Insights), [Analyzing Evaluate Assessments](https://perch.catapultsports.com/hc/en-us/articles/13220048058767-Analyzing-Evaluate-Assessments-on-Perch), [How Do I View an Individual Athlete's Data?](https://perch.catapultsports.com/hc/en-us/articles/13220975840015-How-Do-I-View-an-Individual-Athlete-s-Data-in-Perch).
 
@@ -2689,7 +2682,7 @@ The table lists every metric block where at least one field is Not published, in
 | Perch | Dynamic velocity goal zone | Comparison with standard methods or other vendors |
 | Perch | `% Drop` goal | Comparison with standard methods or other vendors |
 
-In the sport-specific tables, these items are Not published for every sport: the load formulas (`basketball_load`, `tennis_load`, Dive Load, Goalie Load), all default band values except the goalkeeping V2 bands, the FMP and ice hockey parameter definitions, and every cricket parameter definition (Catapult states cricket definitions are not public ([How to Detect Cricket Metrics](https://support.catapultsports.com/hc/en-us/articles/360001443875-How-to-Detect-Cricket-Metrics))).
+In the sport-specific tables, these items are Not published for every sport: the load formulas (`basketball_load`, `tennis_load`, Dive Load), all default band values except the goalkeeping V2 bands, the FMP and ice hockey parameter definitions, and every cricket parameter definition (Catapult states cricket definitions are not public ([How to Detect Cricket Metrics](https://support.catapultsports.com/hc/en-us/articles/360001443875-How-to-Detect-Cricket-Metrics))).
 
 Product-level items that are Not published:
 
@@ -2734,7 +2727,6 @@ The pages in this table could not be used as sources, for the reason shown:
 | Contact Involvement Explained, https://support.catapultsports.com/hc/en-us/articles/4514785772559 | Sign-in required |
 | Learning Hub sections (Best Practice & Tips, Reference Values by Sport, Expert Insights & Deep Dives, 5-in-5 Series), https://support.catapultsports.com/hc/en-us/articles/16795353175311 and the matching Vector Core sections | Public welcome pages only; content needs a sign-in |
 | IMA white paper download, https://go.catapult.com/inertial-movement-analysis-whitepaper | Form submission required; not used |
-| Catapult hockey metrics brochure (45 metrics), linked from https://www.catapult.com/blog/la-kings-goalie-metrics-360-view-of-every-player | Not read (download behind a link) |
 | Default `Gen2Acceleration` band table image on https://core.catapultsports.com/hc/en-us/articles/7209599125263-Bands | Image did not display |
 | Connect API `GET /parameters` and `POST /stats` live data | Need a bearer token |
 | https://support.perch.fit/how-are-you-defining-metrics | Could not be retrieved on 2026-10-02 |
@@ -3220,7 +3212,6 @@ The sources in this group are:
 - Basketball Movement Profile: Inside the High-Tech World of Vector T7 (2023-09-04): <https://www.catapult.com/blog/vector-t7-movement-profile>, accessed 2026-10-02.
 - Catapult Fundamentals: Using internal and external load to answer performance questions (2018-05-31): <https://www.catapult.com/blog/fundamentals-internal-external-load-performance-questions>, accessed 2026-10-02.
 - Ice Hockey Auto Shift Detection (2026-06-19): <https://www.catapult.com/blog/ice-hockey-auto-shift-detection-a-cleaner-way-to-compare-ice-hockey-workloads>, accessed 2026-10-02.
-- How the LA Kings Use New Goalie Metrics (2021-11-02): <https://www.catapult.com/blog/la-kings-goalie-metrics-360-view-of-every-player>, accessed 2026-10-02.
 
 ### Perch (Catapult)
 

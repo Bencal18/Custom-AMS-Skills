@@ -1,0 +1,114 @@
+table game_summary
+	lineageTag: ee65fe43-21c9-5bce-9c51-63bb696a8a3c
+
+	measure 'Game summary' =
+			VAR g = [Game shown]
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( game_summary[summary_label] ), REMOVEFILTERS ( dates ), game_summary[game_label] = g )
+		lineageTag: 4aa1be55-bfad-5ea9-b6ec-a375a5946a3d
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 430acc28-47b1-5099-be64-8e17ffab7f3d
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column session_id
+		dataType: string
+		lineageTag: b7a02fd7-0231-5e03-96ad-8581b905ef3a
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = User
+
+	column game_label
+		dataType: string
+		lineageTag: 0378c03a-62dc-50b4-8732-a302eab0e7f3
+		summarizeBy: none
+		sourceColumn: game_label
+
+		annotation SummarizationSetBy = User
+
+	column players_on_roster
+		dataType: int64
+		lineageTag: 08d650ea-f3fa-5219-b81c-78fa290c0f06
+		summarizeBy: none
+		sourceColumn: players_on_roster
+
+		annotation SummarizationSetBy = User
+
+	column players_played
+		dataType: int64
+		lineageTag: 752f6ac7-7fbb-51e5-a4f1-ecce08ae85bc
+		summarizeBy: none
+		sourceColumn: players_played
+
+		annotation SummarizationSetBy = User
+
+	column players_with_data
+		dataType: int64
+		lineageTag: bf37ecfc-5b8e-5ba9-842a-c0e8521fb13e
+		summarizeBy: none
+		sourceColumn: players_with_data
+
+		annotation SummarizationSetBy = User
+
+	column players_not_in_file
+		dataType: int64
+		lineageTag: ef7f9463-bdf8-57cb-a27f-d84f791bc412
+		summarizeBy: none
+		sourceColumn: players_not_in_file
+
+		annotation SummarizationSetBy = User
+
+	column results_with_band
+		dataType: int64
+		lineageTag: 0aab9cee-da1d-509a-9ea0-cbdb56082fff
+		summarizeBy: none
+		sourceColumn: results_with_band
+
+		annotation SummarizationSetBy = User
+
+	column results_outside
+		dataType: int64
+		lineageTag: 9b3650b0-aecd-5a52-a8f9-02e46411bb8d
+		summarizeBy: none
+		sourceColumn: results_outside
+
+		annotation SummarizationSetBy = User
+
+	column outside_expected_by_chance
+		dataType: double
+		lineageTag: 98307346-6592-5139-9cbd-debb46abf431
+		summarizeBy: none
+		sourceColumn: outside_expected_by_chance
+
+		annotation SummarizationSetBy = User
+
+	column summary_label
+		dataType: string
+		lineageTag: 392c318e-48da-5dfc-9c5c-355c3eba4e01
+		summarizeBy: none
+		sourceColumn: summary_label
+
+		annotation SummarizationSetBy = User
+
+	partition game_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "game_summary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Headers = Table.SelectColumns(Promoted, {"date", "session_id", "game_label", "players_on_roster", "players_played", "players_with_data", "players_not_in_file", "results_with_band", "results_outside", "outside_expected_by_chance", "summary_label"}),
+				    NoEmpty = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"date", "players_on_roster", "players_played", "players_with_data", "players_not_in_file", "results_with_band", "results_outside", "outside_expected_by_chance"}),
+				    NoNA = Table.ReplaceValue(NoEmpty, "NA", null, Replacer.ReplaceValue, {"date", "players_on_roster", "players_played", "players_with_data", "players_not_in_file", "results_with_band", "results_outside", "outside_expected_by_chance"}),
+				    Typed = Table.TransformColumnTypes(NoNA, {{"date", type date}, {"session_id", type text}, {"game_label", type text}, {"players_on_roster", Int64.Type}, {"players_played", Int64.Type}, {"players_with_data", Int64.Type}, {"players_not_in_file", Int64.Type}, {"results_with_band", Int64.Type}, {"results_outside", Int64.Type}, {"outside_expected_by_chance", type number}, {"summary_label", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

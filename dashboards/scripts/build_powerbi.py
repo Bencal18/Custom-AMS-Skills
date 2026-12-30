@@ -44,6 +44,8 @@ TABLES = {
     "weekly_load": ("metrics", "weekly_load.csv"),
     "reliability": ("metrics", "reliability.csv"),
     "test_day_summary": ("metrics", "test_day_summary.csv"),
+    "game_report": ("metrics", "game_report.csv"),
+    "game_summary": ("metrics", "game_summary.csv"),
     "data_quality": ("metrics", "data_quality.csv"),
 }
 
@@ -62,9 +64,22 @@ RELATIONSHIPS = [
     ("weekly_load.week_start", "dates.date"),
     ("data_quality.date", "dates.date"),
     ("test_day_summary.date", "dates.date"),
+    ("game_report.athlete_id", "athletes.athlete_id"),
+    ("game_report.date", "dates.date"),
+    ("game_summary.date", "dates.date"),
 ]
 
 ACWR_NOTE = "ACWR describes how recent load compares with longer-term load. It does not predict injury."
+
+GAME_NOTE = (
+    "Usual is the mean of the athlete's earlier games this season, and n is the number of those games. "
+    "High-speed distance and load follow minutes played, so read the per-minute column with them. "
+    "A low top speed may mean the play did not need speed. "
+    "With 10 or more earlier games, the state compares the value with the athlete's usual variation.")
+
+# Page size in pixels. The game report has the shape of landscape letter paper, 11 by 8.5 inches at 96 pixels an inch.
+SCREEN = (1280, 720)
+LETTER_LANDSCAPE = (1056, 816)
 
 
 def guid(*parts):
@@ -95,6 +110,13 @@ def on_test_day(column):
             f"RETURN\n"
             f"    CALCULATE ( SELECTEDVALUE ( test_results[{column}] ), REMOVEFILTERS ( test_results[date] ), "
             f"REMOVEFILTERS ( dates ), test_results[date] = t )")
+
+
+def in_game(column):
+    return (f"VAR g = [Game shown]\n"
+            f"RETURN\n"
+            f"    CALCULATE ( SELECTEDVALUE ( game_report[{column}] ), REMOVEFILTERS ( game_report[game_label] ), "
+            f"REMOVEFILTERS ( dates ), game_report[game_label] = g )")
 
 
 def count_on_day(status):
@@ -174,6 +196,20 @@ MEASURES = {
                                  "    VAR t = CALCULATE ( MAX ( test_results[date] ), REMOVEFILTERS ( dates ), REMOVEFILTERS ( test_results[date] ) )\n"
                                  "    RETURN\n        CALCULATE ( SELECTEDVALUE ( test_results[athlete_sentence] ), "
                                  "REMOVEFILTERS ( dates ), test_results[date] = t )\n)", None),
+    ],
+    "game_report": [
+        ("Game shown", "VAR picked = CALCULATE ( SELECTEDVALUE ( game_report[game_label] ), REMOVEFILTERS ( athletes ) )\n"
+                       "RETURN\n    IF ( ISBLANK ( picked ), CALCULATE ( MAX ( game_report[game_label] ), REMOVEFILTERS () ), picked )", None),
+        ("Minutes", in_game("minutes_played_cell"), None),
+        ("High-speed distance (m)", in_game("hsr_m_cell"), None),
+        ("High-speed distance per minute (m)", in_game("hsr_m_per_min_cell"), None),
+        ("Top speed (m/s)", in_game("top_speed_m_s_cell"), None),
+        ("Session RPE load (AU)", in_game("srpe_load_au_cell"), None),
+        ("State against usual", in_game("state_label"), None),
+    ],
+    "game_summary": [
+        ("Game summary", "VAR g = [Game shown]\nRETURN\n    CALCULATE ( SELECTEDVALUE ( game_summary[summary_label] ), "
+                         "REMOVEFILTERS ( dates ), game_summary[game_label] = g )", None),
     ],
     "wellness_scores": [
         ("Wellness answer, one athlete", one_athlete("wellness_scores", "answer"), "0"),
@@ -355,6 +391,8 @@ def build_model():
         "",
         "\ttablePermission test_day_summary = FALSE()",
         "",
+        "\ttablePermission game_summary = FALSE()",
+        "",
         "\ttablePermission import_log = FALSE()",
         "",
     ]))
@@ -392,8 +430,8 @@ def title(text):
 
 
 class Page:
-    def __init__(self, name, display):
-        self.name, self.display, self.visuals = name, display, []
+    def __init__(self, name, display, size=SCREEN):
+        self.name, self.display, self.size, self.visuals = name, display, size, []
 
     def add(self, vname, x, y, w, h, visual, filters=None):
         v = {
@@ -410,6 +448,15 @@ class Page:
 
 NO_TOTALS = {"subTotals": [{"properties": {"rowSubtotals": {"expr": {"Literal": {"Value": "false"}}},
                                            "columnSubtotals": {"expr": {"Literal": {"Value": "false"}}}}}]}
+
+
+# Small text and tight rows, so a full squad fits on one printed page. The table has nothing to total.
+PRINT_TABLE = {
+    "grid": [{"properties": {"textSize": lit("8D"), "rowPadding": lit("0D")}}],
+    "values": [{"properties": {"fontSize": lit("8D")}}],
+    "columnHeaders": [{"properties": {"fontSize": lit("8D")}}],
+    "total": [{"properties": {"totals": lit("false")}}],
+}
 
 
 def visual(vtype, roles, heading=None, sort=None, objects=None):
@@ -439,9 +486,11 @@ def slicer(field, heading):
     })
 
 
-def card(field, heading):
-    return visual("card", {"Values": [proj(field)]}, heading,
-                  objects={"categoryLabels": [{"properties": {"show": lit("false")}}]})
+def card(field, heading, font_size=None):
+    objects = {"categoryLabels": [{"properties": {"show": lit("false")}}]}
+    if font_size:
+        objects["labels"] = [{"properties": {"fontSize": lit(f"{font_size}D")}}]
+    return visual("card", {"Values": [proj(field)]}, heading, objects=objects)
 
 
 def in_filter(name, table, column, values):
@@ -540,7 +589,22 @@ def build_pages():
     }, "Weekly load (AU) and days complete"))
     pages.append(p)
 
-    # 4. Wellness and check-ins
+    # 4. Game report, one landscape page to print
+    p = Page("game_report", "Game report", LETTER_LANDSCAPE)
+    p.add("game", 16, 8, 240, 64, slicer(col("game_report", "game_label"), "Game"))
+    p.add("summary", 264, 8, 776, 64, card(mea("game_summary", "Game summary"), "Game report", font_size=14))
+    p.add("table", 16, 80, 1024, 652, visual("tableEx", {"Values": [
+        proj(col("athletes", "group"), "Group"), proj(col("athletes", "name"), "Athlete")] + [
+        proj(mea("game_report", m)) for m in [
+            "Minutes", "High-speed distance (m)", "High-speed distance per minute (m)", "Top speed (m/s)",
+            "Session RPE load (AU)", "State against usual"]]},
+        "Each value, with the percentage of the athlete's own usual game",
+        sort=[{"field": col("athletes", "group"), "direction": "Ascending"},
+              {"field": col("athletes", "name"), "direction": "Ascending"}], objects=PRINT_TABLE))
+    p.add("note", 16, 736, 1024, 72, textbox(GAME_NOTE))
+    pages.append(p)
+
+    # 5. Wellness and check-ins
     p = Page("wellness", "Wellness and check-ins")
     p.add("intro", 16, 8, 800, 56, textbox(
         "Total wellness z-score for each athlete and day, against the athlete's own previous 28 days. "
@@ -558,7 +622,7 @@ def build_pages():
     }, "Forms received out of forms expected (%)"))
     pages.append(p)
 
-    # 5. Testing
+    # 6. Testing
     p = Page("testing", "Testing")
     p.add("day", 16, 8, 320, 64, slicer(col("test_results", "date"), "Test day"))
     p.add("summary", 344, 8, 440, 64, card(mea("test_day_summary", "Jump flags, test day shown"), "Results beyond the noise band"))
@@ -578,7 +642,7 @@ def build_pages():
         "Repeat a test before anyone acts on a single flag. The chance count assumes the noise band holds and counts only the direction the card above names."))
     pages.append(p)
 
-    # 6. Availability
+    # 7. Availability
     p = Page("availability", "Availability")
     p.add("intro", 16, 8, 1248, 40, textbox("Athletes who are full, modified, or out each day. This page shows status only, never a diagnosis."))
     p.add("chart", 16, 56, 1248, 360, visual("columnChart", {
@@ -591,7 +655,7 @@ def build_pages():
         "Days modified or out"), filters=[in_filter("notfull", A, "availability", ["modified", "out"])])
     pages.append(p)
 
-    # 7. Data health
+    # 8. Data health
     p = Page("data_health", "Data health")
     p.add("intro", 16, 8, 800, 56, textbox("Check this page first. A complete-looking board built on a failed import is wrong without any error message."))
     p.add("last", 824, 8, 440, 56, card(mea("data_quality", "Last successful import"), "Last successful import"))
@@ -608,7 +672,7 @@ def build_pages():
         "Import log, newest first", sort=[{"field": col("import_log", "import_id"), "direction": "Descending"}]))
     pages.append(p)
 
-    # 8. My data
+    # 9. My data
     p = Page("my_data", "My data")
     p.add("athlete", 16, 8, 320, 64, slicer(col("athletes", "name"), "Athlete (athletes see only themselves)"))
     p.add("sentence", 344, 8, 920, 64, card(mea("test_results", "Latest jump sentence"), "Your latest jump test"))
@@ -659,7 +723,7 @@ def build_report():
     for p in pages:
         write_json(defn / "pages" / p.name / "page.json", {
             "$schema": f"{SCHEMA}/item/report/definition/page/{V_PAGE}/schema.json",
-            "name": p.name, "displayName": p.display, "displayOption": "FitToPage", "height": 720, "width": 1280})
+            "name": p.name, "displayName": p.display, "displayOption": "FitToPage", "height": p.size[1], "width": p.size[0]})
         for v in p.visuals:
             write_json(defn / "pages" / p.name / "visuals" / v["name"] / "visual.json", v)
     return pages

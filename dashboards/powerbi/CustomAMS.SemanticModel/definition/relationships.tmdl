@@ -37,3 +37,15 @@ relationship 71023ccf-45b1-5694-bc69-3c3fb27048ee
 relationship 41e1de7f-1a56-5f19-86d4-20b71253cbb2
 	fromColumn: test_day_summary.date
 	toColumn: dates.date
+
+relationship 9bf2ae4b-d4ac-58af-8456-bbd611390775
+	fromColumn: game_report.athlete_id
+	toColumn: athletes.athlete_id
+
+relationship 1852f59b-33ff-58d2-b519-8ee68aea5754
+	fromColumn: game_report.date
+	toColumn: dates.date
+
+relationship 24b110da-1135-5943-8459-d6aa6b124ca9
+	fromColumn: game_summary.date
+	toColumn: dates.date

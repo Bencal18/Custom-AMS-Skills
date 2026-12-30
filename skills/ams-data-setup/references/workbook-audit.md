@@ -31,7 +31,7 @@ Look for each of these errors:
 - **Mixed units in one column:** a jump height column holds some values in cm and some in inches. The average is wrong, and no error appears. See [the unit rule in the table layout reference](table-layout.md#store-the-unit-on-every-row).
 - **Text that looks like a number:** a cell holds `41.2` as text. `AVERAGE` and `SUM` skip text in a range, so the value drops out of the result.
 - **Dates stored as text:** a date that the app reads as text does not sort, filter, or compare as a date. Excel left-aligns a text date by default.
-- **Inconsistent athlete names:** `J. Smith`, `John Smith`, and `John Smith ` with a trailing space count as three athletes. Use `athlete_id`, as [the table layout reference](table-layout.md#use-stable-athlete-ids) explains.
+- **Inconsistent athlete names:** `F. Last`, `First Last`, and `First Last ` with a trailing space count as three athletes. Use `athlete_id`, as [the table layout reference](table-layout.md#use-stable-athlete-ids) explains.
 - **Hidden rows or sheets that formulas still read:** hiding a row or a sheet changes what you see, not what a formula reads. An old test hidden in row 14 still counts in the average.
 - **Volatile functions:** a volatile function recalculates every time the workbook recalculates. A rolling window is a summary of the last set number of days, such as the last 7 days. `TODAY` and `NOW` move a rolling window each day, so a report you open next week shows different numbers.
 - **Lookups that return the wrong match:** `VLOOKUP` with its last argument left out uses approximate match. Approximate match returns the closest row it finds, not only an exact match. If the first column is not sorted, the result can be a wrong row, with no error.

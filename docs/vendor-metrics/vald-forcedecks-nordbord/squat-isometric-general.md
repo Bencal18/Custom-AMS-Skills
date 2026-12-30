@@ -966,13 +966,13 @@ This metric has these fields:
 
 - **What it measures:** Peak force relative to body size, used in the run-specific iso-push tests.
 - **Window or phase:** Entire trial. The User Guide defines the peak vertical force key moment as the greatest force recorded across the whole trial ([User Guide p.70](https://support.vald.com/hc/en-au/article_attachments/31298911123353/VALD%20ForceDecks%20User%20Guide%20v2.pdf)). VALD publishes no definition for this metric.
-- **Calculation:** VALD's definition: Not published. Restatement: Not published. A VALD cheat sheet plots 'Relative Peak Force (N/N)', which suggests peak force divided by body weight ([Cheat sheet: Quadrant Plots](https://resources.vald.com/hubfs/VALD%20Cheat%20Sheets%20(Resource)/Quadrant_Plot_Natera.pdf)).
-- **Inputs:** Peak Vertical Force, body weight.
+- **Calculation:** VALD's definition: Not published. Restatement: Not published.
+- **Inputs:** Not published.
 - **Units:** Not published.
 - **Variants:** Named in the Run-Specific Iso-Push protocols ([ForceDecks Test Protocol - Run-Specific Knee Iso-Push](https://support.vald.com/hc/en-au/articles/30764623490713-ForceDecks-Test-Protocol-Run-Specific-Knee-Iso-Push)).
 - **Comparison with standard methods or other vendors:** No source-supported comparison found in VALD's public sources.
 - **What changes the number:** Isometric start-of-movement detection; pretension; weighing position; which trial you report ([factor details](README.md#factors-that-change-the-numbers)).
-- **Sources:** [User Guide p.70](https://support.vald.com/hc/en-au/article_attachments/31298911123353/VALD%20ForceDecks%20User%20Guide%20v2.pdf), [Cheat sheet: Quadrant Plots](https://resources.vald.com/hubfs/VALD%20Cheat%20Sheets%20(Resource)/Quadrant_Plot_Natera.pdf), [ForceDecks Test Protocol - Run-Specific Knee Iso-Push](https://support.vald.com/hc/en-au/articles/30764623490713-ForceDecks-Test-Protocol-Run-Specific-Knee-Iso-Push).
+- **Sources:** [User Guide p.70](https://support.vald.com/hc/en-au/article_attachments/31298911123353/VALD%20ForceDecks%20User%20Guide%20v2.pdf), [ForceDecks Test Protocol - Run-Specific Knee Iso-Push](https://support.vald.com/hc/en-au/articles/30764623490713-ForceDecks-Test-Protocol-Run-Specific-Knee-Iso-Push).
 
 #### `Impulse (Net of BW)`
 

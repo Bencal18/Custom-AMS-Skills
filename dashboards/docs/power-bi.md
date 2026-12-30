@@ -18,7 +18,7 @@ Follow these steps:
 2. In Power BI Desktop, select **File**, then **Open**, and open `powerbi\CustomAMS.pbip`.
 3. Select **Transform data**, then **Edit parameters**.
 4. Set **DataFolder** to the full path of the `dashboards\data\metrics` folder, ending with a backslash, for example `C:\Custom-AMS-Skills\dashboards\data\metrics\`.
-5. Select **Apply changes**. Power BI loads the 11 tables.
+5. Select **Apply changes**. Power BI loads the 13 tables.
 6. Optional: select **View**, then **Themes**, then **Browse for themes**, and pick `powerbi\CustomAMS-theme.json`. It sets a color-blind-safe palette.
 7. Open the **Data health** page first. Confirm the last import date and the completion figures look right.
 
@@ -37,12 +37,37 @@ The model has these tables:
 | `test_results` | Athlete and jump test day | Profile, testing, my data |
 | `weekly_load` | Athlete and week | Load |
 | `test_day_summary` | Test day | Squad board, testing |
+| `game_report` | Athlete on the roster and game | Game report |
+| `game_summary` | Game | Game report |
 | `reliability` | Tested measure | Testing |
 | `data_quality` | Day | Squad board, wellness, data health |
 | `import_log` | Import | Data health |
 | `settings` | Setting the staff choose | Wellness |
 
 Every measure looks up a value that the metric layer calculated. For example, `Wellness z` returns the total wellness z-score for the day on the squad board. No measure calculates a z-score, a rolling load, or a noise band. To change a formula, change `pipeline/build_metrics.py` and run it again.
+
+## Print the game report
+
+The **Game report** page has the shape of landscape letter paper, 11 by 8.5 inches. Microsoft states that you cannot print from Power BI Desktop, so export the page to PDF and print the PDF.
+
+Follow these steps in the Power BI service:
+
+1. Open the **Game report** page, and pick a game. Leave the slicer blank for the latest game.
+2. Select **Export**, then **PDF**.
+3. Select **Current values**, so the PDF keeps the game you picked.
+4. Select **Only export current page**, then **Export**.
+5. Open the PDF, and print it in landscape.
+
+In Power BI Desktop, select **File**, then **Export**, then **Export to PDF**. The PDF holds every visible page of the report, so print only the game report page.
+
+Check these points on the PDF:
+
+- Count the rows. A table with a scroll bar exports only the rows at the top. If the squad does not fit, make the table taller or the text smaller in `scripts/build_powerbi.py`, then rebuild the files.
+- Check the edges. Microsoft states that unusual custom page sizes may cause problems in an export, and this page uses a custom size. The standard **Letter** size is there if you need it. It is portrait.
+
+The steps come from Microsoft's pages on [exporting reports to PDF](https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-pdf), [printing from the Power BI service](https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-print), and [page size settings](https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-display-settings), read on 2026-12-30. The project has not tested them on this report.
+
+The page names every player, so give it to staff only.
 
 ## Show athletes only their own data
 

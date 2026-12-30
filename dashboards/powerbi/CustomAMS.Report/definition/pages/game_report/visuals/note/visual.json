@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "note",
+  "position": {
+    "x": 16,
+    "y": 736,
+    "z": 3000,
+    "width": 1024,
+    "height": 72,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Usual is the mean of the athlete's earlier games this season, and n is the number of those games. High-speed distance and load follow minutes played, so read the per-minute column with them. A low top speed may mean the play did not need speed. With 10 or more earlier games, the state compares the value with the athlete's usual variation."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

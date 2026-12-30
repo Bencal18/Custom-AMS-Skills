@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DataFolder", "athletes", "settings", "import_log", "dates", "athlete_day", "wellness_scores", "test_results", "weekly_load", "reliability", "test_day_summary", "data_quality"]
+annotation PBI_QueryOrder = ["DataFolder", "athletes", "settings", "import_log", "dates", "athlete_day", "wellness_scores", "test_results", "weekly_load", "reliability", "test_day_summary", "game_report", "game_summary", "data_quality"]
 
 ref table athletes
 ref table settings
@@ -20,6 +20,8 @@ ref table test_results
 ref table weekly_load
 ref table reliability
 ref table test_day_summary
+ref table game_report
+ref table game_summary
 ref table data_quality
 
 ref role Staff

@@ -2,7 +2,7 @@
 
 Kinexon makes wearable sensors, positioning systems, and cloud software for team sports. This page lists every Kinexon athlete metric that public sources name, shows how each one is calculated where a source says so, and marks every detail that Kinexon does not publish. Kinexon publishes no formula for any metric, no default thresholds, no public API reference, and no export column list beyond the position columns that the open-source `floodlight` parser reads. Nothing here comes from Kinexon software, firmware, or private documents.
 
-Checked against: Kinexon public product pages, sport pages, blog posts, brochures, and case studies; the Kinexon Sports App versions 12.2 and 12.3 as Kinexon posts name them; the `floodlight` Kinexon parser documentation and source; published studies that used Kinexon systems; and public Catapult pages for comparison, 2026-10-02.
+Checked against: Kinexon public product pages, sport pages, blog posts, and brochures; the Kinexon Sports App versions 12.2 and 12.3 as Kinexon posts name them; the `floodlight` Kinexon parser documentation and source; published studies that used Kinexon systems; and public Catapult pages for comparison, 2026-10-02.
 
 Kinexon and the Kinexon product and software names on this page are trademarks of their owners. This repository is not affiliated with or endorsed by Kinexon. Other vendor and product names on this page are trademarks of their owners.
 
@@ -66,7 +66,7 @@ Kinexon sources and studies give these totals, and they disagree:
 | More than 200 metrics for dashboards | Sports App with GPS Pro | [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf) |
 | More than 300 metrics | Bundesliga clubs, handball, sports analytics page | [Bundesliga clubs post](https://kinexon-sports.com/blog/how-german-bundesliga-clubs-benefit-from-player-tracking/), [sport pages](https://kinexon-sports.com/sports/volleyball/), [sports data analytics page](https://kinexon-sports.com/technology/sports-data-analytics/) |
 
-These counts cannot be reconciled. The public sources name far fewer distinct metrics than any of these totals. The coverage table lists 61 metric rows.
+These counts cannot be reconciled. The public sources name far fewer distinct metrics than any of these totals. The coverage table lists 59 metric rows.
 
 ## Summary tables
 
@@ -83,8 +83,6 @@ Each table gives the metric, what it measures in a few words, its unit, and whet
 | `Mechanical Intensity` | `Mechanical Load` per unit time | Not published | Partly |
 | `Physio Load` | Distance, speed, and body weight combined | Not published | Partly |
 | `Physio Intensity` | `Physio Load` per minute | Not published | Partly |
-| `Load per Minute` | Per-minute load shown in the app | Not published | Not published |
-| `Total Load` | Load total named by one team | Not published | Not published |
 
 ### Jump metrics summary
 
@@ -133,7 +131,7 @@ Each table gives the metric, what it measures in a few words, its unit, and whet
 | `Sprints`; `Sprint`; `Number of Sprints` | Runs above sprint speed | count | Partly |
 | `Sprint Duration` | Length of sprint efforts | Not published | Not published |
 | `Repeated Sprints`; `speed repetitions` | Sprints with short rest | Not published | Partly |
-| `Playing Time`; `Time Played on Offense`; `Time Played on Defense` | Active time by team phase | Not published | Not published |
+| `Time` | Active time | Not published | Not published |
 
 ### Acceleration and deceleration metrics summary
 
@@ -176,7 +174,7 @@ Each table gives the metric, what it measures in a few words, its unit, and whet
 
 ## Product coverage
 
-The inventory has 61 metric rows that cover about 95 name variants, plus the 9 position columns. Sport names are the sports in the cited sources. "Unit" is the unit the source states, or "Not published". The `App` column means the Sports App computes or shows the item (widgets and diagnostics), or names it as an app metric. `POST` has one entry because the public sources give it no metric list of its own. `ONE` is empty because no public source names a metric for KINEXON ONE.
+The inventory has 59 metric rows that cover about 95 name variants, plus the 9 position columns. Sport names are the sports in the cited sources. "Unit" is the unit the source states, or "Not published". The `App` column means the Sports App computes or shows the item (widgets and diagnostics), or names it as an app metric. `POST` has one entry because the public sources give it no metric list of its own. `ONE` is empty because no public source names a metric for KINEXON ONE.
 
 | Kinexon name (exact wording) | Unit | LPS | GPS Pro | IMU | ONE | App | POST | Sports |
 |---|---|---|---|---|---|---|---|---|
@@ -187,8 +185,6 @@ The inventory has 61 metric rows that cover about 95 name variants, plus the 9 p
 | `Mechanical Intensity` | Not published (Mechanical Load per unit time) | P | P | P |  |  |  | basketball, football (soccer) |
 | `Physio Load` | Not published | P | P | P |  |  |  | not stated |
 | `Physio Intensity (Physio Load per minute)` | Not published | P | P | P |  |  |  | not stated |
-| `Load per Minute` | Not published |  |  | P |  | Y |  | volleyball |
-| `Total Load` | Not published | P | P |  |  |  |  | American football |
 | `Jump Load` | J (joules) in one study table; AU in the same study text | B | B | Y |  |  |  | volleyball, handball, basketball |
 | `Jump Load per kilogram`; `Jump Load Per Mass` | J/kg |  |  | Y |  |  |  | volleyball, handball |
 | `Jump Load per minute` | Not published | P | P | P |  |  |  | not stated |
@@ -222,7 +218,7 @@ The inventory has 61 metric rows that cover about 95 name variants, plus the 9 p
 | `Sprints`; `Sprint`; `Number of Sprints` | count | P | Y | P |  |  |  | football (soccer), American football, handball |
 | `Sprint Duration` | Not published |  |  |  |  | P |  | basketball |
 | `Repeated Sprints`; `speed repetitions` | Not published |  | Y |  |  |  |  | football (soccer) |
-| `Playing Time`; `Time Played on Offense`; `Time Played on Defense` | Not published | P |  |  |  |  |  | handball |
+| `Time` | Not published | P | P | P |  |  |  | not stated |
 | `Acceleration`; `Deceleration (event counts)` | count | P | Y | P |  |  |  | football (soccer), volleyball, handball, basketball |
 | `High / very high acceleration and deceleration counts`; `High Intensity Accelerations` | count |  | P | P |  |  |  | basketball, football (soccer) |
 | `Acceleration (Max)`; `Deceleration (Max)` | Not published |  | Y |  |  |  |  | football (soccer), American football |
@@ -245,15 +241,15 @@ The inventory has 61 metric rows that cover about 95 name variants, plus the 9 p
 
 ### Count by product
 
-One metric can appear in several products, so the product counts do not add up to 61.
+One metric can appear in several products, so the product counts do not add up to 59.
 
 | Product | `Y` (tied to the product) | `B` (blanket statement) | `P` (several products or none) | Named in total |
 |---|---|---|---|---|
-| PERFORM LPS | 4 | 7 | 30 | 41 |
+| PERFORM LPS | 4 | 7 | 29 | 40 |
 | PERFORM GPS Pro | 27 | 4 | 11 | 42 |
 | PERFORM IMU | 18 | 0 | 19 | 37 |
 | KINEXON ONE | 0 | 0 | 0 | 0 |
-| Kinexon Sports App | 7 | 0 | 2 | 9 |
+| Kinexon Sports App | 6 | 0 | 2 | 8 |
 | KINEXON POST | 1 | 0 | 0 | 1 |
 
 The position columns come from a source that names no product, so the table above does not count them.
@@ -391,36 +387,6 @@ The sources give these details:
 - **What changes the number:** The time denominator and everything that changes `Physio Load`.
 - **Sources:** [player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/)
 
-#### `Load per Minute`
-
-The sources give these details:
-
-- **What it measures:** A per-minute load value that Stanford volleyball tracks live in the Sports App next to AAL, Jump Count, and High Metabolic Load ([Stanford volleyball post](https://kinexon-sports.com/blog/how-stanford-volleyball-uses-micro-dose-training-to-stay-match-ready/)).
-- **Window or phase:** Not stated in the sources reviewed.
-- **Calculation:** Not published. Which load it divides: Not published.
-- **Thresholds:** Not published.
-- **Inputs:** Not published.
-- **Units:** Not published.
-- **Variants:** None named.
-- **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
-- **What changes the number:** Not published.
-- **Sources:** [Stanford volleyball post](https://kinexon-sports.com/blog/how-stanford-volleyball-uses-micro-dose-training-to-stay-match-ready/)
-
-#### `Total Load`
-
-The sources give these details:
-
-- **What it measures:** A load value that the University of Wyoming football staff names alongside top speed and maximum acceleration and deceleration ([Wyoming football post](https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/)).
-- **Window or phase:** Not stated in the sources reviewed.
-- **Calculation:** Not published. The Wyoming post does not say whether it is AAL, `Mechanical Load`, or another total.
-- **Thresholds:** Not published.
-- **Inputs:** Not published.
-- **Units:** Not published.
-- **Variants:** None named.
-- **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
-- **What changes the number:** Not published.
-- **Sources:** [Wyoming football post](https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/)
-
 ### Jump metrics
 
 #### `Jump Load`
@@ -483,8 +449,8 @@ The sources give these details:
 - **Units:** Count.
 - **Variants:** Three names appear: `Number of Jumps`, `Jumps`, and `Jump Count`. `Live Jumps` is the live form.
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
-- **What changes the number:** The minimum jump rule. Arizona State volleyball staff say total count can mislead because some jumps are low in amplitude ([Arizona State post](https://kinexon-sports.com/blog/arizona-state-womens-volleyballjump-count-performance-data/)).
-- **Sources:** [player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/), [IMU brochure](https://hs.kinexon.com/hubfs/SPO-Volleyball%20Collaterals/KINEXON%20PERFORM%20IMU_Brochure_Volleyball_EN.pdf), product pages ([PERFORM IMU page](https://kinexon-sports.com/products/perform-imu/), [PERFORM LPS page](https://kinexon-sports.com/products/perform-lps/), [PERFORM GPS Pro page](https://kinexon-sports.com/products/perform-gps-pro/)), [Stone 2022 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8888863/), [Koyama 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765436/), [Arizona State post](https://kinexon-sports.com/blog/arizona-state-womens-volleyballjump-count-performance-data/)
+- **What changes the number:** The minimum jump rule.
+- **Sources:** [player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/), [IMU brochure](https://hs.kinexon.com/hubfs/SPO-Volleyball%20Collaterals/KINEXON%20PERFORM%20IMU_Brochure_Volleyball_EN.pdf), product pages ([PERFORM IMU page](https://kinexon-sports.com/products/perform-imu/), [PERFORM LPS page](https://kinexon-sports.com/products/perform-lps/), [PERFORM GPS Pro page](https://kinexon-sports.com/products/perform-gps-pro/)), [Stone 2022 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8888863/), [Koyama 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765436/)
 
 #### `Jump Height`
 
@@ -694,14 +660,14 @@ The sources give these details:
 
 - **What it measures:** Named on the volleyball sport page as something to track live ([sport pages](https://kinexon-sports.com/sports/volleyball/)).
 - **Window or phase:** Not stated in the sources reviewed.
-- **Calculation:** Not published. The Wyoming football post mentions "acceleration density" ([Wyoming football post](https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/)), which is also undefined.
+- **Calculation:** Not published.
 - **Thresholds:** Not published.
 - **Inputs:** Not published.
 - **Units:** Not published.
 - **Variants:** None named.
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match. Catapult's support site lists an article on acceleration density that this page does not cover, so it makes no match.
 - **What changes the number:** Not published.
-- **Sources:** [sport pages](https://kinexon-sports.com/sports/volleyball/), [Wyoming football post](https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/)
+- **Sources:** [sport pages](https://kinexon-sports.com/sports/volleyball/)
 
 ### Direction, speed, and distance metrics
 
@@ -895,14 +861,14 @@ The sources give these details:
 
 - **What it measures:** How many runs the athlete made above sprint speed.
 - **Window or phase:** Not stated in the sources reviewed.
-- **Calculation:** Vendor definition (paraphrased): runs over a certain speed threshold ([player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/)). GPS Pro lists `Sprint` and a live tile for the number of sprints ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)). Kinexon's handball case studies track sprints ([Rhein-Neckar Loewen case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf), [Dutch handball case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230615_Case_Study_Netherlands_Womens_National_Handball_Team_EN.pdf)). The speed threshold and minimum duration: Not published. Sprint Diagnostics detects sprints differently: from a standstill, not from a speed trigger ([Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/)).
+- **Calculation:** Vendor definition (paraphrased): runs over a certain speed threshold ([player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/)). GPS Pro lists `Sprint` and a live tile for the number of sprints ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)). The speed threshold and minimum duration: Not published. Sprint Diagnostics detects sprints differently: from a standstill, not from a speed trigger ([Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/)).
 - **Thresholds:** Not published. Study setting (not a Kinexon default): a sprint was a speed of 18.72 km/h held for 1.0 s, "as dictated by the proprietary software" ([Koyama 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765436/)).
 - **Inputs:** Speed.
 - **Units:** Count ([Koyama 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765436/) reports cases per minute).
 - **Variants:** Three names appear: `Sprints`, `Sprint`, and `Number of Sprints`. Football posts also name the metric ([football GPS tracker post](https://kinexon-sports.com/blog/gps-tracker-for-football-players/)), as does the handball IMU post ([handball IMU post](https://kinexon-sports.com/blog/what-is-an-imu-sensor-measuring-in-elite-handball/)).
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
 - **What changes the number:** The speed threshold, minimum duration, and the speed source. Traditional detection starts at a speed threshold and can miss the start of the acceleration phase ([Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/)).
-- **Sources:** [player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/), [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [Rhein-Neckar Loewen case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf), [Dutch handball case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230615_Case_Study_Netherlands_Womens_National_Handball_Team_EN.pdf), [Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/), [Koyama 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765436/), [football GPS tracker post](https://kinexon-sports.com/blog/gps-tracker-for-football-players/), [handball IMU post](https://kinexon-sports.com/blog/what-is-an-imu-sensor-measuring-in-elite-handball/)
+- **Sources:** [player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/), [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/), [Koyama 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10765436/), [football GPS tracker post](https://kinexon-sports.com/blog/gps-tracker-for-football-players/), [handball IMU post](https://kinexon-sports.com/blog/what-is-an-imu-sensor-measuring-in-elite-handball/)
 
 #### `Sprint Duration`
 
@@ -934,20 +900,20 @@ The sources give these details:
 - **What changes the number:** The sprint rule (see `Sprints`) and the recovery limit.
 - **Sources:** [football GPS tracker post](https://kinexon-sports.com/blog/gps-tracker-for-football-players/), [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)
 
-#### `Playing Time`; `Time Played on Offense`; `Time Played on Defense`
+#### `Time`
 
 The sources give these details:
 
-- **What it measures:** How long the athlete was active, split by team phase.
-- **Window or phase:** Split by offense and defense in the handball case study ([Rhein-Neckar Loewen case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf)).
-- **Calculation:** Listed in the Rhein-Neckar Loewen case study ([Rhein-Neckar Loewen case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf)), and the player metrics post lists `Time` as a volume metric ([player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/)). How offense and defense are decided and how stoppages are handled: Not published. A study operator paused LPS recording when the game clock stopped ([Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/)).
+- **What it measures:** How long the athlete was active.
+- **Window or phase:** Not stated in the sources reviewed.
+- **Calculation:** The player metrics post lists `Time` as a volume metric ([player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/)). How stoppages are handled: Not published. A study operator paused LPS recording when the game clock stopped ([Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/)).
 - **Thresholds:** Not published.
-- **Inputs:** Time and phase tags.
+- **Inputs:** Time.
 - **Units:** Not published.
-- **Variants:** Three names appear: `Playing Time`, `Time Played on Offense`, and `Time Played on Defense`.
+- **Variants:** None named.
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
-- **What changes the number:** Phase tagging and how stoppages are treated.
-- **Sources:** [Rhein-Neckar Loewen case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf), [player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/), [Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/)
+- **What changes the number:** How stoppages are treated.
+- **Sources:** [player metrics post](https://kinexon-sports.com/blog/data-analytics-in-sports/), [Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/)
 
 ### Acceleration and deceleration metrics
 
@@ -957,7 +923,7 @@ The sources give these details:
 
 - **What it measures:** How many times the athlete sped up or slowed down hard enough to count.
 - **Window or phase:** Not stated in the sources reviewed.
-- **Calculation:** Listed in the GPS Pro brochure ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)), in the Rhein-Neckar Loewen and Dutch case studies ([Rhein-Neckar Loewen case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf), [Dutch handball case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230615_Case_Study_Netherlands_Womens_National_Handball_Team_EN.pdf)), and as volleyball IMU metrics ([volleyball IMU post](https://kinexon-sports.com/blog/5-take-aways-why-performance-tracking-with-imu-is-a-game-changer-in-volleyball/)). Kinexon says a deceleration is a stop, a slowdown before a direction change, or a rapid drop in speed over a threshold ([basketball mechanical load post](https://kinexon-sports.com/blog/mechanical-load-basketball/)). Kinexon also says that in an average basketball game a player makes about 10 to 20 % more accelerations than decelerations, and a larger gap held for a long time may signal injury risk ([basketball mechanical load post](https://kinexon-sports.com/blog/mechanical-load-basketball/)). This is a vendor observation, not a threshold. Event detection rule: Not published.
+- **Calculation:** Listed in the GPS Pro brochure ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)), and as volleyball IMU metrics ([volleyball IMU post](https://kinexon-sports.com/blog/5-take-aways-why-performance-tracking-with-imu-is-a-game-changer-in-volleyball/)). Kinexon says a deceleration is a stop, a slowdown before a direction change, or a rapid drop in speed over a threshold ([basketball mechanical load post](https://kinexon-sports.com/blog/mechanical-load-basketball/)). Kinexon also says that in an average basketball game a player makes about 10 to 20 % more accelerations than decelerations, and a larger gap held for a long time may signal injury risk ([basketball mechanical load post](https://kinexon-sports.com/blog/mechanical-load-basketball/)). This is a vendor observation, not a threshold. Event detection rule: Not published.
 - **Thresholds:** Not published. Study settings (not Kinexon defaults):
   - 1.5 m/s^2 with at least 0.5 s duration, "as dictated by the proprietary software" ([Stone 2022 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8888863/)).
   - High-intensity accelerations above 2 m/s^2 and decelerations below -2 m/s^2 ([Carton-Llorente 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588589/), [Irid 2025 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12490299/)).
@@ -966,7 +932,7 @@ The sources give these details:
 - **Variants:** `Acceleration` and `Deceleration` are counted separately. The EHF EURO post also names them ([EHF EURO 2024 post](https://kinexon-sports.com/blog/behind-the-scenes-how-the-ehf-uses-sports-data-at-handball-euro-2024/)).
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match of event rules.
 - **What changes the number:** The threshold and duration, smoothing, and the data source. The same movement can count as zero, one, or two events under different rules.
-- **Sources:** [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [Rhein-Neckar Loewen case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf), [Dutch handball case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230615_Case_Study_Netherlands_Womens_National_Handball_Team_EN.pdf), [volleyball IMU post](https://kinexon-sports.com/blog/5-take-aways-why-performance-tracking-with-imu-is-a-game-changer-in-volleyball/), [basketball mechanical load post](https://kinexon-sports.com/blog/mechanical-load-basketball/), [Stone 2022 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8888863/), [Carton-Llorente 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588589/), [Irid 2025 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12490299/), [Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/), [EHF EURO 2024 post](https://kinexon-sports.com/blog/behind-the-scenes-how-the-ehf-uses-sports-data-at-handball-euro-2024/)
+- **Sources:** [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [volleyball IMU post](https://kinexon-sports.com/blog/5-take-aways-why-performance-tracking-with-imu-is-a-game-changer-in-volleyball/), [basketball mechanical load post](https://kinexon-sports.com/blog/mechanical-load-basketball/), [Stone 2022 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8888863/), [Carton-Llorente 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588589/), [Irid 2025 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12490299/), [Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/), [EHF EURO 2024 post](https://kinexon-sports.com/blog/behind-the-scenes-how-the-ehf-uses-sports-data-at-handball-euro-2024/)
 
 #### `High / very high acceleration and deceleration counts`; `High Intensity Accelerations`
 
@@ -989,14 +955,14 @@ The sources give these details:
 
 - **What it measures:** The hardest single acceleration or deceleration in the window.
 - **Window or phase:** The window you select.
-- **Calculation:** Listed in the GPS Pro brochure ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)). Kinexon describes the maximum as how rapidly an athlete increased velocity ([live GPS and recovery post](https://kinexon-sports.com/blog/combining-live-data-from-football-gps-tracker-and-recovery-devices/)) and recommends tracking maximum acceleration and deceleration in high-intensity football sessions ([football mechanical load post](https://kinexon-sports.com/blog/coaches-monitor-mechanical-loading/)). Sprint Diagnostics report a maximum acceleration ([Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/)). Formula, smoothing, and unit: Not published. The Wyoming football post also names maximum acceleration and deceleration ([Wyoming football post](https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/)).
+- **Calculation:** Listed in the GPS Pro brochure ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)). Kinexon describes the maximum as how rapidly an athlete increased velocity ([live GPS and recovery post](https://kinexon-sports.com/blog/combining-live-data-from-football-gps-tracker-and-recovery-devices/)) and recommends tracking maximum acceleration and deceleration in high-intensity football sessions ([football mechanical load post](https://kinexon-sports.com/blog/coaches-monitor-mechanical-loading/)). Sprint Diagnostics report a maximum acceleration ([Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/)). Formula, smoothing, and unit: Not published.
 - **Thresholds:** None.
 - **Inputs:** Acceleration.
 - **Units:** Not published.
 - **Variants:** `Acceleration (Max)` and `Deceleration (Max)`.
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
 - **What changes the number:** Filtering and smoothing, which strongly change a peak value, and the data source. Study processing for comparison (not a Kinexon default): a 1 Hz low-pass filter and central differences ([Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/)).
-- **Sources:** [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [live GPS and recovery post](https://kinexon-sports.com/blog/combining-live-data-from-football-gps-tracker-and-recovery-devices/), [football mechanical load post](https://kinexon-sports.com/blog/coaches-monitor-mechanical-loading/), [Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/), [Wyoming football post](https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/), [Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/)
+- **Sources:** [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [live GPS and recovery post](https://kinexon-sports.com/blog/combining-live-data-from-football-gps-tracker-and-recovery-devices/), [football mechanical load post](https://kinexon-sports.com/blog/coaches-monitor-mechanical-loading/), [Sprint Diagnostics post](https://kinexon-sports.com/blog/on-field-sprint-diagnostics/), [Bassek 2023 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10244993/)
 
 #### `Acceleration/Deceleration Zones` (Low, Medium, High, Very High)
 
@@ -1051,14 +1017,14 @@ The sources give these details:
 
 - **What it measures:** How far the athlete moved while the body's energy cost was high, which counts hard accelerations and fast running together.
 - **Window or phase:** Not stated in the sources reviewed.
-- **Calculation:** Vendor definition (paraphrased): the total distance covered at high energetic cost, combining speed and acceleration demands ([match day GPS post](https://kinexon-sports.com/blog/why-gps-player-performance-data-makes-soccer-training-more-effective-for-match-day/)). The GPS Pro brochure writes it as "High Metabolic Power Distance" in its metric list and as HMLD and HMDL in other places ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)). Stanford volleyball tracks "High Metabolic Load" in the app ([Stanford volleyball post](https://kinexon-sports.com/blog/how-stanford-volleyball-uses-micro-dose-training-to-stay-match-ready/)). The power threshold and model: Not published.
+- **Calculation:** Vendor definition (paraphrased): the total distance covered at high energetic cost, combining speed and acceleration demands ([match day GPS post](https://kinexon-sports.com/blog/why-gps-player-performance-data-makes-soccer-training-more-effective-for-match-day/)). The GPS Pro brochure writes it as "High Metabolic Power Distance" in its metric list and as HMLD and HMDL in other places ([GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf)). The power threshold and model: Not published.
 - **Thresholds:** Not published.
 - **Inputs:** Metabolic power and distance.
 - **Units:** Meters.
 - **Variants:** Four names appear: `High Metabolic Power Distance` (HMPD), `HMLD`, `HMDL`, and `High Metabolic Load`. The Bundesliga post also names it ([Bundesliga clubs post](https://kinexon-sports.com/blog/how-german-bundesliga-clubs-benefit-from-player-tracking/)).
 - **Comparison with standard methods or other vendors:** The closest Catapult metric is High Metabolic Load Distance (HMLD). Catapult sets the threshold at 25.5 W/kg by default, at team level ([Catapult metabolic power support page](https://support.catapultsports.com/hc/en-us/articles/9501243714575-Configuring-Metabolic-Power-Settings)). Its Vector Core page describes HMLD as the estimated distance at an energy expenditure above 25.5 W/kg, and adds that this equals running at a constant 5.5 m/s ([Catapult Vector Core page](https://core.catapultsports.com/hc/en-us/articles/7209919599375-Post-Activity-Parameters)). Both metrics count distance above a metabolic power cut-off, and Kinexon publishes no cut-off, so the values cannot be matched.
 - **What changes the number:** The metabolic power model and the power cut-off.
-- **Sources:** [match day GPS post](https://kinexon-sports.com/blog/why-gps-player-performance-data-makes-soccer-training-more-effective-for-match-day/), [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [Stanford volleyball post](https://kinexon-sports.com/blog/how-stanford-volleyball-uses-micro-dose-training-to-stay-match-ready/), [Bundesliga clubs post](https://kinexon-sports.com/blog/how-german-bundesliga-clubs-benefit-from-player-tracking/), [Catapult metabolic power support page](https://support.catapultsports.com/hc/en-us/articles/9501243714575-Configuring-Metabolic-Power-Settings), [Catapult Vector Core page](https://core.catapultsports.com/hc/en-us/articles/7209919599375-Post-Activity-Parameters)
+- **Sources:** [match day GPS post](https://kinexon-sports.com/blog/why-gps-player-performance-data-makes-soccer-training-more-effective-for-match-day/), [GPS Pro brochure](https://hs.kinexon.com/hubfs/SPO-Football-Collaterals/SPO_Brochure_Football_KINEXON%20PERFORM%20GPS%20Pro_EN.pdf), [Bundesliga clubs post](https://kinexon-sports.com/blog/how-german-bundesliga-clubs-benefit-from-player-tracking/), [Catapult metabolic power support page](https://support.catapultsports.com/hc/en-us/articles/9501243714575-Configuring-Metabolic-Power-Settings), [Catapult Vector Core page](https://core.catapultsports.com/hc/en-us/articles/7209919599375-Post-Activity-Parameters)
 
 #### `High Speed And Acceleration Distance`; `High speed and acceleration time`
 
@@ -1160,7 +1126,7 @@ The sources give these details:
 
 - **What it measures:** How much of the athlete's work was high-intensity and how much was easy.
 - **Window or phase:** Not stated in the sources reviewed.
-- **Calculation:** Vendor definition (paraphrased): shows whether athletes get a good balance of game-like intensity and controlled recovery work. The source is a Columbia basketball example that uses PERFORM IMU metrics (basketball load posts ([load management post](https://kinexon-sports.com/blog/basketball-performance-data-load-management/), [in-season post](https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/), [drill intensity post](https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/))). How the bands are set: Not published.
+- **Calculation:** Vendor definition (paraphrased): shows whether athletes get a good balance of game-like intensity and controlled recovery work. The source is a basketball example that uses PERFORM IMU metrics (basketball load posts ([load management post](https://kinexon-sports.com/blog/basketball-performance-data-load-management/), [in-season post](https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/), [drill intensity post](https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/))). How the bands are set: Not published.
 - **Thresholds:** Not published.
 - **Inputs:** Not published.
 - **Units:** Not published.
@@ -1224,14 +1190,14 @@ The sources give these details:
 
 - **What it measures:** What a typical and a high-end drill looks like for each drill type, so coaches can plan practices. Outputs: phase type, metrics normative range, and record count.
 - **Window or phase:** One record is one player in one phase ([Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/)).
-- **Calculation:** Vendor description (paraphrased): a table by phase type that shows a typical and a high-end range for chosen metrics and a record count. One record is one player in one phase, so 20 players in one warm-up gives 20 records, and two such warm-ups give 40. `POST` shows one session, and `DEVELOP` shows history with a minimum phase duration filter. You can export tables or all data ([Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/)). A Kinexon use case names this tool the Phase Index (basketball load posts ([load management post](https://kinexon-sports.com/blog/basketball-performance-data-load-management/), [in-season post](https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/), [drill intensity post](https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/))). The Phase Index widget guide also uses the name Drill Index for the insights it gives ([Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/)). How the normative range is calculated (for example, which percentiles): Not published. The Dutch handball federation splits history into quartiles for light (lowest 25 %), medium (25 to 75 %), and heavy (top 25 %) load. That is the federation's method, not a Kinexon default ([Dutch handball case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230615_Case_Study_Netherlands_Womens_National_Handball_Team_EN.pdf)).
+- **Calculation:** Vendor description (paraphrased): a table by phase type that shows a typical and a high-end range for chosen metrics and a record count. One record is one player in one phase, so 20 players in one warm-up gives 20 records, and two such warm-ups give 40. `POST` shows one session, and `DEVELOP` shows history with a minimum phase duration filter. You can export tables or all data ([Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/)). A Kinexon use case names this tool the Phase Index (basketball load posts ([load management post](https://kinexon-sports.com/blog/basketball-performance-data-load-management/), [in-season post](https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/), [drill intensity post](https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/))). The Phase Index widget guide also uses the name Drill Index for the insights it gives ([Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/)). How the normative range is calculated (for example, which percentiles): Not published.
 - **Thresholds:** The minimum phase duration is user-set. Defaults: Not published.
 - **Inputs:** Phase labels you assign and any metric.
 - **Units:** Counts and metric units.
 - **Variants:** The guide uses both Phase Index and Drill Index.
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
 - **What changes the number:** How finely you name phase types (Kinexon advises one type per drill, such as "3 on 2", not a generic "Drill"), the minimum duration, and the date range ([Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/)).
-- **Sources:** [Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/), basketball load posts ([load management post](https://kinexon-sports.com/blog/basketball-performance-data-load-management/), [in-season post](https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/), [drill intensity post](https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/)), [Dutch handball case study](https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230615_Case_Study_Netherlands_Womens_National_Handball_Team_EN.pdf)
+- **Sources:** [Phase Index guide](https://kinexon-sports.com/blog/kinexon-sports-app-guide-phase-index-widget/), basketball load posts ([load management post](https://kinexon-sports.com/blog/basketball-performance-data-load-management/), [in-season post](https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/), [drill intensity post](https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/))
 
 ### Position export
 
@@ -1341,7 +1307,7 @@ Kinexon publishes no formula for any metric, no default thresholds, no public AP
 - Any public product page, brochure, or metric list for KINEXON ONE, and any metric list for KINEXON POST. The sources name POST only as the Sports App view that shows one practice or match after it ends.
 - Anchor range for the IMU.
 
-These 18 metrics are name-only in public sources, with no Kinexon definition or calculation: `Load per Minute`, `Total Load`, `Max Jump Height Ratio`, `High Intensity Jump to Total Jump Ratio`, `landing load`, `vertical efforts`, `jump volume`, `Impacts`, `High Intensity Exertions`, `Anaerobic distance time`, `movement density`, `Changes of Orientation`, `High Intensity Runs`, `Sprint Duration`, `High Speed And Acceleration Distance`, `Time In Heart Rate Zones`, `Heart Rate Recoveries`, and `Percentage of maximum heart rate`.
+These 16 metrics are name-only in public sources, with no Kinexon definition or calculation: `Max Jump Height Ratio`, `High Intensity Jump to Total Jump Ratio`, `landing load`, `vertical efforts`, `jump volume`, `Impacts`, `High Intensity Exertions`, `Anaerobic distance time`, `movement density`, `Changes of Orientation`, `High Intensity Runs`, `Sprint Duration`, `High Speed And Acceleration Distance`, `Time In Heart Rate Zones`, `Heart Rate Recoveries`, and `Percentage of maximum heart rate`.
 
 Every other metric block contains at least one "Not published" detail. The position export block is the one exception, because the `floodlight` parser documents its columns.
 
@@ -1349,7 +1315,7 @@ Kinexon gates much of its educational material behind forms, so this page does n
 
 - No Kinexon academy, learning hub, knowledge base, glossary, white paper, or written webinar summary exists as a public metric reference on kinexon-sports.com. The industrial site kinexon.com has no athlete metric content.
 - All 49 landing pages on hs.kinexon.com for guides and webinar recordings show a form and 19 to 56 words of text. They include guides on tracking load with AAL, handball metrics, mechanical load in American football, American football data, the volleyball IMU, the GPS Pro app report, the demand planners for men and women, and microdosing and return to play.
-- The PERFORM LPS brochure, the basketball and handball IMU brochures, and the case studies for Texas A&M, Stanford, SD Eibar, the German Handball Federation, Rhein-Neckar Loewen, and the Dutch team have landing pages that sit behind forms. The two handball case studies are also open PDFs, and this page cites them.
+- The PERFORM LPS brochure, the basketball and handball IMU brochures, and the team case studies have landing pages that sit behind forms.
 - The 37 listed webinar recordings are video or form-gated. Three are on YouTube.
 - The three Sprint Session videos (one covers how to calculate physio load), the podcast audio, and the video of the 2026 Basketball Coaching and Performance Summit talk on athlete monitoring have no written text.
 - A search result described a KINEXON Cloud Uploader tool that uploads GPS data to create post data in the app. Its Microsoft Store page has no readable text, so this page does not rely on it.
@@ -1359,7 +1325,7 @@ Open public material on kinexon-sports.com and hs.kinexon.com includes:
 
 - The product pages for PERFORM IMU, LPS, and GPS Pro, the sport pages for basketball, handball, football, American football, hockey, and volleyball, and the technology pages. The ice hockey page lives at `/sports/hockey/`.
 - The blog. Its sitemap lists 222 posts, and this page cites about 40 of them.
-- The PDFs that open without a form: the IMU volleyball brochure, the GPS Pro football brochure, and the two handball case studies. The reference list of the Zecirovic study led to the GPS Pro brochure URL ([Zecirovic 2026 study](https://journal.aesasport.com/index.php/aesa/article/view/579)).
+- The PDFs that open without a form: the IMU volleyball brochure and the GPS Pro football brochure. The reference list of the Zecirovic study led to the GPS Pro brochure URL ([Zecirovic 2026 study](https://journal.aesasport.com/index.php/aesa/article/view/579)).
 - The Sports Performance Training Guides page (22 guides, all hosted behind forms), the Webinars and Events page (about 37 entries), the Sprint Sessions page (three videos of 1 to 2 minutes), and the podcast page (links to audio, no written summaries).
 
 ## Worked example: Jump Load in Python
@@ -1466,21 +1432,16 @@ The page uses these Kinexon sources. Kinexon's sports site is kinexon-sports.com
 - Kinexon blog, soccer vest: <https://kinexon-sports.com/blog/soccer-vest/>, accessed 2026-10-02.
 - Kinexon blog, LPS, GPS, and IMU compared: <https://kinexon-sports.com/blog/player-tracking-with-lps-gps-and-imu/>, accessed 2026-10-02.
 - Kinexon blog, sustaining game intensity: <https://kinexon-sports.com/blog/sustaining-game-intensity-athlete-performance-tracking/>, accessed 2026-10-02.
-- Kinexon blogs, Xavier, Columbia, and drill intensity in basketball: load management post: <https://kinexon-sports.com/blog/basketball-performance-data-load-management/>, in-season post: <https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/>, drill intensity post: <https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/>, accessed 2026-10-02.
+- Kinexon blogs, basketball load and drill intensity: load management post: <https://kinexon-sports.com/blog/basketball-performance-data-load-management/>, in-season post: <https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/>, drill intensity post: <https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/>, accessed 2026-10-02.
 - Kinexon blog, NHL practice and game data: <https://kinexon-sports.com/blog/bridging-the-gap-how-nhl-teams-align-practice-and-game-data-using-kinexon-perform/>, accessed 2026-10-02.
 - Kinexon blog, improving max speed: <https://kinexon-sports.com/blog/how-sports-performance-tracking-technology-improves-speed/>, accessed 2026-10-02.
-- Kinexon blog, University of Wyoming football: <https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/>, accessed 2026-10-02.
 - Kinexon blog, EHF EURO 2024 data: <https://kinexon-sports.com/blog/behind-the-scenes-how-the-ehf-uses-sports-data-at-handball-euro-2024/>, accessed 2026-10-02.
-- Kinexon case study, Rhein-Neckar Loewen (PDF): <https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230613_Case_Study_Rhein_Neckar_L%C3%B6wen_EN.pdf>, accessed 2026-10-02.
-- Kinexon case study, Netherlands women's handball (PDF): <https://hs.kinexon.com/hubfs/SPO-Handball-Collaterals/230615_Case_Study_Netherlands_Womens_National_Handball_Team_EN.pdf>, accessed 2026-10-02.
 - Kinexon product pages: PERFORM IMU, PERFORM LPS, PERFORM GPS Pro: PERFORM IMU page: <https://kinexon-sports.com/products/perform-imu/>, PERFORM LPS page: <https://kinexon-sports.com/products/perform-lps/>, PERFORM GPS Pro page: <https://kinexon-sports.com/products/perform-gps-pro/>, accessed 2026-10-02.
 - Kinexon sport pages (basketball, handball, football, American football, hockey, volleyball), same path pattern for each sport: <https://kinexon-sports.com/sports/volleyball/>, accessed 2026-10-02.
 - Kinexon press release, PERFORM GPS Pro launch: <https://kinexon-sports.com/pr/kinexon-launches-new-gps-based-player-tracking-system/>, accessed 2026-10-02.
-- Kinexon blog, Stanford volleyball micro-dose training: <https://kinexon-sports.com/blog/how-stanford-volleyball-uses-micro-dose-training-to-stay-match-ready/>, accessed 2026-10-02.
 - Kinexon blog, handball positions and metabolic power: <https://kinexon-sports.com/blog/which-handball-position-covers-the-most-ground/>, accessed 2026-10-02.
 - Kinexon blog, "From Court to Code" (IMU modes and exports): <https://kinexon-sports.com/blog/from-court-to-code-the-analytics-behind-athletic-success/>, accessed 2026-10-02.
 - Kinexon blog, what an IMU tracks in handball: <https://kinexon-sports.com/blog/what-is-an-imu-sensor-measuring-in-elite-handball/>, accessed 2026-10-02.
-- Kinexon blog, Arizona State volleyball jump count: <https://kinexon-sports.com/blog/arizona-state-womens-volleyballjump-count-performance-data/>, accessed 2026-10-02.
 - Kinexon blog, GPS Pro player tracking system (older post): <https://kinexon-sports.com/blog/revolutionary-football-player-tracking-system-how-kinexon-perform-gps-pro-is-changing-the-game/>, accessed 2026-10-02.
 - Kinexon sports data analytics page: <https://kinexon-sports.com/technology/sports-data-analytics/>, accessed 2026-10-02.
 - FIFA EPTS test report, Kinexon GPS PRO (Live), 2024 (device accuracy, not metrics): <https://kinexon-sports.com/uploads/images/Blog/Kinexon_GPS_PRO_Live_2024_Report_EPTS_FIFA-Quality_Report.pdf.pdf>, accessed 2026-10-02.

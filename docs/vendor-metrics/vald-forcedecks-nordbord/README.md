@@ -1139,7 +1139,6 @@ These are the public pages and documents behind the metric blocks. All were acce
 - A guide to using the External ForceDecks API: <https://support.vald.com/hc/en-au/articles/38086939480729-A-guide-to-using-the-External-ForceDecks-API>, accessed 2026-10-02.
 - Common tests and metrics for ForceDecks application: <https://support.vald.com/hc/en-au/articles/16299047617305-Common-tests-and-metrics-for-ForceDecks-application>, accessed 2026-10-02.
 - Centre of Pressure Measurement with ForceDecks: <https://support.vald.com/hc/en-au/articles/5000001373209-Centre-of-Pressure-Measurement-with-ForceDecks>, accessed 2026-10-02.
-- Cheat sheet: Quadrant Plots (PDF): <https://resources.vald.com/hubfs/VALD%20Cheat%20Sheets%20(Resource)/Quadrant_Plot_Natera.pdf>, accessed 2026-10-02.
 - Default result metrics in ForceDecks iOS: <https://support.vald.com/hc/en-au/articles/59342932219289-Default-result-metrics-in-ForceDecks-iOS>, accessed 2026-10-02.
 - Quick Data Quality Check in ForceDecks: <https://support.vald.com/hc/en-au/articles/5000482837017-Quick-Data-Quality-Check-in-ForceDecks>, accessed 2026-10-02.
 - ForceDecks Dynamic Strength Index (DSI) Reports: <https://support.vald.com/hc/en-au/articles/5000254279065-ForceDecks-Dynamic-Strength-Index-DSI-Reports>, accessed 2026-10-02.

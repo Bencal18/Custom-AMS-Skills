@@ -162,7 +162,7 @@ Use these notes for other tools:
 
 ## Example request
 
-> Show me whether Jordan's jump height change since preseason is real or just noise. Our CMJ typical error is 1.4 cm and squad SD is 4.8 cm.
+> Show me whether athlete A07's jump height change since preseason is real or just noise. Our CMJ typical error is 1.4 cm and squad SD is 4.8 cm.
 
 ## Check the result
 

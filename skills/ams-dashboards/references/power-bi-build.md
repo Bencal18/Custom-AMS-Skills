@@ -76,6 +76,8 @@ Use these visuals for the core screens:
 | Athlete profile | Line chart | Date; jump height, noise band low, noise band high |
 | Athlete profile | Matrix with a visual filter on the last 28 days | Wellness item by date; the raw answer |
 | Load | Matrix | Athlete by week; a text label such as `2,150 AU, 7 of 7 days` |
+| Game report | Table on a landscape page, sorted by group, then athlete, with no total row | Athlete, group, and one text label for each measure, such as `904 (108% of 839, n 6)`; the state |
+| Game report | Slicer and card | The game; the date, and the players with data out of the players who played |
 | Wellness | Matrix with background color | Athlete by date; total z-score, with a diverging color scale and the number in each cell |
 | Testing | Clustered bar chart and table | Athlete; change from baseline, noise band, and state wording |
 | Availability | Stacked column chart and table | Date; counts of full, modified, and out |
@@ -87,6 +89,19 @@ Follow these rules:
 - Put dates on a categorical axis, or turn on **Show items with no data**, where a missing day must stay visible. See the Power BI reference in the `ams-data-setup` skill.
 - Put a text box with the ACWR sentence directly under each visual that shows ACWR.
 - Use a color-blind-safe palette, such as blue and orange, and keep the number in the cell. See the `athlete-data-visualization` skill.
+
+### Print the game report
+
+Microsoft states that you cannot print from Power BI Desktop. Export the page to PDF, then print the PDF:
+
+1. Set a custom page size with the shape of the paper, such as 1056 by 816 pixels for landscape letter. The standard **Letter** page size is portrait.
+2. In the Power BI service, open the page, and pick the game.
+3. Select **Export**, then **PDF**, then **Current values**.
+4. Select **Only export current page**, then **Export**.
+
+In Power BI Desktop, use **File**, then **Export**, then **Export to PDF**. It exports every visible page.
+
+Make the table tall enough for every athlete. A table with a scroll bar exports only the rows at the top. Microsoft also states that unusual custom page sizes may cause problems in an export, so check the PDF before you hand it out.
 
 ### Show athletes only their own data
 
@@ -152,13 +167,16 @@ Run these checks before staff or athletes use the report:
 
 ## Sources
 
-These Microsoft pages support the steps in this file. Each was read on 2026-10-05:
+These Microsoft pages support the steps in this file. Each was read on 2026-10-05, unless the entry gives another date:
 
 - Power BI Desktop projects (PBIP): https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
 - Power BI project report folder and PBIR: https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report
 - Row-level security with Power BI: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security. Roles use DAX filters such as `[UserEmail] = USERPRINCIPALNAME()`. Members are added in the service. RLS restricts only users with **Viewer** permissions. **Test as role** uses your own identity for dynamic RLS.
 - Microsoft Fabric licenses and capacity: https://learn.microsoft.com/en-us/fabric/enterprise/licenses. Viewing rules for Pro, Premium Per User, capacities smaller than F64, and F64 or larger.
 - Publish to web from Power BI: https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web. Anyone on the internet can view a report published to the web, with no sign-in.
+- Export Power BI reports to PDF: https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-pdf. Read on 2026-12-30. Steps for the service and Desktop, **Current values**, **Only export current page**, and the limits on scroll bars and custom page sizes.
+- Print from the Power BI service: https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-print. Read on 2026-12-30. You cannot print from Power BI Desktop.
+- Apply page size and settings: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-display-settings. Read on 2026-12-30. Page types, including **Letter** and **Custom**, with the size in pixels.
 - Download Power BI Desktop: https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop. Minimum requirement Windows 10 or Windows Server 2016. Supported in Azure Virtual Desktop and Windows 365.
 
 The page layouts and the lookup-measure pattern are practical guidance from the authors of this repository.

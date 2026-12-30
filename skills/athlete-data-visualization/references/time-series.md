@@ -168,7 +168,7 @@ Use these notes for other tools:
 
 ## Example request
 
-> Plot Maya's weekly jump height since May and show me if she has dropped below her normal. We missed two weeks in July.
+> Plot athlete A07's weekly jump height since May and show me if it has dropped below normal for that athlete. We missed two weeks in July.
 
 ## Check the result
 
