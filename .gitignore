@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 
+# Real data for the dashboards template
+dashboards/data/clean/
+
 # Built skill zips
 dist/
 .pytest_cache/

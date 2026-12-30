@@ -68,19 +68,26 @@ Symmetry angle:             =IF(AND(B2>0,C2>0),(45-DEGREES(ATAN(C2/B2)))/90*100,
 
 When both limb values are present, the percentage difference formula above gives the same result as the published spreadsheet version, `((100/MAX)*MIN*-1+100)*IF(left<right,1,-1)` (Bishop et al., 2021). When one limb is blank, the published version returns 0, because `MIN` and `MAX` skip blank cells. Add the same blank check before you use it.
 
-Use this Python sketch to return every variant for one pair of values:
+Use this Python sketch to return every variant for one pair of values. Without a named dominant limb, it gives no LSI, and it calculates BAI-1 and the mean-referenced index as right minus left:
 
 ```python
 import math
 
-def symmetry_variants(right, left, dominant="right"):
-    d, nd = (right, left) if dominant == "right" else (left, right)
+def symmetry_variants(right, left, dominant=None):
+    if right is None or left is None:
+        return None                                   # a limb value is missing
+    named = dominant in ("right", "left")             # the user must name it
+    d, nd = (left, right) if dominant == "left" else (right, left)
+
+    def pct(top, bottom):
+        return top / bottom * 100 if bottom > 0 else None
+
     return {
-        "lsi_nondominant_over_dominant_pct": nd / d * 100,
-        "pct_difference_signed_right_positive": (right - left) / max(right, left) * 100,
-        "dominant_referenced_pct": (d - nd) / d * 100,
-        "bai1_pct": (d - nd) / (d + nd) * 100,
-        "mean_referenced_asymmetry_pct": (d - nd) / ((d + nd) / 2) * 100,
+        "lsi_nondominant_over_dominant_pct": pct(nd, d) if named else None,
+        "pct_difference_signed_right_positive": pct(right - left, max(right, left)),
+        "dominant_referenced_pct": pct(d - nd, d) if named else None,
+        "bai1_pct": pct(d - nd, d + nd),
+        "mean_referenced_asymmetry_pct": pct(d - nd, (d + nd) / 2),
         "log_ratio_pct": 100 * math.log(right / left) if right > 0 and left > 0 else None,
         "symmetry_angle_pct": (45 - math.degrees(math.atan(left / right))) / 90 * 100
         if right > 0 and left > 0 else None,  # undefined for zero or negative values

@@ -110,7 +110,7 @@ These are the mistakes most often made with GymAware data:
 
 - Calling `meanVelocity` mean propulsive velocity. GymAware does not provide mean propulsive velocity.
 - Treating set-level fields in `/summaries` as set averages. They come from one rep, and `peakVelocity` may come from a different rep than `meanVelocity`.
-- Assuming a velocity loss reference rep. GymAware's examples use the first rep. VALD's article uses the fastest rep. In the made-up example set from the research, where rep 2 is fastest, the last rep shows 23.7% against the first rep and 27.6% against the fastest rep. State which one you use.
+- Assuming a velocity loss reference rep. GymAware's examples use the first rep. VALD's article uses the fastest rep. In the made-up set in [velocity-loss.md](velocity-loss.md), where rep 2 is fastest, the last rep shows 19.7% against the first rep and 24.3% against the fastest rep. State which one you use.
 - Looking for a velocity loss field. The API has none. Compute it from `/reps`.
 - Parsing the response as one JSON array. It is a stream of one JSON object per line.
 - Sending only `start` or only `end`, or using a window longer than 1 month. Send both, or neither.

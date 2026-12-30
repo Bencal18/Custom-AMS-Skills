@@ -142,7 +142,7 @@ Follow these steps to turn Polar Team Pro data into the athlete, session, and me
 7. Convert times. Parse the date-times. Take `session_date` from `trimmed_start_time`, which is local time, and set `time_zone` from the team's location. Convert `PT` durations and `duration_ms` to seconds or minutes, and say which in `unit`.
 8. Reshape to one row per athlete, session, and measure. Use `bilateral` for `side` and `1` for `trial_number`. Set `source_record_id` to the `player_session_id`. For zones, write one `measure_name` for each zone, for example `hr_zone_3_time_s`.
 9. Give each phase its own `session_id`, for example `S0101-P1`, if you load phases. Never add phase rows to the whole-session row.
-10. Remove duplicates on `player_session_id` and `measure_name`. The same player session can arrive through a team session and through the player list.
+10. Remove duplicates on `player_session_id`, `session_id`, and `measure_name`. Phases share the `player_session_id` of the whole session, so without `session_id` this step would delete them. The same player session can arrive through a team session and through the player list.
 11. Keep `type=INDIVIDUAL` player sessions in a separate `session_type`. They come from a linked Flow account. Polar's own reports leave them out.
 12. Check each summary. Compare the sum of `in_zone` and `out_of_heart_rate_zones` with `duration_ms`. Record any gap.
 13. Throttle requests to 1 per second, and refresh the token before 12 hours pass.

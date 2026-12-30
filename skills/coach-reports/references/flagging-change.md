@@ -206,7 +206,7 @@ VAR vals =
             ADDCOLUMNS ( VALUES ( dates[date] ), "@v", [Test value (cm)] ),
             DATESBETWEEN ( dates[date], MIN ( baseline_pick[date] ), MAX ( baseline_pick[date] ) )
         ),
-        dates[date] <> d && NOT ISBLANK ( [@v] )
+        dates[date] < d && NOT ISBLANK ( [@v] )
     )
 RETURN IF ( ISFILTERED ( baseline_pick[date] ), COUNTROWS ( vals ) + 0 )
 
@@ -218,7 +218,7 @@ VAR vals =
             ADDCOLUMNS ( VALUES ( dates[date] ), "@v", [Test value (cm)] ),
             DATESBETWEEN ( dates[date], MIN ( baseline_pick[date] ), MAX ( baseline_pick[date] ) )
         ),
-        dates[date] <> d && NOT ISBLANK ( [@v] )
+        dates[date] < d && NOT ISBLANK ( [@v] )
     )
 RETURN IF ( ISFILTERED ( baseline_pick[date] ), AVERAGEX ( vals, [@v] ) )
 

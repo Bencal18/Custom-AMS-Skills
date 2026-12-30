@@ -64,7 +64,7 @@ Time on ice usually arrives as `mm:ss` text, such as `17:10`. A spreadsheet may 
 =VALUE(LEFT(E2,FIND(":",E2)-1))+VALUE(MID(E2,FIND(":",E2)+1,2))/60
 ```
 
-If the cell already holds a time value, the spreadsheet has read `mm:ss` as `hh:mm`. Multiply that value by 24, not by 1,440, to get minutes. Check one row by hand.
+If the cell already holds a time value, check how the spreadsheet read it. If it read `17:10` as 17 hours 10 minutes, multiply by 24 to get minutes. If it read 17 minutes 10 seconds, multiply by 1,440. Check one row by hand.
 
 Use this Python code for the rate, the estimate, and the leave-one-game-out check. `games` holds one row per measured game for one athlete, with the columns `game`, `toi` (`mm:ss` text), and `load`:
 
@@ -151,7 +151,7 @@ The wrong denominator gives a very different number. Each game recording lasted 
 
 These choices change the estimate even when the athlete's game does not:
 
-- **Playing time does not scale load in a straight line.** In Danish elite ice hockey, players with more time on ice had fewer accelerations and decelerations per minute and less time above 85% of maximal heart rate (r = −0.63 to −0.18) (Rago et al., 2022, *Journal of Human Kinetics*). A constant rate can overestimate a long game and underestimate a short one. Watch for this in the held-out errors.
+- **Playing time does not scale load in a straight line.** In Danish elite ice hockey, players with more time on ice had fewer accelerations and decelerations per minute and less time above 85% of maximal heart rate (r = −0.63 to −0.18), but higher mean and peak heart rate (r = 0.20 to 0.53) (Rago et al., 2022, *Journal of Human Kinetics*). For accelerometer load, a constant rate can overestimate a long game and underestimate a short one. For heart rate load, the direction is not clear. Watch for this in the held-out errors.
 - **Position.** Ice hockey defensemen play more minutes at a lower intensity per minute than forwards (Allard et al., 2022; Lignell et al., 2018). Do not apply a forward's rate to a defenseman.
 - **Game situation.** Skating speed differed by game situation, such as power play and penalty kill, for both defense and forwards (Douglas & Kennedy, 2020). A game with more special-teams time can have a different rate.
 - **Period.** Load per period changed across a game. In varsity hockey, Banister TRIMP rose from period 1 to period 3 (Bigg et al., 2021). In professional hockey, load per minute fell in period 3 (Allard et al., 2022).

@@ -95,7 +95,7 @@ Use row-level security (RLS). A slicer or a page filter is not security, because
 1. In the `athletes` table, keep an `email` column that holds each athlete's sign-in name. Power BI compares it with `USERPRINCIPALNAME()`, which in the service returns the user principal name. That is usually, but not always, the email address.
 2. Create a role, such as `Athlete`, with this filter on `athletes`: `[email] = USERPRINCIPALNAME()`. The relationships carry the filter to every fact table.
 3. In the same role, block squad-level tables, such as the data quality and import log tables, with the filter `FALSE()`.
-4. Create a second role, such as `Staff`, with no filter.
+4. Create staff roles that match your access table. Filter `athletes` on `group` for a coach who may see one team only. Use a role with no filter only for staff who may see every athlete and every measure.
 5. Publish the report to a workspace your organization owns.
 6. In the Power BI service, add members to each role. You cannot assign members in Power BI Desktop.
 7. Give athletes the **Viewer** role on the workspace, or share an app with them. RLS applies only to viewers. It does not apply to workspace Admin, Member, or Contributor roles.

@@ -95,7 +95,7 @@ def session_loads(measures):
     m.loc[m.status != "ok", "value"] = np.nan
     keys = ["athlete_id", "measure_date", "session_id", "measure_name"]
     check_unique(m[m.status == "ok"], keys, "session RPE and duration")
-    m = m.sort_values("status").drop_duplicates(keys)  # One row per key; an ok row sorts first.
+    m = m.sort_values("status", key=lambda s: s.ne("ok"), kind="stable").drop_duplicates(keys)  # One row per key; an ok row sorts first.
     wide = m.pivot(index=["athlete_id", "measure_date", "session_id"], columns="measure_name",
                    values="value").reset_index()
     for col in ["session_rpe_cr10", "session_duration"]:
@@ -155,6 +155,7 @@ def external_daily(measures, roster):
     m["value"] = to_number(m.value)
     m.loc[m.status != "ok", "value"] = np.nan
     m["date"] = pd.to_datetime(m.measure_date)
+    check_unique(m[m.status == "ok"], ["athlete_id", "date", "session_id", "measure_name"], "GPS distance")
     agg = (m.groupby(["athlete_id", "date", "measure_name"])
            .value.apply(lambda s: s.sum() if s.notna().all() else np.nan)
            .unstack().reset_index())
@@ -173,7 +174,7 @@ def weekly_load(daily):
     g = d.groupby(["athlete_id", "week_start"])
     w = g.agg(days_on_roster=("date", "count"),
               days_complete=("srpe_load_au", lambda s: int(s.notna().sum())),
-              srpe_week_au=("srpe_load_au", "sum"),
+              srpe_week_au=("srpe_load_au", lambda s: s.sum(min_count=1)),
               distance_week_m=("distance_m", lambda s: s.sum() if s.notna().all() else np.nan),
               hsr_week_m=("hsr_m", lambda s: s.sum() if s.notna().all() else np.nan),
               distance_days_missing=("distance_m", lambda s: int(s.isna().sum())),
@@ -181,7 +182,7 @@ def weekly_load(daily):
               days_modified=("availability", lambda s: int((s == "modified").sum()))).reset_index()
     w["week_complete"] = np.where((w.days_complete == 7) & (w.days_on_roster == 7), "yes", "no")
     w["days_label"] = w.days_complete.astype(str) + " of 7 days"
-    w["week_label"] = [f"{t:,.0f} AU, {d}" for t, d in zip(w.srpe_week_au, w.days_label)]
+    w["week_label"] = [f"No data, {d}" if pd.isna(t) else f"{t:,.0f} AU, {d}" for t, d in zip(w.srpe_week_au, w.days_label)]
     return w
 
 
@@ -249,6 +250,7 @@ def test_day_values(measures, measure="cmj_jump_height", trials_needed=3):
     m["value"] = to_number(m.value)
     m["date"] = pd.to_datetime(m.measure_date)
     ok = m[(m.status == "ok") & m.value.notna()]
+    check_unique(ok, ["athlete_id", "date", "session_id", "side", "trial_number"], "jump trials")
     g = ok.groupby(["athlete_id", "date"]).value.agg(["mean", "count"]).reset_index()
     g = g.rename(columns={"mean": "value", "count": "trials_ok"})
     attempted = m.groupby(["athlete_id", "date"]).size().reset_index(name="trials_attempted")
@@ -391,7 +393,7 @@ def data_quality(measures, roster, sessions_load, log):
     m["date"] = pd.to_datetime(m.measure_date)
     active = roster.groupby("date").athlete_id.nunique().rename("athletes_on_roster")
     form_days = roster[roster.date.dt.weekday != 6].groupby("date").athlete_id.nunique().rename("forms_expected")
-    forms = (m[m.source == "wellness_form"].groupby("date").athlete_id.nunique().rename("forms_received"))
+    forms = (m[(m.source == "wellness_form") & (m.status == "ok")].groupby("date").athlete_id.nunique().rename("forms_received"))
     rpe_exp = sessions_load.groupby("date").size().rename("ratings_expected")
     rpe_got = sessions_load[sessions_load.session_rpe_cr10.notna()].groupby("date").size().rename("ratings_received")
     fails = m[m.status == "device_failure"].groupby("date").size().rename("device_failure_rows")
@@ -425,8 +427,9 @@ def athlete_day(daily, wellness, results, settings):
     out = out.merge(answered, on=["athlete_id", "date"], how="left")
     out["form_submitted"] = np.where(out.any_answer.eq(True), "yes", "no")
     out = out.drop(columns="any_answer")
-    out.loc[out.date.dt.weekday == 6, "form_submitted"] = "not expected"
-    out["wellness_status"] = out.wellness_status.fillna("no form")
+    out.loc[(out.date.dt.weekday == 6) & (out.form_submitted == "no"), "form_submitted"] = "not expected"
+    no_total = np.where(out.form_submitted == "yes", "incomplete form", "no form")
+    out["wellness_status"] = out.wellness_status.fillna(pd.Series(no_total, index=out.index))
     review_z = float(settings["wellness_review_z"])
     out["wellness_review"] = np.where(out.wellness_total_z <= review_z, "review", "")
 

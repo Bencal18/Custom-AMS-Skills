@@ -418,6 +418,8 @@ Use a 95 percent band unless the user chooses another level. This is a choice, a
 | Beyond the SWC | The change minus the noise band is beyond the SWC. For a rise, change minus band is above the SWC. For a drop, change plus band is below minus the SWC. | Larger than measurement error, and its likely range lies beyond the smallest worthwhile change. |
 | Not enough data | The new value, the baseline, or the TE is missing. | Not enough data to judge the change. |
 
+When the whole likely range is inside ±SWC, "real, but smaller than the SWC" is also correct for a change that is larger than error.
+
 If a change lies beyond the band in the direction the user did not choose, report it with its direction, and do not compare it to the SWC unless the user asks.
 
 This interval rule follows Swinton and colleagues (2018), who classify a change by whether the confidence interval for the true change lies in a pre-defined region, such as beyond the SWC. A change whose likely range spans both worthwhile and trivial values is unclear.
@@ -515,7 +517,7 @@ These are the mistakes AI tools and spreadsheets make most often when they judge
 
 Run these checks on the result:
 
-- Recompute TE by hand from the first three athletes' differences and the full SD. Confirm it equals the SD divided by 1.414.
+- Recompute the first three athletes' differences by hand. Then recompute the SD of all the differences, divide it by 1.414, and confirm it matches the reported TE.
 - Confirm the unit of TE, the noise band, and the SWC is the unit of the measure, or percent.
 - Confirm the band uses `sqrt(1 + 1/n)` with the right `n`, and that the assumptions are listed beside it.
 - Count the changes beyond the noise band when nothing was done. With all assumptions met, expect about 5 percent when you look in both directions, or 2.5 percent in one direction. A result labeled Beyond the SWC is rarer by chance. A much larger share suggests the TE is too small or an assumption fails. It can also reflect a real change across the squad, for example after a block of matches.

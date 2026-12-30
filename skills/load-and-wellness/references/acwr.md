@@ -431,9 +431,9 @@ The same EWMA start-up values from two start values show how much the start matt
 | 2026-08-30 | 0.68 | 0.73 |
 | 2026-08-31 | 0.98 | 1.03 |
 | 2026-09-01 | 1.20 | 1.26 |
-| 2026-09-02 | 1.20 | 1.25 |
+| 2026-09-02 | 1.20 | 1.26 |
 | 2026-09-03 | 1.30 | 1.35 |
-| 2026-09-04 | 1.30 | 1.34 |
+| 2026-09-04 | 1.30 | 1.35 |
 | 2026-09-05 | 1.21 | 1.25 |
 | 2026-09-06 | 0.98 | 1.01 |
 
@@ -449,7 +449,7 @@ These choices change the result even when the athlete's training does not:
 
 - Variant. On day 35 of the worked example, the same load gives 1.40 coupled, 1.62 uncoupled, and 0.98 EWMA (start-up value).
 - Window lengths. A 7:21 coupled ratio on day 35 of the worked example gives 1.33 instead of 1.40. Studies have used 1 to 8 weeks for chronic load (Impellizzeri et al., 2020b).
-- Day of the week. EWMA ACWR drops on rest days and rises on training days. In the worked example it moved from 1.21 on Saturday to 0.98 on Sunday. Compare values on the same weekday.
+- Day of the week. EWMA ACWR drops on rest days. It can also drop on a training day that is light compared with recent days. In the worked example it moved from 1.21 on Saturday to 0.98 on Sunday. Compare values on the same weekday.
 - EWMA start value. Starting both EWMAs at the week 1 mean (307.1 AU) instead of the day 1 load (450 AU) changes day 28 from 0.68 to 0.73. Early EWMA values depend on the start (Wang et al., 2020). The start value carries 14.5% of the 28-day EWMA on day 28 and 2.0% on day 56.
 - Rest days versus missing days. Treating a missing day as `0` lowers both loads. Dropping rest-day rows makes a 7-row window span more than 7 days, and EWMA then skips the rest days instead of counting them as `0`.
 - Injured, ill, or modified-training days. These lower the load for reasons the ratio cannot show. Mark them, and report the loads with a note for those weeks.

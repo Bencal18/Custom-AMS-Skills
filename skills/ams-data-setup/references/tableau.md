@@ -83,7 +83,7 @@ Squad mean CMJ, one value per athlete (cm):
 AVG({ INCLUDE [athlete_id] : MAX(IF [measure_name] = "cmj_jump_height" AND [unit] = "cm" AND [status] = "ok" THEN [value] END) })
 
 Athletes with a CMJ value:
-COUNTD(IF [measure_name] = "cmj_jump_height" AND [status] = "ok" AND NOT ISNULL([value]) THEN [athlete_id] END)
+COUNTD(IF [measure_name] = "cmj_jump_height" AND [unit] = "cm" AND [status] = "ok" AND NOT ISNULL([value]) THEN [athlete_id] END)
 ```
 
 Do not average a FIXED expression over rows. A FIXED value repeats on every row of that athlete, so `AVG` weights it by the number of rows again.
@@ -92,7 +92,7 @@ Do not average a FIXED expression over rows. A FIXED value repeats on every row 
 
 Tableau Desktop pivots columns to rows, not rows to columns. When a formula needs two measures on one row, such as session RPE and minutes, use one of these:
 
-- A rows-to-columns pivot in Tableau Prep. The pivot aggregates values, so check that each key has one row first.
+- A rows-to-columns pivot in Tableau Prep. The pivot aggregates values, so check that each key has one row first. Remove `source` before the pivot, after you keep one source for each measure.
 - An aggregate calculation with the key fields on the view, such as `MAX(IF [measure_name] = "rpe_cr10" THEN [value] END)`.
 
 ### Handle dates and time zones

@@ -59,18 +59,18 @@ To use velocity loss as a stopping rule during a set, calculate the stopping vel
 stop_velocity_m_s = v_reference × (1 − threshold_pct ÷ 100)
 ```
 
-Use these spreadsheet formulas, with one set's rep velocities in `B2:B20`, sorted by rep number, and blank cells after the last rep. The `LOOKUP(2,1/(B2:B20<>""),B2:B20)` part returns the last filled cell, so the formula works for any set length up to 19 reps:
+Use these spreadsheet formulas, with one set's rep velocities in `B2:B20`, sorted by rep number, and blank cells after the last rep. The `LOOKUP(2,1/(B2:B20<>""),B2:B20)` part returns the last filled cell, so the formula works for any set length from 2 to 19 reps. A set with 1 rep, or with a failed rep stored as 0, gives a blank:
 
 ```text
-fastest rep:  =(MAX(B2:B20)-LOOKUP(2,1/(B2:B20<>""),B2:B20))/MAX(B2:B20)*100
-first rep:    =(B2-LOOKUP(2,1/(B2:B20<>""),B2:B20))/B2*100
+fastest rep:  =IF(OR(COUNT(B2:B20)<2,COUNTIF(B2:B20,"<=0")>0),"",(MAX(B2:B20)-LOOKUP(2,1/(B2:B20<>""),B2:B20))/MAX(B2:B20)*100)
+first rep:    =IF(OR(COUNT(B2:B20)<2,COUNTIF(B2:B20,"<=0")>0),"",(B2-LOOKUP(2,1/(B2:B20<>""),B2:B20))/B2*100)
 ```
 
 These work in Excel and LibreOffice. Google Sheets does not treat the `LOOKUP` part as an array on its own, so it returns the first cell instead of the last. In Google Sheets, wrap each formula in `ARRAYFORMULA`:
 
 ```text
-fastest rep:  =ARRAYFORMULA((MAX(B2:B20)-LOOKUP(2,1/(B2:B20<>""),B2:B20))/MAX(B2:B20)*100)
-first rep:    =ARRAYFORMULA((B2-LOOKUP(2,1/(B2:B20<>""),B2:B20))/B2*100)
+fastest rep:  =ARRAYFORMULA(IF(OR(COUNT(B2:B20)<2,COUNTIF(B2:B20,"<=0")>0),"",(MAX(B2:B20)-LOOKUP(2,1/(B2:B20<>""),B2:B20))/MAX(B2:B20)*100))
+first rep:    =ARRAYFORMULA(IF(OR(COUNT(B2:B20)<2,COUNTIF(B2:B20,"<=0")>0),"",(B2-LOOKUP(2,1/(B2:B20<>""),B2:B20))/B2*100))
 ```
 
 Sort by a numeric rep column. If rep numbers are stored as text, convert them first with `=VALUE(A2)`, because text sorts "10" before "2".
@@ -86,11 +86,13 @@ out["vl_fastest_pct"] = (out.v_fastest - out.v_last) / out.v_fastest * 100
 out["vl_first_pct"] = (out.v_first - out.v_last) / out.v_first * 100
 out["fastest_not_first"] = out.v_fastest > out.v_first
 out.loc[out.n < 2, ["vl_fastest_pct", "vl_first_pct"]] = float("nan")  # 1-rep sets
+out["failed_rep"] = reps.min() <= 0
+out.loc[out.failed_rep, ["vl_fastest_pct", "vl_first_pct"]] = float("nan")
 ```
 
 ### Calculate it in Power BI and Tableau
 
-These versions take the last completed rep as the highest rep number with a velocity, as the spreadsheet `LOOKUP` does, so a gap in the middle of the set is skipped. A set with fewer than 2 reps with a velocity gives a blank, as the Python version does. A rep stored as 0 m/s gives a blank and a flag, because a failed rep is not a completed rep. Leave failed reps out, or code them with a reason, and note them.
+These versions take the last completed rep as the highest rep number with a velocity, as the spreadsheet `LOOKUP` does, so a gap in the middle of the set is skipped. A set with fewer than 2 reps with a velocity gives a blank, as the spreadsheet and Python versions do. A rep stored as 0 m/s gives a blank and a flag, because a failed rep is not a completed rep. Leave failed reps out, or code them with a reason, and note them.
 
 Both versions assume a `reps` table with one row per rep: `set_id` (one code per athlete, date, exercise, and set), `rep_number`, `mv_m_s`, and `status`. Show the results with one set per row.
 
@@ -186,7 +188,7 @@ Blanks behave this way in each tool:
 - Power BI: a blank compares as 0, so `reps[mv_m_s] <= 0` alone would count blank reps as failed. The `NOT ISBLANK` test stops that. `LASTNONBLANKVALUE` skips reps with no velocity, so a gap in the set is skipped.
 - Both: the first rep is the lowest rep number with a velocity, as the Python version takes the first value with `first`. The spreadsheet takes cell `B2` whether or not it holds a value.
 - Tableau: a null velocity is skipped by `MAX` and `COUNT`. `IIF` returns its fourth argument, 0, for a null velocity in the count of failed reps.
-- Both: a set with no reps gives a blank, where the spreadsheet gives `#N/A`.
+- Both: a set with no reps gives a blank, as the spreadsheet does.
 
 ## Calculate the metric
 

@@ -504,12 +504,13 @@ def build_pages():
     # 2. Athlete profile
     p = Page("athlete_profile", "Athlete profile")
     p.add("athlete", 16, 8, 320, 64, slicer(col("athletes", "name"), "Athlete"))
-    p.add("intro", 352, 8, 912, 64, textbox("Pick one athlete. Every chart compares the athlete with their own data. Rest days show as 0. Missing days show as gaps."))
+    p.add("intro", 352, 8, 912, 64, textbox("Pick one athlete. Every chart compares the athlete with their own data. A rest day is 0 and a missing day is blank, so neither shows a column. A line can join across missing days. The Load page counts them."))
     p.add("load", 16, 80, 760, 300, visual("lineClusteredColumnComboChart", {
         "Category": [proj(col("dates", "date"))],
-        "ColumnY": [proj(mea(A, "Daily load (AU)"))],
-        "Y": [proj(mea(A, "Acute load, one athlete (AU)")), proj(mea(A, "Chronic load, one athlete (AU)"))],
-    }, "Daily session RPE load, with 7-day and 28-day mean daily load"))
+        "Y": [proj(mea(A, "Daily load (AU)"))],
+        "Y2": [proj(mea(A, "Acute load, one athlete (AU)")), proj(mea(A, "Chronic load, one athlete (AU)"))],
+    }, "Daily session RPE load, with 7-day and 28-day mean daily load",
+        objects={"valueAxis": [{"properties": {"secShow": lit("false")}}]}))  # All three are AU, so use one axis.
     p.add("jump", 784, 80, 480, 300, visual("lineChart", {
         "Category": [proj(col("dates", "date"))],
         "Y": [proj(mea("test_results", "Jump height, one athlete (cm)")),

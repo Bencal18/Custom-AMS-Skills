@@ -772,13 +772,13 @@ The sources give these details:
 - **What it measures:** How close to the athlete's own top speed the athlete ran.
 - **Window or phase:** Not stated in the sources reviewed.
 - **Calculation:** Vendor definition (paraphrased): the percentage of the athlete's overall maximum speed reached in practice ([live GPS and recovery post](https://kinexon-sports.com/blog/combining-live-data-from-football-gps-tracker-and-recovery-devices/)). Kinexon defines relative speed zones as percentages of the athlete's maximum speed ([football GPS tracker post](https://kinexon-sports.com/blog/gps-tracker-for-football-players/)). Coaches can set their own percentage for each zone ([max speed post](https://kinexon-sports.com/blog/how-sports-performance-tracking-technology-improves-speed/)). Restatement (not a Kinexon statement): speed divided by the athlete's maximum speed. Which maximum is used (season, all time, rolling): Not published.
-- **Thresholds:** Not published as defaults. Kinexon's return-to-play examples use targets of 70 to 75 %, 80 to 85 %, and 88 to 92 % of max speed in stages, and at least 95 % before game activation ([ACL return-to-play post](https://kinexon-sports.com/blog/acl-injuries-in-american-football-why-data-informed-return-to-play-protocols-protect-athletes/)). These are example targets, not defaults.
+- **Thresholds:** Not published as defaults.
 - **Inputs:** Speed and the stored maximum.
 - **Units:** Percent.
 - **Variants:** Two names appear: `Percentage of Max Speed` and `% of Max Speed`.
 - **Comparison with standard methods or other vendors:** No source supports a cross-vendor match.
 - **What changes the number:** The stored maximum. A coach quoted on the American football page says the system updates past records when an athlete sets a new maximum speed ([sport pages](https://kinexon-sports.com/sports/volleyball/)). So a new maximum changes earlier percentages.
-- **Sources:** [live GPS and recovery post](https://kinexon-sports.com/blog/combining-live-data-from-football-gps-tracker-and-recovery-devices/), [football GPS tracker post](https://kinexon-sports.com/blog/gps-tracker-for-football-players/), [max speed post](https://kinexon-sports.com/blog/how-sports-performance-tracking-technology-improves-speed/), [ACL return-to-play post](https://kinexon-sports.com/blog/acl-injuries-in-american-football-why-data-informed-return-to-play-protocols-protect-athletes/), [sport pages](https://kinexon-sports.com/sports/volleyball/)
+- **Sources:** [live GPS and recovery post](https://kinexon-sports.com/blog/combining-live-data-from-football-gps-tracker-and-recovery-devices/), [football GPS tracker post](https://kinexon-sports.com/blog/gps-tracker-for-football-players/), [max speed post](https://kinexon-sports.com/blog/how-sports-performance-tracking-technology-improves-speed/), [sport pages](https://kinexon-sports.com/sports/volleyball/)
 
 #### `Total Distance`; `Distance`; `Total Yardage`
 
@@ -1467,7 +1467,6 @@ The page uses these Kinexon sources. Kinexon's sports site is kinexon-sports.com
 - Kinexon blog, LPS, GPS, and IMU compared: <https://kinexon-sports.com/blog/player-tracking-with-lps-gps-and-imu/>, accessed 2026-10-02.
 - Kinexon blog, sustaining game intensity: <https://kinexon-sports.com/blog/sustaining-game-intensity-athlete-performance-tracking/>, accessed 2026-10-02.
 - Kinexon blogs, Xavier, Columbia, and drill intensity in basketball: load management post: <https://kinexon-sports.com/blog/basketball-performance-data-load-management/>, in-season post: <https://kinexon-sports.com/blog/basketball-in-season-load-management-performance-data/>, drill intensity post: <https://kinexon-sports.com/blog/basketball-drill-intensity-weekly-load-targets/>, accessed 2026-10-02.
-- Kinexon blog, ACL return to play in American football: <https://kinexon-sports.com/blog/acl-injuries-in-american-football-why-data-informed-return-to-play-protocols-protect-athletes/>, accessed 2026-10-02.
 - Kinexon blog, NHL practice and game data: <https://kinexon-sports.com/blog/bridging-the-gap-how-nhl-teams-align-practice-and-game-data-using-kinexon-perform/>, accessed 2026-10-02.
 - Kinexon blog, improving max speed: <https://kinexon-sports.com/blog/how-sports-performance-tracking-technology-improves-speed/>, accessed 2026-10-02.
 - Kinexon blog, University of Wyoming football: <https://kinexon-sports.com/blog/kinexon-football-analytics-wyoming/>, accessed 2026-10-02.

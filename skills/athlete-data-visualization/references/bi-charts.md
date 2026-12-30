@@ -17,11 +17,11 @@ Build every chart with the rules in the other reference files of this skill. Onl
 - Relationships: within-athlete and between-athlete scatter plots, lag panels, and the paired limb chart.
 - Color-blind-safe palettes, direct labels, and alt text.
 
-Both tools assume the model in the `ams-data-setup` skill's `power-bi.md` and `tableau.md` references, if that skill is installed: a long `measures` table, an `athletes` table, a `reliability` table with each measure's TE, and a marked `dates` table in Power BI or a calendar scaffold in Tableau.
+Both tools assume the model in the `ams-data-setup` skill's `power-bi.md` and `tableau.md` references, if that skill is installed: a long `measures` table, an `athletes` table, a `reliability` table with each measure's TE, and a marked `dates` table in Power BI or a calendar scaffold in Tableau. In Tableau, add the `reliability` table to the data source too, related to `measures` on `measure_name`.
 
 ### Build the noise band measures
 
-Every TE band in this file uses `baseline mean ± 1.96 × TE × √(1 + 1/n)`. Take TE from a test-retest study. Never use the athlete's own values as TE. The 95 percent level is a choice. Hopkins (2017) uses the same TE × √(1 + 1/n) error for a change from the mean of several tests.
+Every TE band in this file uses `baseline mean ± multiplier × TE × √(1 + 1/n)`. The multiplier is 1.96, or the t value when TE comes from few athletes. Take TE from a test-retest study. Never use the athlete's own values as TE. The 95 percent level is a choice. Hopkins (2017) uses the same TE × √(1 + 1/n) error for a change from the mean of several tests.
 
 When no TE exists, you may draw a usual-variation band instead: `baseline mean ± t(n − 1) × baseline SD × √(1 + 1/n)`, from at least 10 stable values. Get t from `T.INV.2T(0.05, n − 1)` in DAX. Follow the rules in the time series reference: label it usual variation, never noise or measurement error, and show only two states, inside or outside.
 
@@ -31,10 +31,14 @@ In Power BI, use these DAX measures. `Baseline mean (cm)` and `Baseline n` come 
 TE (cm) =
 LOOKUPVALUE ( reliability[te], reliability[measure_name], "cmj_jump_height" )
 
+TE multiplier =
+LOOKUPVALUE ( reliability[multiplier], reliability[measure_name], "cmj_jump_height" )
+
 Noise half-width (cm) =
 VAR te = [TE (cm)]
+VAR k = [TE multiplier]
 VAR n = [Baseline n]
-RETURN IF ( NOT ISBLANK ( te ) && te > 0 && n >= 1, 1.96 * te * SQRT ( 1 + 1 / n ) )
+RETURN IF ( NOT ISBLANK ( te ) && te > 0 && k > 0 && n >= 1, k * te * SQRT ( 1 + 1 / n ) )
 
 Band lower (cm) =
 VAR m = [Baseline mean (cm)]
@@ -59,9 +63,12 @@ In Tableau, use these calculations, with `[Baseline mean (cm)]` and `[Baseline n
 TE (cm) (aggregate of a FIXED LOD):
 MIN({ FIXED : MIN(IF [measure_name (reliability)] = "cmj_jump_height" THEN [te] END) })
 
+TE multiplier (aggregate of a FIXED LOD):
+MIN({ FIXED : MIN(IF [measure_name (reliability)] = "cmj_jump_height" THEN [multiplier] END) })
+
 Noise half-width (cm):
-IF ISNULL([TE (cm)]) OR [TE (cm)] <= 0 OR ISNULL([Baseline n]) OR [Baseline n] < 1 THEN NULL
-ELSE 1.96 * [TE (cm)] * SQRT(1 + 1 / [Baseline n])
+IF ISNULL([TE (cm)]) OR [TE (cm)] <= 0 OR ISNULL([TE multiplier]) OR ISNULL([Baseline n]) OR [Baseline n] < 1 THEN NULL
+ELSE [TE multiplier] * [TE (cm)] * SQRT(1 + 1 / [Baseline n])
 END
 
 Band lower (cm):  [Baseline mean (cm)] - [Noise half-width (cm)]
@@ -74,7 +81,7 @@ ELSE "inside band"
 END
 ```
 
-When TE comes from few athletes, replace 1.96 with the t value from the TE study. DAX has `T.INV.2T ( 0.05, df )`. Tableau has no t-distribution function, so store the t value in the `reliability` table.
+The `multiplier` column in the `reliability` table holds 1.96. When TE comes from few athletes, store the t value from the TE study there instead, such as 2.571 for 5 degrees of freedom. `T.INV.2T ( 0.05, df )` gives it in DAX and Excel. Tableau has no t-distribution function, so the table must hold it.
 
 The Tableau `TE (cm)` picks the CMJ row of `reliability` itself. A plain `MIN([te])` would return the smallest TE of every measure the athlete has rows for, because the view does not filter `measure_name`.
 
@@ -109,7 +116,7 @@ In Tableau, follow these steps:
 
 ### Chart a change interval and the SWC zone
 
-The change interval is `change ± 1.96 × TE × √(1 + 1/n)`, the same half-width as the noise band. Read each change against both the interval and the SWC zone, as the uncertainty reference says.
+The change interval is `change ± multiplier × TE × √(1 + 1/n)`, the same half-width as the noise band. Read each change against both the interval and the SWC zone, as the uncertainty reference says.
 
 In Power BI, error bars attach to bar, column, line, and combo charts, not to scatter charts. Use a line chart with markers only:
 
@@ -199,10 +206,10 @@ For a between-athlete chart, plot one point per athlete:
 - In Power BI, use a scatter chart with `athletes[athlete_id]` in **Values** and two measures that average each athlete's values on the axes.
 - In Tableau, put `athlete_id` on Detail and the two averages on Rows and Columns.
 
-For a within-athlete chart, plot each value minus that athlete's own mean:
+For a within-athlete chart, plot each value minus that athlete's own mean. Take the mean only from rows that have both values, and leave the result blank on every other row. Otherwise the chart does not match the within-athlete r:
 
-- In Power BI, add calculated columns to a pivoted athlete-day table, for example `load_centered = athlete_day[load_au] - CALCULATE ( AVERAGE ( athlete_day[load_au] ), ALLEXCEPT ( athlete_day, athlete_day[athlete_id] ) )`. A calculated column fits here because the athlete mean does not change with slicers. Wrap it in `IF ( NOT ISBLANK ( athlete_day[load_au] ), ... )`, so a missing day stays blank.
-- In Tableau, use `[load_au] - { FIXED [athlete_id] : AVG([load_au]) }` as a row-level calculation, with `IF NOT ISNULL([load_au]) THEN ... END` around it.
+- In Power BI, add calculated columns to a pivoted athlete-day table, for example `load_centered = IF ( athlete_day[paired], athlete_day[load_au] - CALCULATE ( AVERAGE ( athlete_day[load_au] ), ALLEXCEPT ( athlete_day, athlete_day[athlete_id], athlete_day[paired] ) ) )`. Add the column `paired = NOT ISBLANK ( athlete_day[load_au] ) && NOT ISBLANK ( athlete_day[jump_cm] )` first. A calculated column fits here because the athlete mean does not change with slicers.
+- In Tableau, make the row-level field `[Paired]` as `NOT ISNULL([load_au]) AND NOT ISNULL([jump_cm])`. Then use `IF [Paired] THEN [load_au] - { FIXED [athlete_id] : AVG(IF [Paired] THEN [load_au] END) } END` as a row-level calculation.
 
 For one panel per athlete, Tableau puts `athlete_id` on Rows or Columns with shared axes. Power BI small multiples do not support scatter charts, so use the centered chart, or one scatter chart with an athlete slicer.
 
@@ -323,7 +330,7 @@ These are the mistakes AI tools and BI users make most often with these charts:
 Run these checks before you share a chart:
 
 - Remove one week of data for one athlete. Confirm the line breaks there and does not drop to 0.
-- Confirm the band edges equal `baseline mean ± 1.96 × TE × √(1 + 1/n)` for one athlete, computed by hand.
+- Confirm the band edges equal `baseline mean ± multiplier × TE × √(1 + 1/n)` for one athlete, computed by hand.
 - Confirm every small multiple panel has the same y-axis range.
 - Confirm the number of athletes in the title matches the roster, and that athletes with no test are listed.
 - Confirm every color that carries meaning also has a shape or a label.
