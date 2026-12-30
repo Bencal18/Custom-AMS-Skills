@@ -210,12 +210,12 @@ This list gives the details for Average heart rate:
 - Window or phase: Session or phase. Summary endpoints return values for the trimmed session.
 - Calculation: Polar names the field and gives no method. Polar does not say how it averages samples, or whether it filters bad samples first. How the team session field `heart_rate_average` combines players is Not published. ([API](https://www.polar.com/teampro-api/))
 - Defaults: None.
-- Inputs: Heart rate samples from the Polar Pro sensor. Polar describes heart rate recorded once per second ([TPS Turku article](https://www.polar.com/blog/tps-turku-use-polar-team-pro/)).
+- Inputs: Heart rate samples from the Polar Pro sensor.
 - Units: Beats per minute. The API types `heart_rate_avg` as an integer, so the value is rounded. The rounding rule is Not published. The team field `heart_rate_average` is typed as a number ([API](https://www.polar.com/teampro-api/)).
 - Variants: Player session details, player session summary, phase summaries, and team session details return it. The summary endpoint returns values for the trimmed session. Whether the details endpoint returns untrimmed values is Not published ([API](https://www.polar.com/teampro-api/)).
 - Comparison with standard methods or other vendors: Not applicable.
 - What changes the number: Strap contact, session trimming, and the phase you choose. The manual tells you to moisten the strap electrodes ([Manual: Wear sensor](https://support.polar.com/e_manuals/Team_Pro/Polar_Team_Pro_user_manual_English/wear_polar_pro_sensor.htm)). Trimming cannot be undone ([Manual: Analyze in web](https://support.polar.com/e_manuals/Team_Pro/Polar_Team_Pro_user_manual_English/analyze_data_in_team_pro_web_service.htm)).
-- Sources: [API](https://www.polar.com/teampro-api/), [TPS Turku article](https://www.polar.com/blog/tps-turku-use-polar-team-pro/), [Manual: Wear sensor](https://support.polar.com/e_manuals/Team_Pro/Polar_Team_Pro_user_manual_English/wear_polar_pro_sensor.htm), [Manual: Analyze in web](https://support.polar.com/e_manuals/Team_Pro/Polar_Team_Pro_user_manual_English/analyze_data_in_team_pro_web_service.htm).
+- Sources: [API](https://www.polar.com/teampro-api/), [Manual: Wear sensor](https://support.polar.com/e_manuals/Team_Pro/Polar_Team_Pro_user_manual_English/wear_polar_pro_sensor.htm), [Manual: Analyze in web](https://support.polar.com/e_manuals/Team_Pro/Polar_Team_Pro_user_manual_English/analyze_data_in_team_pro_web_service.htm).
 
 #### Maximum heart rate
 
@@ -306,12 +306,12 @@ This list gives the details for Heart rate samples:
 - Window or phase: Time series within one player session.
 - Calculation: The API describes the field as heart rate, as a double ([API](https://www.polar.com/teampro-api/)).
 - Defaults: None.
-- Inputs: The sensor heart rate signal. Polar describes one-second heart rate recording ([TPS Turku article](https://www.polar.com/blog/tps-turku-use-polar-team-pro/)).
+- Inputs: The sensor heart rate signal.
 - Units: Beats per minute, inferred from the metric. The sample table does not state the unit.
 - Variants: Each row starts with an ISO 8601 time from the start of the session. The sample shows rows 0.1 seconds apart with `null` for missing values. The sample rows are shorter than the `fields` list, so read real responses by position and check the row width ([API](https://www.polar.com/teampro-api/)).
 - Comparison with standard methods or other vendors: Not applicable.
 - What changes the number: Strap contact and sensor fit. How Polar fills or flags gaps is Not published.
-- Sources: [API](https://www.polar.com/teampro-api/), [TPS Turku article](https://www.polar.com/blog/tps-turku-use-polar-team-pro/).
+- Sources: [API](https://www.polar.com/teampro-api/).
 
 #### RR intervals
 
@@ -559,7 +559,7 @@ This list gives the details for Energy source shares:
 
 ### Speed and distance
 
-Polar says Team Pro uses 10 Hz GNSS outdoors and picks its source and filters by data quality. Indoors it uses the inertial sensor, which has an accelerometer, gyroscope, and magnetometer ([Team Pro white paper](https://www.polar.com/img/static/whitepapers/pdf/polar-team-pro-white-paper.pdf)). Polar describes a 10 Hz GPS and a 200 Hz motion sensor in the sensor ([TPS Turku article](https://www.polar.com/blog/tps-turku-use-polar-team-pro/)).
+Polar says Team Pro uses 10 Hz GNSS outdoors and picks its source and filters by data quality. Indoors it uses the inertial sensor, which has an accelerometer, gyroscope, and magnetometer ([Team Pro white paper](https://www.polar.com/img/static/whitepapers/pdf/polar-team-pro-white-paper.pdf)).
 
 #### Total distance
 
@@ -1318,7 +1318,6 @@ These Polar documents and papers support the facts on this page. All were access
 - Polar support, how many players can there be on a team: <https://support.polar.com/en/support/how_many_players_can_there_be_on_a_team>, accessed 2026-10-02.
 - Polar support, whether the Polar Team Pro app works offline: <https://support.polar.com/en/support/can_the_polar_team_pro_app_be_used_offline>, accessed 2026-10-02.
 - Polar support, which sensors are compatible with Polar Team Pro: <https://support.polar.com/en/support/which_sensors_are_compatible_with_polar_team_pro>, accessed 2026-10-02.
-- Polar, Expert Insights: How TPS Turku Use Polar Team Pro to Develop Young Players: <https://www.polar.com/blog/tps-turku-use-polar-team-pro/>, accessed 2026-10-02.
 - Polar, Heart Rate Zones guide: <https://www.polar.com/en/guide/heart-rate-zones>, accessed 2026-10-02.
 - Falk Neto et al., 2020, Edwards and Banister TRIMP definitions: <https://pmc.ncbi.nlm.nih.gov/articles/PMC7435063/>, accessed 2026-10-02.
 

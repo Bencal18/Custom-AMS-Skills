@@ -17,7 +17,7 @@ This skill owns only two things: the step from question to query, and the shape 
 Use this skill when the user asks a quick question about the squad or one athlete, for example:
 
 - "Who is over threshold in the last four sessions?"
-- "How does Sam's jump compare with last month?"
+- "How does my captain's jump compare with last month?"
 - "Who missed the most high-speed running this week?"
 - "Which forwards had the lowest wellness scores yesterday?"
 - "Who is ready for Saturday?" or "Who is struggling?"

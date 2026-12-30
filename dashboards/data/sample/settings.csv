@@ -11,5 +11,6 @@ cmj_baseline_start,2026-07-07,First day of the fixed baseline period for jump he
 cmj_baseline_end,2026-07-28,Last day of the fixed baseline period for jump height.
 cmj_min_baseline_tests,3,Fewest baseline test days before a change state is shown.
 cmj_direction,drop,Direction of change that matters for jump height.
+season_start,2026-08-22,First day of the season. The game report compares a game with the earlier games on or after this day.
 retest_day_1,2026-07-07,First day of the preseason retest used for typical error.
 retest_day_2,2026-07-09,Second day of the preseason retest used for typical error.

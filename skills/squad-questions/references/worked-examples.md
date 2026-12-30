@@ -115,11 +115,11 @@ Threshold: above 600 m, set by the coach, with no published source. A06 ran exac
 
 ### Example 2: how one athlete compares with last month
 
-> How does Sam's jump compare with last month?
+> How does my captain's jump compare with last month?
 
 **Ask back.** Ask in one message:
 
-- "Which athlete ID is Sam?" The coach says A03.
+- "Which athlete ID is your captain?" The coach says A03.
 - "Which jump measure: countermovement jump (CMJ) height?" The coach says yes, the mean of 3 trials, by the takeoff velocity method. The `force-plate` skill owns the measure and the trial summary.
 - "Last month as September, 2026-09-01 to 2026-09-30, or the 30 days before the latest test?" The coach says September.
 - "Do you have a typical error for this test?" The coach gives 1.1 cm, from a same-day retest of 20 athletes in the squad, with the same protocol. In this example the value is made up.
@@ -187,7 +187,7 @@ FROM base, latest;
 
 **Answer.**
 
-Sam (A03) jumped 37.2 cm on 2026-10-06, 1.9 cm below the September mean of 39.1 cm, from 4 tests between 2026-09-01 and 2026-09-22. The change is inside the noise band of ±2.4 cm, so it may be measurement error. The 2026-09-29 test was not done.
+Your captain (A03) jumped 37.2 cm on 2026-10-06, 1.9 cm below the September mean of 39.1 cm, from 4 tests between 2026-09-01 and 2026-09-22. The change is inside the noise band of ±2.4 cm, so it may be measurement error. The 2026-09-29 test was not done.
 
 | Item | Value |
 |---|---|

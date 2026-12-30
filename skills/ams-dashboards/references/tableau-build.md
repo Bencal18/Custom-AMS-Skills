@@ -51,6 +51,7 @@ Use these sheets for the core screens:
 | Squad board | Text table, filtered to the latest day, sorted by jump change divided by the noise band, in the chosen direction, largest first | Rows: athlete, group, availability, form, wellness, load, latest jump and its state |
 | Athlete profile | Three line charts from the long table, with the athlete parameter | Columns: date. Use a discrete day for load and wellness, with a row for every calendar day, so a missing day stays a gap. Use a continuous day for jump height, so the line joins test days. Rows: value. Color: series |
 | Load | Text table | Rows: athlete. Columns: week start. Text: a label such as `2,150 AU, 7 of 7 days` |
+| Game report | Text table on a landscape dashboard, filtered to the latest game | Rows: group, athlete, and one text label for each measure, such as `904 (108% of 839, n 6)`. Text: the state |
 | Wellness | Square marks, filtered to the last 28 days | Rows: athlete. Columns: date (discrete day). Color and Text: total z-score |
 | Testing | Bar chart, filtered to the latest test day | Rows: athlete, sorted by change divided by the noise band, in the chosen direction, largest first. Columns: change. Color: state wording |
 | Availability | Stacked bars | Columns: date. Rows: count of athletes. Color: availability |
@@ -62,6 +63,16 @@ Follow these rules:
 - Use a diverging color for z-scores, and keep the number on the mark. Tableau applies a diverging palette to a field with negative and positive values by default. Check that it reads in both directions for a color-blind viewer. See the `athlete-data-visualization` skill.
 - Put a text object with the ACWR sentence directly under each sheet that shows ACWR.
 - Put the condition inside the calculated field, not on the Filters shelf, when athletes with no row must stay visible. See the Tableau reference in the `ams-data-setup` skill.
+
+### Print the game report
+
+Give the dashboard a fixed size with the shape of the paper, such as 1100 by 850 pixels for landscape letter. Then follow these steps in Tableau Desktop:
+
+1. Select **File**, then **Page Setup**, and set the page orientation to **Landscape**.
+2. On Windows, select **File**, then **Print to PDF**. Set the print range to **Active Sheet**, pick the paper size, and select **OK**.
+3. On a Mac, select **File**, then **Print**, then **Show Details**. Set the print range, then select **PDF**, then **Save as PDF**.
+
+Print the dashboard, not the sheet. Tableau states that a single sheet printed to PDF leaves out the filters. Count the rows on the page before you hand it out.
 
 ### Show athletes only their own data
 
@@ -112,12 +123,14 @@ Run these checks before staff or athletes use the workbook:
 
 ## Sources
 
-These Tableau pages support the steps in this file. Each was read on 2026-10-05:
+These Tableau pages support the steps in this file. Each was read on 2026-10-05, unless the entry gives another date:
 
 - User functions: https://help.tableau.com/current/pro/desktop/en-us/functions_functions_user.htm. `USERNAME()` returns the signed-in user on Tableau Server and Tableau Cloud, and the local or network user name in Desktop. `ISMEMBEROF()` returns `NULL` when nobody is signed in.
 - Restrict data access with user filters and row-level security: https://help.tableau.com/current/pro/desktop/en-us/publish_userfilters.htm. Calculated fields map users to data values, and a filtered data source can serve several workbooks after you publish it.
 - Save workbooks to Tableau Public: https://help.tableau.com/current/pro/desktop/en-us/publish_workbooks_tableaupublic.htm. Workbooks and data published to Tableau Public are freely accessible to anyone. Tableau Desktop Public Edition can save workbooks locally.
 - Download and install Tableau Desktop: https://help.tableau.com/current/desktopdeploy/en-us/desktop_deploy_download_and_install.htm. Install steps for Windows and Mac.
+- Print views: https://help.tableau.com/current/pro/desktop/en-us/printing.htm. Read on 2026-12-30. Page setup, print range, paper size, and the steps for Windows and Mac.
+- Size and lay out a dashboard: https://help.tableau.com/current/pro/desktop/en-us/dashboards_organize_floatingandtiled.htm. Read on 2026-12-30. A fixed size can be a preset or a custom size.
 - Color palettes and the diverging default: https://help.tableau.com/current/pro/desktop/en-us/viewparts_marks_markproperties_color.htm
 
 The dashboard layouts and the lookup-field pattern are practical guidance from the authors of this repository.

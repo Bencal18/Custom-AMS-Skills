@@ -26,6 +26,7 @@ Use this skill when the user asks to:
 - Count top-speed exposure: efforts and distance at or above a percent of each athlete's maximal sprint speed, per session and per week.
 - Compare running load across athletes, positions, sessions, seasons, or devices.
 - Read ice hockey skating data from league tracking, wearables, or local positioning, with time on ice from the official game reports.
+- Show what each player has done so far in a game, beside their own usual at the same point.
 - Set up a running load log in a spreadsheet, R, Python, Power BI, or Tableau from GPS or local positioning exports.
 
 This skill covers these metrics:
@@ -37,6 +38,7 @@ This skill covers these metrics:
 | Accelerations and decelerations | [references/accelerations-decelerations.md](references/accelerations-decelerations.md) |
 | Peak demands for distance, high-speed running, and accelerations | [references/peak-demands.md](references/peak-demands.md) |
 | Match-day load as a percent of match | [references/match-day-load.md](references/match-day-load.md) |
+| In-game load: ice time, shift length, rest, and high-intensity distance so far | [references/in-game-load.md](references/in-game-load.md) |
 | Speed zones from test results, and top-speed exposure | [references/high-speed-running.md](references/high-speed-running.md#build-speed-zones-from-test-results) |
 
 ## Steps
@@ -65,12 +67,13 @@ Follow these steps in order:
 20. For a peak period, ask for the window length and whether it is rolling or fixed.
 21. For a drill as a percent of match peak, ask which match reference and window to use. Load [references/peak-demands.md](references/peak-demands.md).
 22. For match-day load, ask for the fixture list, the number of post-match days, and the match reference rule. Load [references/match-day-load.md](references/match-day-load.md).
-23. For speed zones from test results or top-speed exposure, ask for each athlete's test results, the maximal sprint speed source and date, the percents, and the minimum effort duration.
-24. Calculate each athlete and session separately. Do not pool athletes into one value unless the user asks for a group summary.
-25. Before you compare two values, confirm they share the device type, the same unit for that athlete, sampling rate, software version, settings, thresholds, session type, and session duration.
-26. If any of these differ or are unknown, say which, next to the comparison. A change of vendor changes the device type, software, and settings. A matching label such as `Practice` does not confirm the same session type. Ask whether the drills matched.
-27. Show the formula, the variant name, the threshold, and the units next to every result.
-28. Run the checks below before you answer.
+23. For load during a game, or a live freshness score, load [references/in-game-load.md](references/in-game-load.md).
+24. For speed zones from test results or top-speed exposure, ask for each athlete's test results, the maximal sprint speed source and date, the percents, and the minimum effort duration.
+25. Calculate each athlete and session separately. Do not pool athletes into one value unless the user asks for a group summary.
+26. Before you compare two values, confirm they share the device type, the same unit for that athlete, sampling rate, software version, settings, thresholds, session type, and session duration.
+27. If any of these differ or are unknown, say which, next to the comparison. A change of vendor changes the device type, software, and settings. A matching label such as `Practice` does not confirm the same session type. Ask whether the drills matched.
+28. Show the formula, the variant name, the threshold, and the units next to every result.
+29. Run the checks below before you answer.
 
 ## Checks before answering
 
@@ -134,6 +137,7 @@ Load these files when needed:
 - [references/accelerations-decelerations.md](references/accelerations-decelerations.md): acceleration and deceleration counts and distance, thresholds, minimum time beyond threshold, and reliability limits
 - [references/peak-demands.md](references/peak-demands.md): rolling 1, 3, 5, and 10 minute peaks for distance, high-speed running, and accelerations, drills as a percent of each player's match peak, and position comparisons
 - [references/match-day-load.md](references/match-day-load.md): match-day labels, training load as a percent of each player's match value, congested weeks, partial matches, and goalkeepers
+- [references/in-game-load.md](references/in-game-load.md): what each player has done so far in a game, and why no freshness score.
 - [references/catapult.md](references/catapult.md): how to read and transform Catapult API output and exports
 - [references/kinexon.md](references/kinexon.md): how to read and transform Kinexon API output and exports
 - [references/polar-team-pro.md](references/polar-team-pro.md): how to read and transform Polar Team Pro GPS and heart rate exports and API output

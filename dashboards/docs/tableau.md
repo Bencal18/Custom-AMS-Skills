@@ -16,7 +16,7 @@ Never save or publish these workbooks to Tableau Public once they hold athlete d
 
 The template has two workbooks:
 
-- `tableau/CustomAMS-staff.twb`: the squad board, athlete profile, load, wellness, testing, availability, and data health dashboards. Staff only.
+- `tableau/CustomAMS-staff.twb`: the squad board, athlete profile, load, game report, wellness, testing, availability, and data health dashboards. Staff only.
 - `tableau/CustomAMS-athlete.twb`: the **My data** dashboard. It holds no athlete list and no squad sheet.
 
 Follow these steps for each workbook:
@@ -31,7 +31,7 @@ If Tableau shows an error when it opens a workbook, note the message, and [open 
 
 ## Find your way around the workbooks
 
-The staff workbook has six data sources, each reading one metric file:
+The staff workbook has eight data sources, each reading one metric file:
 
 | Data source | One row for each | Used by |
 |---|---|---|
@@ -39,6 +39,8 @@ The staff workbook has six data sources, each reading one metric file:
 | `test_results` | Athlete and jump test day | Testing |
 | `profile_series` | Athlete, day, and chart line | Athlete profile |
 | `weekly_load` | Athlete and week | Load |
+| `game_report` | Athlete on the roster and game | Game report |
+| `game_summary` | Game | Game report |
 | `data_quality` | Day | Wellness, data health |
 | `import_log` | Import | Data health |
 
@@ -47,6 +49,34 @@ The athlete workbook uses `test_results` and `profile_series` only.
 The athlete profile uses a parameter called **Athlete**, so one control sets every chart. It lists athlete IDs and shows each athlete's name. The list holds the sample athletes. When you use your own data, edit the parameter, select **Add values from**, and pick `athlete_id`. Then set each name as the alias. The parameter list shows every athlete's name, so keep the staff workbook away from athletes.
 
 Calculated fields only filter or look values up. No field calculates a z-score, a rolling load, or a noise band. To change a formula, change `pipeline/build_metrics.py` and run it again.
+
+## Print the game report
+
+The **Game report** dashboard has the shape of landscape letter paper, 11 by 8.5 inches. It shows the latest game. To print an earlier game, replace the **Latest game** filter with a filter on `game_label`, on both the **Game summary** and the **Game report table** sheets.
+
+First, open the **Game report** dashboard. Select **File**, then **Page Setup**, and set the page orientation to **Landscape**.
+
+Follow these steps on Windows:
+
+1. Select **File**, then **Print to PDF**.
+2. Set the print range to **Active Sheet**.
+3. Pick your paper size, such as letter or A4.
+4. Select **OK**, choose where to save the file, and select **Save**.
+
+Follow these steps on a Mac:
+
+1. Select **File**, then **Print**.
+2. Select **Show Details**, and set the print range to the active sheet.
+3. Select **PDF**, then **Save as PDF**.
+4. Choose where to save the file, and select **Save**.
+
+To print on paper on either system, select **File**, then **Print**.
+
+Count the rows on the page before you hand it out. If the squad does not fit, make the sheet taller or the text smaller in `scripts/build_tableau.py`, then rebuild the files.
+
+The steps come from Tableau's page on [printing views](https://help.tableau.com/current/pro/desktop/en-us/printing.htm), read on 2026-12-30. The project has not tested them on this workbook.
+
+The dashboard names every player, so give it to staff only.
 
 ## Show athletes only their own data
 

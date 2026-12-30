@@ -1,0 +1,8 @@
+date,session_id,game_label,players_on_roster,players_played,players_with_data,players_not_in_file,results_with_band,results_outside,outside_expected_by_chance,summary_label
+2026-08-22,S0058,2026-08-22,28,26,25,0,0,0,0.0,Game on 2026-08-22. Players with all 5 values: 25 of 26 who played.
+2026-08-29,S0067,2026-08-29,28,26,25,0,0,0,0.0,Game on 2026-08-29. Players with all 5 values: 25 of 26 who played.
+2026-09-05,S0076,2026-09-05,28,26,26,0,0,0,0.0,Game on 2026-09-05. Players with all 5 values: 26 of 26 who played.
+2026-09-12,S0085,2026-09-12,28,26,24,0,0,0,0.0,Game on 2026-09-12. Players with all 5 values: 24 of 26 who played.
+2026-09-19,S0094,2026-09-19,28,26,26,0,0,0,0.0,Game on 2026-09-19. Players with all 5 values: 26 of 26 who played.
+2026-09-26,S0103,2026-09-26,28,27,25,0,0,0,0.0,Game on 2026-09-26. Players with all 5 values: 25 of 27 who played.
+2026-10-03,S0112,2026-10-03,28,26,24,0,0,0,0.0,Game on 2026-10-03. Players with all 5 values: 24 of 26 who played.

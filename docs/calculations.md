@@ -33,6 +33,7 @@ This page has these sections:
   - [Accelerations and decelerations](#accelerations-and-decelerations)
   - [Peak demands](#peak-demands)
   - [Match-day load](#match-day-load)
+  - [In-game load and game report values](#in-game-load-and-game-report-values)
 - [Force plate](#force-plate)
   - [Countermovement jump height](#countermovement-jump-height)
   - [Reactive strength index-modified](#reactive-strength-index-modified)
@@ -1918,6 +1919,60 @@ The file uses a reference per player. A group ratio and the mean of player perce
 **Vendor equivalents.** None. No device reference file maps a match-day label or a percent of match.
 
 **Reference file.** [match-day-load.md](../skills/gps-running-load/references/match-day-load.md)
+
+### In-game load and game report values
+
+**What it measures.** These values show what a player did in a game, a period, or a game so far, beside the same player's own usual. They describe work done. They do not measure fatigue, and they do not say who should play.
+
+**Inputs.** The calculation needs these data:
+
+- One row for each player and game, or for each period, with minutes played and each measure
+- For a game still in progress, one row for each shift, with the start and the end in game time and in real time
+- The season start date, and at least 10 earlier games for a band
+
+**Calculation.** Compare each value with the player's earlier games at the same point:
+
+```text
+shift_length    = shift end − shift start, in seconds of game time
+ice_time        = Σ shift_length ÷ 60, for shifts that ended by the chosen point
+rest            = this shift's start − last shift's end, in seconds of real time, within one period
+hi_per_minute   = high-intensity distance ÷ minutes played
+usual           = mean of the player's earlier games, for the same period or the same point
+pct_of_usual    = value ÷ usual × 100
+usual-variation band = usual ± t(n − 1) × SD × sqrt(1 + 1/n)
+```
+
+The terms mean the following:
+
+- `n`: the number of earlier games with a value. Never include the new game.
+- `SD`: the sample standard deviation of those `n` values
+- `t(n − 1)`: the two-sided 95 percent t value with `n − 1` degrees of freedom
+
+Follow these steps from raw inputs:
+
+1. Choose the full game, one period, or a point in the game.
+2. Take the same period or point from every earlier game this season.
+3. Leave out games in which the player did not play.
+4. Calculate the usual, the percent, and the band. Give no band with fewer than 10 earlier games.
+5. Give the state `Within usual variation` or `Outside usual variation`.
+
+**Worked example.** A made-up player's 10 earlier games have high-intensity distances of 1,390, 1,710, 1,525, 1,560, 1,740, 1,450, 1,615, 1,330, 1,805, and 1,475 m. The usual is 1,560 m. The new game is 1,890 m, or 121.2% of usual. The band is 1,189 to 1,931 m, so the value is within usual variation. The player had 21.4 minutes against a usual of 18.1. Distance per minute was 88.3 m/min against a usual of 86.0.
+
+**Variants.** The reference files give three versions of the game report: after a period, after a game, and four 7-day totals. No freshness or energy score is supported.
+
+**What changes the number.** These choices change the result when the player's work does not change:
+
+- Comparing a period with a full-game usual. In the made-up example, 560 m in period 1 is 107.7% of the usual period 1, and 35.9% of the usual full game.
+- Shift length with or without stoppages: 85.7 or 44.0 seconds in one ice hockey game (Brocherie et al., 2018).
+- The speed threshold for high-intensity distance.
+- Minutes played, special teams, and overtime.
+- Device, software, and settings.
+
+**Units and typical range.** The percent has no unit. In a review of ice hockey, shifts lasted about 30 to 80 seconds, with about 15 to 25 minutes on ice per game (Vigh-Larsen & Mohr, 2024). No published cut-off was found for in-game decisions.
+
+**Vendor equivalents.** None. No device reference file maps a percent of the player's usual game.
+
+**Reference files.** [in-game-load.md](../skills/gps-running-load/references/in-game-load.md) and [game-report.md](../skills/coach-reports/references/game-report.md)
 
 ## Force plate
 
@@ -4295,6 +4350,7 @@ This page cites these sources, as the reference files list them. Fifteen sources
 - Borg E, Kaijser L. A comparison between three rating scales for perceived exertion and two different work tests. Scand J Med Sci Sports. 2006;16(1):57-69. https://doi.org/10.1111/j.1600-0838.2005.00448.x
 - Bosquet L, Montpetit J, Arvisais D, Mujika I. Effects of tapering on performance: a meta-analysis. Med Sci Sports Exerc. 2007;39(8):1358-1365. https://doi.org/10.1249/mss.0b013e31806010e0 Read as an abstract only.
 - Bourne MN, Opar DA, Williams MD, Shield AJ. Eccentric knee flexor strength and risk of hamstring injuries in rugby union: a prospective study. Am J Sports Med. 2015;43(11):2663-2670. https://doi.org/10.1177/0363546515599633
+- Brocherie F, Girard O, Millet GP. Updated analysis of changes in locomotor activities across periods in an international ice hockey game. Biol Sport. 2018;35(3):261-267. https://doi.org/10.5114/biolsport.2018.77826
 - Buchheit M. Monitoring training status with HR measures: do all roads lead to Rome? Front Physiol. 2014;5:73. https://doi.org/10.3389/fphys.2014.00073
 - Buchheit M. The 30-15 intermittent fitness test: accuracy for individualizing interval training of young intermittent sport players. J Strength Cond Res. 2008;22(2):365-374. https://doi.org/10.1519/JSC.0b013e3181635b2e
 - Buchheit M, Al Haddad H, Millet GP, Lepretre PM, Newton M, Ahmaidi S. Cardiorespiratory and cardiac autonomic responses to 30-15 intermittent fitness test in team sport players. J Strength Cond Res. 2009;23(1):93-100. https://doi.org/10.1519/JSC.0b013e31818b9721
@@ -4511,6 +4567,7 @@ This page cites these sources, as the reference files list them. Fifteen sources
 - Varley MC, Jaspers A, Helsen WF, Malone JJ. Methodological considerations when quantifying high-intensity efforts in team sport using global positioning system technology. Int J Sports Physiol Perform. 2017;12(8):1059-1068. https://doi.org/10.1123/ijspp.2016-0534
 - Vaverka F, Jandačka D, Zahradník D, Uchytil J, Farana R, Supej M, Vodičar J. Effect of an arm swing on countermovement vertical jump performance in elite volleyball players. J Hum Kinet. 2016;53:41-50. https://doi.org/10.1515/hukin-2016-0009
 - Vescovi JD, Jovanović M. Sprint mechanical characteristics of female soccer players: a retrospective pilot study to examine a novel approach for correction of timing gate starts. Front Sports Act Living. 2021;3:629694. https://doi.org/10.3389/fspor.2021.629694
+- Vigh-Larsen JF, Mohr M. The physiology of ice hockey performance: an update. Scand J Med Sci Sports. 2024;34(1):e14284. https://doi.org/10.1111/sms.14284 Read in abstract form only, 2026-10-05.
 - Wahl EP, Pidgeon TS, Richard MJ. Youth baseball pitch counts vastly underestimate high-effort throws throughout a season. J Pediatr Orthop. 2020;40(7):e609-e615. https://doi.org/10.1097/BPO.0000000000001520 Read as an abstract only.
 - Walsh NP, Halson SL, Sargent C, et al. Sleep and the athlete: narrative review and 2021 expert consensus recommendations. Br J Sports Med. 2021;55(7):356-368. https://doi.org/10.1136/bjsports-2020-102025 Read as an abstract only.
 - Wang C, Vargas JT, Stokes T, Steele R, Shrier I. Analyzing activity and injury: lessons learned from the acute:chronic workload ratio. Sports Med. 2020;50(7):1243-1254. https://doi.org/10.1007/s40279-020-01280-1

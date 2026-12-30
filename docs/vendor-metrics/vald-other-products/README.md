@@ -508,7 +508,6 @@ These are the public pages and documents behind the metric blocks, grouped by pr
 - https://valdhealth.com/calculators
 - https://valdhealth.com/news/msk-calculators-practical-tools-for-clinical-decision-making
 - https://valdhealth.com/news/benchmarking-for-rehabilitation-providers
-- https://valdperformance.com/news/my-dashboard-jo-clubb
 - https://valdperformance.com/news/neck-coupling-strength-in-mma-testing-what-matters
 - https://valdperformance.com/news/explosive-strength-understanding-assessing-and-applying-early-force-metrics
 - https://resources.vald.com/hubfs/VALD%20Cheat%20Sheets%20(Resource
@@ -724,7 +723,6 @@ These are the public pages and documents behind the metric blocks, grouped by pr
 - https://support.vald.com/hc/en-au/articles/5001662862745-HumanTrak-Metrics-Trunk-Lateral-Flexion
 - https://support.vald.com/hc/en-au/articles/25729073432217-HumanTrak-Test-Protocol-Trunk-Lateral-Flexion
 - https://support.vald.com/hc/en-au/articles/35644475819033-HumanTrak-Test-Protocol-Tandem-Stand
-- https://valdhealth.com/news/how-fighting-fit-increases-client-engagement-with-vald-technology
 - https://support.vald.com/hc/en-au/articles/25728748472857-HumanTrak-Test-Protocol-Neck-Flexion
 - https://support.vald.com/hc/en-au/articles/25728504625817-HumanTrak-Test-Protocol-Neck-Lateral-Flexion
 - https://support.vald.com/hc/en-au/articles/25728643865369-HumanTrak-Test-Protocol-Neck-Rotation

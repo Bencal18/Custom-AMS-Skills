@@ -17,20 +17,20 @@ Versions 1, 1.1, and 1.2 have these 21 skills:
 
 | Skill | What it covers | Status |
 |---|---|---|
-| [`ams-data-setup`](ams-data-setup/SKILL.md) | Athlete, session, and measure tables; IDs; joining sources by athlete and date; missing data; auditing a monitoring workbook and rolling it over to a new season | Draft |
+| [`ams-data-setup`](ams-data-setup/SKILL.md) | Athlete, session, and measure tables; IDs; joining sources by athlete and date; matching heart rate to tracking data by time; missing data; auditing a monitoring workbook and rolling it over to a new season | Draft |
 | [`monitoring-statistics`](monitoring-statistics/SKILL.md) | Typical error, smallest worthwhile change, minimal detectable change, individual baselines, z-scores, why ACWR and group p-values mislead | Reviewed |
 | [`load-and-wellness`](load-and-wellness/SKILL.md) | Session RPE load, ACWR (with limitations), training monotony and strain, wellness score z-score, estimated load for athletes who did not wear a device, taper volume reduction, intensity distribution, and recovery questionnaire scores (Hooper index, TQR, PRS, BAM) | Draft |
-| [`gps-running-load`](gps-running-load/SKILL.md) | Total distance, high-speed running, top-speed exposure, accelerations and decelerations, peak demands, match-day load, and ice hockey tracking and time-on-ice data | Draft |
+| [`gps-running-load`](gps-running-load/SKILL.md) | Total distance, high-speed running, top-speed exposure, accelerations and decelerations, peak demands, match-day load, in-game load, and ice hockey tracking and time-on-ice data | Draft |
 | [`force-plate`](force-plate/SKILL.md) | CMJ jump height, RSI-modified, CMJ strategy metrics (time to takeoff, flight time to contraction time ratio, braking and propulsive impulse, countermovement depth), IMTP peak force, eccentric hamstring force, dynamic strength index, and eccentric utilization ratio | Draft |
 | [`velocity-based-training`](velocity-based-training/SKILL.md) | Mean concentric velocity, velocity loss across a set, and reading EliteForm velocity and power data | Draft |
 | [`limb-symmetry`](limb-symmetry/SKILL.md) | Limb symmetry index, formula variants, and the reference-limb rule | Reviewed |
 | [`readiness-composites`](readiness-composites/SKILL.md) | Readiness composites, and why sub-scores must stay visible | Reviewed |
 | [`check-ai-analysis`](check-ai-analysis/SKILL.md) | Questions to answer before trusting a result | Reviewed |
-| [`coach-reports`](coach-reports/SKILL.md) | What to show coaches versus athletes, and how to flag changes without noise | Reviewed |
+| [`coach-reports`](coach-reports/SKILL.md) | What to show coaches versus athletes, a one-page game report, and how to flag changes without noise | Reviewed |
 | [`athlete-data-visualization`](athlete-data-visualization/SKILL.md) | Chart choice, time series, complex relationships, uncertainty, color and accessibility, and squad views | Reviewed |
 | [`ams-dashboards`](ams-dashboards/SKILL.md) | The core AMS screens in Power BI and Tableau, athlete check-in forms, athlete-only views, and moving off a commercial AMS | Draft |
 | [`ams-architecture`](ams-architecture/SKILL.md) | The parts of an AMS, spreadsheet, low-code, or database setups, hosting, data layers, data intake, access and privacy, backups and handover, and buy versus build | Reviewed |
-| [`database-integration`](database-integration/SKILL.md) | Free databases (Supabase, Neon, PostgreSQL, MySQL, SQLite, SQL Server Express, MongoDB, Firebase), loading CSV exports without doubled rows, report connections, access rules, and backups | Draft |
+| [`database-integration`](database-integration/SKILL.md) | Free databases (Supabase, Neon, PostgreSQL, MySQL, SQLite, SQL Server Express, MongoDB, Firebase), loading CSV exports without doubled rows, automatic imports from a vendor's API, report connections, access rules, and backups | Draft |
 | [`testing-profiles`](testing-profiles/SKILL.md) | Where an athlete's test result sits against the squad, a position group, or a matched published norm, with measurement error | Draft |
 | [`sprint-testing`](sprint-testing/SKILL.md) | Sprint profiles from splits, radar, or GPS, change of direction deficit, and repeated sprint scores | Draft |
 | [`conditioning-speeds`](conditioning-speeds/SKILL.md) | Maximal aerobic speed from field tests, anaerobic speed reserve, and interval run distances | Draft |

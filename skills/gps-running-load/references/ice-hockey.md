@@ -52,7 +52,7 @@ The per-game data that EDGE web pages load comes from an NHL feed at `api-web.nh
 
 Time on ice (TOI) is the time a player spends on the ice in play. Take it from the league's official reports, not from a wearable's session length. For NHL games, these reports hold TOI:
 
-- Time on ice shift reports, one per team: `https://www.nhl.com/scores/htmlreports/<season>/TH<game>.HTM` for the home team and `TV<game>.HTM` for the visitors. For example, `20252026/TH020001.HTM` is regular-season game 1 of 2025-26.
+- Time on ice shift reports, one per team: `https://www.nhl.com/scores/htmlreports/<season>/TH<game>.HTM` for the home team and `TV<game>.HTM` for the visitors. `<season>` is both years, such as `20252026`.
 - The event summary (`ES<game>.HTM`) in the same folder, with TOI, shifts, average shift, and power play, shorthanded, and even-strength TOI for each player.
 - The game's box score in the Game Center, which also gives TOI and shift counts.
 
@@ -141,15 +141,15 @@ Run these checks:
 This file draws on these sources:
 
 - Allard P, Martinez R, Deguire S, Tremblay J. In-season session training load relative to match load in professional ice hockey. J Strength Cond Res. 2022;36(2):486-492. https://doi.org/10.1519/JSC.0000000000003490 Read in abstract form only, 2026-10-05.
-- Daily Faceoff. Seravalli F. NHLPA reminds players of their right to control or destroy wearable tech data. 2024-04-30. https://www.dailyfaceoff.com/news/nhlpa-reminds-players-of-their-right-to-control-or-destroy-wearable-tech-data Read on 2026-10-05. Not peer reviewed. Quotes an NHL Players' Association spokesperson.
+- Daily Faceoff. NHLPA reminds players of their right to control or destroy wearable tech data. 2024-04-30. https://www.dailyfaceoff.com/news/nhlpa-reminds-players-of-their-right-to-control-or-destroy-wearable-tech-data Read on 2026-10-05. Not peer reviewed. Quotes an NHL Players' Association spokesperson.
 - Douglas AS, Kennedy CR. Tracking in-match movement demands using local positioning system in world-class men's ice hockey. J Strength Cond Res. 2020;34(3):639-646. https://doi.org/10.1519/JSC.0000000000003414 Read in abstract form only, 2026-10-05.
 - Gamble ASD, Bigg JL, Nyman DLE, Spriet LL. Local positioning system-derived external load of female and male varsity ice hockey players during regular season games. Front Physiol. 2022;13:831723. https://doi.org/10.3389/fphys.2022.831723 Full text read on 2026-10-05.
 - Gamble ASD, Bigg JL, Pignanelli C, Nyman DLE, Burr JF, Spriet LL. Reliability and validity of an indoor local positioning system for measuring external load in ice hockey players. Eur J Sport Sci. 2023;23(3):311-318. https://doi.org/10.1080/17461391.2022.2032371 Read in abstract form only, 2026-10-05.
 - Khandan A, Fathian R, Carey JP, Rouhani H. Measurement of temporal and spatial parameters of ice hockey skating using a wearable system. Sci Rep. 2022;12:22280. https://doi.org/10.1038/s41598-022-26777-9 Read in abstract form only, 2026-10-05.
 - Lignell E, Fransson D, Krustrup P, Mohr M. Analysis of high-intensity skating in top-class ice hockey match-play in relation to training status and muscle damage. J Strength Cond Res. 2018;32(5):1303-1310. https://doi.org/10.1519/JSC.0000000000001999 Read in abstract form only, 2026-10-05.
-- NHL. NHL EDGE data feed, skater skating speed and skating distance detail. https://api-web.nhle.com/v1/edge/skater-skating-speed-detail/8478402/now and https://api-web.nhle.com/v1/edge/skater-skating-distance-detail/8478402/now Read on 2026-10-05. League data feed with no published documentation. Used for field names and units only.
+- NHL. NHL EDGE data feed, skater skating speed and skating distance detail. https://api-web.nhle.com/v1/edge/skater-skating-speed-detail/<player-id>/now and https://api-web.nhle.com/v1/edge/skater-skating-distance-detail/<player-id>/now Read on 2026-10-05. League data feed with no published documentation. Used for field names and units only.
 - NHL.com. NHL EDGE launches website for puck and player tracking data. 2023-10-23. https://www.nhl.com/news/nhl-edge-launches-website-for-puck-and-player-tracking-data Read on 2026-10-05. League document.
-- NHL.com. Time on ice shift report, game 2025020001. https://www.nhl.com/scores/htmlreports/20252026/TH020001.HTM Read on 2026-10-05. League document. Used for the report format only.
+- NHL.com. Time on ice shift report for one 2025-26 regular-season game. https://www.nhl.com/scores/htmlreports/<season>/TH<game>.HTM Read on 2026-10-05. League document. Used for the report format only.
 - Perez J, Brocherie F, Couturier A, Guilhem G. International matches elicit stable mechanical workload in high-level female ice hockey. Biol Sport. 2022;39(4):857-864. https://doi.org/10.5114/biolsport.2022.109455 Full text read on 2026-10-05 at https://pmc.ncbi.nlm.nih.gov/articles/PMC9536379/.
 - SMT. How NHL's sensor-embedded puck allows for better broadcast statistics and graphics. Reposted from SportTechie, 2022-10-10. https://smt.com/how-nhls-sensor-embedded-puck-allows-for-better-broadcast-statistics-and-graphics-new-types-of-wagers-more Read on 2026-10-05. Vendor document.
 - Van Iterson EH, Fitzgerald JS, Dietz CC, Snyder EM, Peterson BJ. Reliability of triaxial accelerometry for measuring load in men's collegiate ice hockey. J Strength Cond Res. 2017;31(5):1305-1312. https://doi.org/10.1519/JSC.0000000000001611 Read in abstract form only, 2026-10-05.

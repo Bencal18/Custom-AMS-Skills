@@ -42,7 +42,7 @@ Paging works by date. Request tests with `ModifiedFromUtc`, then use the last `m
 
 ## Export columns
 
-VALD does not publish the column list for the Hub CSV export. A public parser for Hub exports shows these patterns:
+VALD does not publish the column list for the Hub CSV export. One public code project that reads Hub exports, accessed 2026-10-02, uses the patterns below. It is not an official source, and it is not linked because its address names a person. Check your own file for these patterns:
 
 - One row per test.
 - Headers in the form `Metric name [unit]`, for example `Jump Height (Imp-Mom) [cm]`, `Contraction Time [ms]`, `BW [KG]`, and `Peak Power / BM [W/kg]`.
@@ -133,7 +133,6 @@ Do not assume these details. Ask the user, or check them against the result defi
 - VALD help article "Key Moments and Phases of a Squat Jump": <https://support.vald.com/hc/en-au/articles/4999709811737-Key-Moments-and-Phases-of-a-Squat-Jump>, accessed 2026-10-02 through the Internet Archive copy of 2025-10-08.
 - `valdr` R package 4.0.0 source: <https://github.com/cran/valdr>, accessed 2026-10-02.
 - `valdrViz` R package 1.0.2 source: <https://github.com/cran/valdrViz>, accessed 2026-10-02.
-- Public Power BI parser for VALD Hub CMJ exports: <https://github.com/NateKolbSportScience/CMJ-Trend-Report>, accessed 2026-10-02.
 - VALD asymmetry calculator: <https://valdhealth.com/calculators>, accessed 2026-10-02.
 - VALD help article "Export Test Data from VALD Hub": <https://support.vald.com/hc/en-au/articles/4799420849049-Export-Test-Data-from-VALD-Hub>, accessed 2026-10-02.
 - VALD help article "Common tests and metrics for ForceDecks application": <https://support.vald.com/hc/en-au/articles/16299047617305-Common-tests-and-metrics-for-ForceDecks-application>, accessed 2026-10-02.

@@ -1,0 +1,430 @@
+table game_report
+	lineageTag: a277eb23-27be-59b3-8016-0c0418a081b8
+
+	measure 'Game shown' =
+			VAR picked = CALCULATE ( SELECTEDVALUE ( game_report[game_label] ), REMOVEFILTERS ( athletes ) )
+			RETURN
+			    IF ( ISBLANK ( picked ), CALCULATE ( MAX ( game_report[game_label] ), REMOVEFILTERS () ), picked )
+		lineageTag: 9bab5597-4e00-5d11-a0b0-c93bd1ed2473
+
+	measure Minutes =
+			VAR g = [Game shown]
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( game_report[minutes_played_cell] ), REMOVEFILTERS ( game_report[game_label] ), REMOVEFILTERS ( dates ), game_report[game_label] = g )
+		lineageTag: c98ba9d6-5e57-5fac-bf77-8735515f17f5
+
+	measure 'High-speed distance (m)' =
+			VAR g = [Game shown]
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( game_report[hsr_m_cell] ), REMOVEFILTERS ( game_report[game_label] ), REMOVEFILTERS ( dates ), game_report[game_label] = g )
+		lineageTag: d5946a40-51e3-5f04-b3ba-4824b7616b58
+
+	measure 'High-speed distance per minute (m)' =
+			VAR g = [Game shown]
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( game_report[hsr_m_per_min_cell] ), REMOVEFILTERS ( game_report[game_label] ), REMOVEFILTERS ( dates ), game_report[game_label] = g )
+		lineageTag: 398aed74-a5cc-51b6-9a89-d51ab2397f7b
+
+	measure 'Top speed (m/s)' =
+			VAR g = [Game shown]
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( game_report[top_speed_m_s_cell] ), REMOVEFILTERS ( game_report[game_label] ), REMOVEFILTERS ( dates ), game_report[game_label] = g )
+		lineageTag: f4c77186-0471-57e6-8393-ae0f85502aef
+
+	measure 'Session RPE load (AU)' =
+			VAR g = [Game shown]
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( game_report[srpe_load_au_cell] ), REMOVEFILTERS ( game_report[game_label] ), REMOVEFILTERS ( dates ), game_report[game_label] = g )
+		lineageTag: 11cf8079-a493-5a82-9011-4e15244c0d91
+
+	measure 'State against usual' =
+			VAR g = [Game shown]
+			RETURN
+			    CALCULATE ( SELECTEDVALUE ( game_report[state_label] ), REMOVEFILTERS ( game_report[game_label] ), REMOVEFILTERS ( dates ), game_report[game_label] = g )
+		lineageTag: 6556a055-23ab-5c28-b8e0-fb0e7d361d8a
+
+	column athlete_id
+		dataType: string
+		lineageTag: a058afa3-c7ba-55a9-987b-7c50ac09674b
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e9ecf0e0-e285-5b4b-9525-6947ae8bfdbc
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column session_id
+		dataType: string
+		lineageTag: 7de60ec0-2c00-58c8-a0b1-ebb6f32e88bb
+		summarizeBy: none
+		sourceColumn: session_id
+
+		annotation SummarizationSetBy = User
+
+	column game_label
+		dataType: string
+		lineageTag: ecff4963-6a66-5bcc-9d6d-dc138f100dd5
+		summarizeBy: none
+		sourceColumn: game_label
+
+		annotation SummarizationSetBy = User
+
+	column played
+		dataType: string
+		lineageTag: 02fee348-896b-56a5-b89c-43432f1cee5e
+		summarizeBy: none
+		sourceColumn: played
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played
+		dataType: double
+		lineageTag: 935d4555-7c08-59f4-a5dd-ec52e725670d
+		summarizeBy: none
+		sourceColumn: minutes_played
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played_usual
+		dataType: double
+		lineageTag: 5f49d1ce-2a5d-554b-a4ce-baa9be326725
+		summarizeBy: none
+		sourceColumn: minutes_played_usual
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played_n
+		dataType: int64
+		lineageTag: ae05cf5a-e89c-5b48-a39d-31a0106703e5
+		summarizeBy: none
+		sourceColumn: minutes_played_n
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played_pct_of_usual
+		dataType: double
+		lineageTag: cce16890-7eac-59bf-abd6-6a595ef47cfd
+		summarizeBy: none
+		sourceColumn: minutes_played_pct_of_usual
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played_band_low
+		dataType: string
+		lineageTag: db1b5325-7035-53d2-9539-3f4a22f92df2
+		summarizeBy: none
+		sourceColumn: minutes_played_band_low
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played_band_high
+		dataType: string
+		lineageTag: ebd425fa-0e24-5bed-a1d8-6312b2bf1494
+		summarizeBy: none
+		sourceColumn: minutes_played_band_high
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played_state
+		dataType: string
+		lineageTag: c006e3e3-ad9e-525b-b7fd-5ed7e278a9e5
+		summarizeBy: none
+		sourceColumn: minutes_played_state
+
+		annotation SummarizationSetBy = User
+
+	column minutes_played_cell
+		dataType: string
+		lineageTag: cedc4eae-1b1e-5357-953a-c329d686bca6
+		summarizeBy: none
+		sourceColumn: minutes_played_cell
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m
+		dataType: double
+		lineageTag: b987cbcb-a010-5fd8-8b2c-f79b2b67eb0d
+		summarizeBy: none
+		sourceColumn: hsr_m
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_usual
+		dataType: double
+		lineageTag: c8e3ca41-64db-5ed7-a441-3ac45c336d0b
+		summarizeBy: none
+		sourceColumn: hsr_m_usual
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_n
+		dataType: int64
+		lineageTag: 2a2343bd-045f-5b20-b9ee-a809df38dd1e
+		summarizeBy: none
+		sourceColumn: hsr_m_n
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_pct_of_usual
+		dataType: double
+		lineageTag: 6bba4d48-fd9a-55ab-809a-39b75922a356
+		summarizeBy: none
+		sourceColumn: hsr_m_pct_of_usual
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_band_low
+		dataType: string
+		lineageTag: 9a98827f-42a0-551a-a174-2886e8be2475
+		summarizeBy: none
+		sourceColumn: hsr_m_band_low
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_band_high
+		dataType: string
+		lineageTag: 595b2ecd-20ee-5692-ad63-c8709fcb797e
+		summarizeBy: none
+		sourceColumn: hsr_m_band_high
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_state
+		dataType: string
+		lineageTag: 01db7682-747e-5edb-9fcc-adfe3d094ff5
+		summarizeBy: none
+		sourceColumn: hsr_m_state
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_cell
+		dataType: string
+		lineageTag: 2b6d3f58-fd97-54d6-b576-c527fc23115e
+		summarizeBy: none
+		sourceColumn: hsr_m_cell
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min
+		dataType: double
+		lineageTag: 6a56998f-445d-5d55-9380-c9b93a822344
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min_usual
+		dataType: double
+		lineageTag: de3736e7-b500-5c4d-bf63-8e075a6fb7c2
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min_usual
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min_n
+		dataType: int64
+		lineageTag: a3adfa15-5a81-596c-a4de-58c337d2fc09
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min_n
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min_pct_of_usual
+		dataType: double
+		lineageTag: d924cc09-bbe2-5a63-b94d-a37a8be2d3bb
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min_pct_of_usual
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min_band_low
+		dataType: string
+		lineageTag: 9b83360e-9d10-5915-aacc-bad022e22732
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min_band_low
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min_band_high
+		dataType: string
+		lineageTag: 4af4368c-36dd-53a7-9a67-c02a47eeace8
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min_band_high
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min_state
+		dataType: string
+		lineageTag: c0b00b46-2c04-5d95-9af6-0170063e158b
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min_state
+
+		annotation SummarizationSetBy = User
+
+	column hsr_m_per_min_cell
+		dataType: string
+		lineageTag: 9e52f400-915b-508d-96da-e2dca9f5459a
+		summarizeBy: none
+		sourceColumn: hsr_m_per_min_cell
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s
+		dataType: double
+		lineageTag: 21a7efb7-ec4a-55bc-a543-7a89e57fa1ea
+		summarizeBy: none
+		sourceColumn: top_speed_m_s
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s_usual
+		dataType: double
+		lineageTag: cac381fa-2cf7-5f23-ae30-3e8073a7e0cd
+		summarizeBy: none
+		sourceColumn: top_speed_m_s_usual
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s_n
+		dataType: int64
+		lineageTag: 61e05939-45bf-5904-a49e-15ff9cf47d12
+		summarizeBy: none
+		sourceColumn: top_speed_m_s_n
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s_pct_of_usual
+		dataType: double
+		lineageTag: 4d4dcf81-86b0-52fc-acc7-c327a441dacc
+		summarizeBy: none
+		sourceColumn: top_speed_m_s_pct_of_usual
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s_band_low
+		dataType: string
+		lineageTag: adeb990c-5509-5606-a98b-68007fa1df0e
+		summarizeBy: none
+		sourceColumn: top_speed_m_s_band_low
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s_band_high
+		dataType: string
+		lineageTag: 44a98cb6-0ce1-557e-b4f4-ad0cd677b72c
+		summarizeBy: none
+		sourceColumn: top_speed_m_s_band_high
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s_state
+		dataType: string
+		lineageTag: e2d39ccc-ea0e-55b6-8add-e0e097fe38e7
+		summarizeBy: none
+		sourceColumn: top_speed_m_s_state
+
+		annotation SummarizationSetBy = User
+
+	column top_speed_m_s_cell
+		dataType: string
+		lineageTag: ab0beb42-3430-554f-b042-7474610c8785
+		summarizeBy: none
+		sourceColumn: top_speed_m_s_cell
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au
+		dataType: double
+		lineageTag: 9e6fba0d-6479-5212-bb15-bce65657014c
+		summarizeBy: none
+		sourceColumn: srpe_load_au
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au_usual
+		dataType: double
+		lineageTag: 2b7a6f71-2f05-5690-abfa-3fea9866a4d5
+		summarizeBy: none
+		sourceColumn: srpe_load_au_usual
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au_n
+		dataType: int64
+		lineageTag: 210b4a98-d7e3-5547-aec8-6928ece0c226
+		summarizeBy: none
+		sourceColumn: srpe_load_au_n
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au_pct_of_usual
+		dataType: double
+		lineageTag: 74ed1c01-9a5e-5461-a760-89eabfdcee73
+		summarizeBy: none
+		sourceColumn: srpe_load_au_pct_of_usual
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au_band_low
+		dataType: string
+		lineageTag: 8b0b4c61-5004-55f0-8221-1a7a25c93522
+		summarizeBy: none
+		sourceColumn: srpe_load_au_band_low
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au_band_high
+		dataType: string
+		lineageTag: 30c8dfcc-7f84-5904-a590-1672f0569a83
+		summarizeBy: none
+		sourceColumn: srpe_load_au_band_high
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au_state
+		dataType: string
+		lineageTag: e50a79d6-2e76-5d91-a0bc-cc1a027ae761
+		summarizeBy: none
+		sourceColumn: srpe_load_au_state
+
+		annotation SummarizationSetBy = User
+
+	column srpe_load_au_cell
+		dataType: string
+		lineageTag: 4cbb0709-6ab9-5ef5-a66d-0c02d5f2e4e0
+		summarizeBy: none
+		sourceColumn: srpe_load_au_cell
+
+		annotation SummarizationSetBy = User
+
+	column state_label
+		dataType: string
+		lineageTag: 3dad7d0c-3841-54d7-94c7-4d06aea8ae36
+		summarizeBy: none
+		sourceColumn: state_label
+
+		annotation SummarizationSetBy = User
+
+	partition game_report = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "game_report.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Headers = Table.SelectColumns(Promoted, {"athlete_id", "date", "session_id", "game_label", "played", "minutes_played", "minutes_played_usual", "minutes_played_n", "minutes_played_pct_of_usual", "minutes_played_band_low", "minutes_played_band_high", "minutes_played_state", "minutes_played_cell", "hsr_m", "hsr_m_usual", "hsr_m_n", "hsr_m_pct_of_usual", "hsr_m_band_low", "hsr_m_band_high", "hsr_m_state", "hsr_m_cell", "hsr_m_per_min", "hsr_m_per_min_usual", "hsr_m_per_min_n", "hsr_m_per_min_pct_of_usual", "hsr_m_per_min_band_low", "hsr_m_per_min_band_high", "hsr_m_per_min_state", "hsr_m_per_min_cell", "top_speed_m_s", "top_speed_m_s_usual", "top_speed_m_s_n", "top_speed_m_s_pct_of_usual", "top_speed_m_s_band_low", "top_speed_m_s_band_high", "top_speed_m_s_state", "top_speed_m_s_cell", "srpe_load_au", "srpe_load_au_usual", "srpe_load_au_n", "srpe_load_au_pct_of_usual", "srpe_load_au_band_low", "srpe_load_au_band_high", "srpe_load_au_state", "srpe_load_au_cell", "state_label"}),
+				    NoEmpty = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, {"date", "minutes_played", "minutes_played_usual", "minutes_played_n", "minutes_played_pct_of_usual", "hsr_m", "hsr_m_usual", "hsr_m_n", "hsr_m_pct_of_usual", "hsr_m_per_min", "hsr_m_per_min_usual", "hsr_m_per_min_n", "hsr_m_per_min_pct_of_usual", "top_speed_m_s", "top_speed_m_s_usual", "top_speed_m_s_n", "top_speed_m_s_pct_of_usual", "srpe_load_au", "srpe_load_au_usual", "srpe_load_au_n", "srpe_load_au_pct_of_usual"}),
+				    NoNA = Table.ReplaceValue(NoEmpty, "NA", null, Replacer.ReplaceValue, {"date", "minutes_played", "minutes_played_usual", "minutes_played_n", "minutes_played_pct_of_usual", "hsr_m", "hsr_m_usual", "hsr_m_n", "hsr_m_pct_of_usual", "hsr_m_per_min", "hsr_m_per_min_usual", "hsr_m_per_min_n", "hsr_m_per_min_pct_of_usual", "top_speed_m_s", "top_speed_m_s_usual", "top_speed_m_s_n", "top_speed_m_s_pct_of_usual", "srpe_load_au", "srpe_load_au_usual", "srpe_load_au_n", "srpe_load_au_pct_of_usual"}),
+				    Typed = Table.TransformColumnTypes(NoNA, {{"athlete_id", type text}, {"date", type date}, {"session_id", type text}, {"game_label", type text}, {"played", type text}, {"minutes_played", type number}, {"minutes_played_usual", type number}, {"minutes_played_n", Int64.Type}, {"minutes_played_pct_of_usual", type number}, {"minutes_played_band_low", type text}, {"minutes_played_band_high", type text}, {"minutes_played_state", type text}, {"minutes_played_cell", type text}, {"hsr_m", type number}, {"hsr_m_usual", type number}, {"hsr_m_n", Int64.Type}, {"hsr_m_pct_of_usual", type number}, {"hsr_m_band_low", type text}, {"hsr_m_band_high", type text}, {"hsr_m_state", type text}, {"hsr_m_cell", type text}, {"hsr_m_per_min", type number}, {"hsr_m_per_min_usual", type number}, {"hsr_m_per_min_n", Int64.Type}, {"hsr_m_per_min_pct_of_usual", type number}, {"hsr_m_per_min_band_low", type text}, {"hsr_m_per_min_band_high", type text}, {"hsr_m_per_min_state", type text}, {"hsr_m_per_min_cell", type text}, {"top_speed_m_s", type number}, {"top_speed_m_s_usual", type number}, {"top_speed_m_s_n", Int64.Type}, {"top_speed_m_s_pct_of_usual", type number}, {"top_speed_m_s_band_low", type text}, {"top_speed_m_s_band_high", type text}, {"top_speed_m_s_state", type text}, {"top_speed_m_s_cell", type text}, {"srpe_load_au", type number}, {"srpe_load_au_usual", type number}, {"srpe_load_au_n", Int64.Type}, {"srpe_load_au_pct_of_usual", type number}, {"srpe_load_au_band_low", type text}, {"srpe_load_au_band_high", type text}, {"srpe_load_au_state", type text}, {"srpe_load_au_cell", type text}, {"state_label", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

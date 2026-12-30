@@ -8,4 +8,6 @@ role Athlete
 
 	tablePermission test_day_summary = FALSE()
 
+	tablePermission game_summary = FALSE()
+
 	tablePermission import_log = FALSE()

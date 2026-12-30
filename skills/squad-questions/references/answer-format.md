@@ -92,7 +92,7 @@ These are the mistakes AI tools make most often in the answer:
 
 ## Example request
 
-> How does Sam's jump compare with last month?
+> How does my captain's jump compare with last month?
 
 The answer in [worked-examples.md](worked-examples.md) shows the full shape.
 

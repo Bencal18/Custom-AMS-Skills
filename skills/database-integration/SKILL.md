@@ -1,6 +1,6 @@
 ---
 name: database-integration
-description: "Connect athlete data to a free database: Supabase, Neon, PostgreSQL, MySQL, SQLite, SQL Server Express, MongoDB, or Firebase. Pick one, load CSV exports, link Power BI or Tableau, and control access."
+description: "Connect athlete data to a free database: Supabase, Neon, PostgreSQL, MySQL, SQLite, SQL Server Express, MongoDB, or Firebase. Load exports, pull from vendor APIs, link reports, and control access."
 license: CC-BY-4.0. Scripts are MIT.
 metadata:
   version: "1"
@@ -16,6 +16,8 @@ Use this skill when the user asks to:
 
 - Choose a free database for athlete data, or compare Supabase, Neon, PostgreSQL, MySQL, SQLite, SQL Server Express, MongoDB, and Firebase.
 - Move athlete data from spreadsheets or CSV exports into a database.
+- Pull results from a vendor's API on a schedule, with an alert when it fails.
+- Move old Google Sheets data into a database.
 - Connect a database to Power BI, Tableau, Python, R, or an app.
 - Fix doubled rows, missing rows, or conflicting values after an import.
 - Check that a database of athlete data is not open to the public.
@@ -26,6 +28,7 @@ This skill covers these topics:
 |---|---|
 | The main free databases, their limits, and how to choose | [references/free-databases.md](references/free-databases.md) |
 | Tables, CSV loading, repeat imports, conflicts, and report connections | [references/connect-and-load.md](references/connect-and-load.md) |
+| Automatic import from a vendor's API, alerts, report refresh, and old Google Sheets data | [references/automatic-import.md](references/automatic-import.md) |
 | Roles, row rules, keys, public access, and backups | [references/secure-and-back-up.md](references/secure-and-back-up.md) |
 
 ## Steps
@@ -45,6 +48,7 @@ When the user asks about one topic, load only that reference file. When the user
 11. Load one small file of made-up data, then load the same file again. Confirm the second load adds no rows.
 12. Connect the report tool with the read-only role.
 13. Set up a backup, and restore it once to a separate database.
+14. When the user wants the data to arrive by itself, load [references/automatic-import.md](references/automatic-import.md). Do this only after a load by hand works.
 
 ## Core rules
 
@@ -79,7 +83,7 @@ Follow these limits:
 - Do not say that a database or plan complies with FERPA, HIPAA, GDPR, or any other law. Tell the user to ask their compliance, legal, or IT staff.
 - Do not treat a free plan as approved for athlete data. Free plans often lack the contract terms an organization needs.
 - Do not quote plan limits from memory. Use the reference file with its date, or the vendor's own page.
-- Do not ask for passwords or keys. If the user pastes one, do not repeat it. Tell them to replace it.
+- Do not ask for passwords, keys, or webhook addresses. If the user pastes one, do not repeat it. Tell them to replace it.
 - Before you run SQL that deletes, drops, or overwrites anything, show it and get the user's approval. Confirm a backup exists.
 - If any athletes are minors, remind the user to check the consent rules and the rules on parent or guardian access.
 
@@ -89,6 +93,7 @@ Load these files when needed:
 
 - [references/free-databases.md](references/free-databases.md): eight databases with a free version, their limits, and how to choose.
 - [references/connect-and-load.md](references/connect-and-load.md): tables, loading, conflicts, and connections.
+- [references/automatic-import.md](references/automatic-import.md): a script that pulls from a vendor's API, loads, logs, and alerts, and a one-time move from Google Sheets.
 - [references/secure-and-back-up.md](references/secure-and-back-up.md): roles, row rules, keys, public access, and backups.
 
 The `ams-data-setup` skill explains the table layout in full. The `ams-architecture` skill covers the whole system. Do not rely on either being installed.

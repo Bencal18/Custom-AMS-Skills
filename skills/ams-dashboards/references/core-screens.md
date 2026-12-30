@@ -6,7 +6,7 @@ Last checked: 2026-10-05
 
 This file lists the screens that most commercial athlete management systems (AMS) offer, and shows how to build each one yourself. For each screen it gives the decision the screen supports, who reads it, the data it needs, the layout, and the rules that keep it honest.
 
-The screen list comes from a review of public product pages, help centers, and app store listings, read on 2026-10-05. It names no products. The layouts are design guidance from the authors of this repository, built on the other skills in this repository. They are not results from trials.
+The screen list, except the game report, comes from a review of public product pages, help centers, and app store listings, read on 2026-10-05. It names no products. The game report is an addition by the authors of this repository. The layouts are design guidance from the authors of this repository, built on the other skills in this repository. They are not results from trials.
 
 ## Method
 
@@ -14,15 +14,16 @@ The screen list comes from a review of public product pages, help centers, and a
 
 Build a screen only when someone makes a decision with it. Write the decision, the reader, and the deadline at the top of the plan for each screen. A screen with no decision becomes a page nobody opens. See the decision list in the `ams-architecture` skill if it is installed.
 
-### Know the eight core screens
+### Know the nine core screens
 
-Most products offer these screens under different names:
+Most products offer these screens, except the game report, under different names:
 
 | Screen | Decision it supports | Main reader | When it is read |
 |---|---|---|---|
 | Squad board | Whom to talk to before today's session | Coach, sports scientist | Each training morning |
 | Athlete profile | What has changed for one athlete, and since when | Sports scientist, coach | When an athlete is listed on the squad board |
 | Load | Whether the week went as planned | Sports scientist | After each session and each week |
+| Game report | How each player's game compared with their own usual game | Coach | The day after a game |
 | Wellness and check-ins | Who answered, and whose answers moved from their usual | Sports scientist | Each training morning |
 | Testing | Who changed beyond measurement error since baseline | Sports scientist, strength coach | After each test day |
 | Availability | Who can train fully, modified, or not at all | Coach | Each training morning |
@@ -46,13 +47,15 @@ Give the dashboard these tables:
 | `test_results` | Athlete and test day | Value, baseline mean and count, change, noise band, band edges, state, wording |
 | `weekly_load` | Athlete and week | Weekly total, days complete, days out, days modified |
 | `test_day_summary` | Test day | Results, results beyond the noise band in the chosen direction, and the number expected by chance |
+| `game_report` | Athlete on the roster and game | Whether the athlete played, and for each measure: value, usual, number of earlier games, percentage of usual, band edges, state |
+| `game_summary` | Game | Players on the roster, players who played, players with a value for every measure |
 | `reliability` | Tested measure | Typical error, its degrees of freedom, the band multiplier, and the smallest worthwhile change |
 | `data_quality` | Day | Forms expected and received, ratings expected and received, device failures |
 | `import_log` | Import | Source, date, time, rows, result |
 | `profile_series` | Athlete, day, and chart line | `athlete_id`, `date`, `chart`, `series`, `value`, for tools that draw one value column |
 | `settings` | Choice the staff make | `setting`, `value`, `meaning` |
 
-Relate each athlete-level table to `athletes` on `athlete_id` and to `dates` on its date column, one to many, filtering in one direction. Relate `data_quality` to `dates` only. Leave `import_log` and `settings` unrelated.
+Relate each athlete-level table to `athletes` on `athlete_id` and to `dates` on its date column, one to many, filtering in one direction. Relate `data_quality`, `test_day_summary`, and `game_summary` to `dates` only. Leave `import_log` and `settings` unrelated.
 
 ### Build the squad board
 
@@ -106,6 +109,30 @@ Show these parts:
 - The ACWR, only when the staff ask for it, with the variant, the windows, and the sentence that it does not predict injury.
 
 Mark a week with any missing day as incomplete. Do not compare an incomplete week with a complete one. See the session RPE load reference in the `load-and-wellness` skill.
+
+### Build the game report
+
+Show one landscape page that a coach can print, with one row for each player on the roster for the chosen game. Default to the latest game. Add these columns, in this order:
+
+1. Group and player.
+2. Minutes played.
+3. High-speed distance.
+4. High-speed distance per minute played.
+5. Top speed.
+6. Session RPE load.
+7. State against the player's usual.
+
+Put the player's own usual beside each value, such as `904 (108% of 839, n 6)`. Usual is the mean of the player's earlier games this season for the same measure. It never includes the chosen game. `n` is the number of those games with a value.
+
+Follow these rules:
+
+- With at least 10 earlier games, compare the value with this band: `usual ± t(n - 1) x SD x sqrt(1 + 1/n)`. Show `Within usual variation` or `Outside usual variation`. With fewer, show `Fewer than 10 earlier games` and no band. Never call the band measurement error. See the change-versus-noise reference in the `coach-reports` skill.
+- Show `Did not play` for a player with 0 minutes, never 0. Show `Not in the file` for a player on the roster with no row, because the import may have failed. Show a failed device as missing, with the reason.
+- Leave the percentage blank when usual is missing or zero.
+- Sort by group, then by name. Do not rank the players, and do not add a combined score.
+- Show the game date and the number of players with data out of the players who played. When results have a band, show how many are outside it, and how many to expect by chance, which is about 5 percent.
+- Say on the page that high-speed distance and load follow minutes played, so the reader uses the per-minute column with them. Say that a low top speed may mean the play did not need speed.
+- Do not name a cause, and do not call a player fatigued or ready.
 
 ### Build the wellness and check-in screen
 
@@ -174,6 +201,7 @@ These are the mistakes AI tools and staff make most often when they build AMS sc
 - Sorting the squad board by a combined readiness score that hides its parts.
 - Hiding athletes with no data, so the squad looks complete.
 - Showing a squad leaderboard to athletes.
+- Counting the chosen game in the player's own usual, or showing a player who did not play as 0.
 - Using an athlete filter instead of row-level security for the athlete view.
 - Putting diagnoses on a screen that coaches read.
 
@@ -189,6 +217,7 @@ Run these checks on each screen before staff use it:
 - Confirm an athlete with no form today appears as `no`, not as a blank row or a 0.
 - Confirm every color has a word or a number beside it.
 - Confirm the ACWR sentence sits directly under each table or chart that shows ACWR.
+- Pick one player and one game. Recalculate the usual from the earlier games, and confirm the chosen game is not in it.
 - Confirm the data health screen shows the time of the last successful import.
 - Sign in as a test athlete. Confirm the athlete sees only their own data.
 
@@ -199,4 +228,4 @@ These sources support the method in this file:
 - Robertson S, Bartlett JD, Gastin PB. Red, amber, or green? Athlete monitoring in team sport: the need for decision-support systems. *International Journal of Sports Physiology and Performance*. 2017;12(Suppl 2):S2-73-S2-79. doi:10.1123/ijspp.2016-0541. Discusses the types and formats of data in monitoring systems, the analysis approaches, and the visualization and communication of results to stakeholders in team sport.
 - Schelling X, Robertson S. A development framework for decision support systems in high-performance sport. *International Journal of Computer Science in Sport*. 2020;19(1):1-23. doi:10.2478/ijcss-2020-0001. Frames a monitoring system around the decisions it supports.
 
-The screen list comes from public product pages, help centers, and app store listings read on 2026-10-05. The layouts and rules are practical guidance from the authors of this repository, and they follow the `coach-reports`, `load-and-wellness`, `monitoring-statistics`, and `athlete-data-visualization` skills.
+The screen list, except the game report, comes from public product pages, help centers, and app store listings read on 2026-10-05. The layouts and rules are practical guidance from the authors of this repository, and they follow the `coach-reports`, `load-and-wellness`, `monitoring-statistics`, and `athlete-data-visualization` skills.

@@ -29,6 +29,7 @@ import numpy as np
 import pandas as pd
 
 SEED = 20261005
+SEED_TOP_SPEED = 20261006  # A separate generator, so adding top speed left every other value unchanged
 START = date(2026, 7, 6)  # A Monday
 END = date(2026, 10, 3)  # A Saturday match day, the last day of the sample
 FIRST_MATCH = date(2026, 8, 22)
@@ -237,6 +238,27 @@ def make_measures(athletes, sessions, availability, rng):
     return pd.DataFrame(rows)
 
 
+def make_top_speed(athletes, sessions, measures, rng):
+    """Top speed for each match, one row for each GPS file. A file that failed has no top speed either."""
+    level = {a.athlete_id: rng.normal(8.6, 0.35) if a.group != "Goalkeepers" else rng.normal(7.2, 0.25)
+             for a in athletes.itertuples()}
+    matches = sessions.session_id[sessions.session_type == "match"]
+    out = measures[measures.session_id.isin(matches) & (measures.measure_name == "hsr_distance")].copy()
+    out["value"] = [round(level[r.athlete_id] + rng.normal(0, 0.25), 1) if r.status == "ok" else "NA"
+                    for r in out.itertuples()]
+    return out.assign(measure_name="top_speed", unit="m/s")
+
+
+def make_did_not_play(athletes, sessions, measures):
+    """A row with 0 minutes for each athlete who did not play in a match, as in an official game report."""
+    rows = []
+    for s in sessions[sessions.session_type == "match"].itertuples():
+        template = measures[(measures.session_id == s.session_id) & (measures.measure_name == "session_duration")]
+        for aid in athletes.athlete_id[~athletes.athlete_id.isin(template.athlete_id)]:
+            rows.append(template.iloc[0].to_dict() | {"athlete_id": aid, "value": "0"})
+    return pd.DataFrame(rows, columns=measures.columns)
+
+
 def make_dictionary():
     rows = [
         ("sleep_quality", "points", "Morning answer: how well did you sleep? 1 very poorly to 5 very well. Higher is better.", "single item, 1 to 5", "wellness_form"),
@@ -245,9 +267,10 @@ def make_dictionary():
         ("stress", "points", "Morning answer: how relaxed do you feel? 1 very stressed to 5 very relaxed. Higher is better.", "single item, 1 to 5", "wellness_form"),
         ("mood", "points", "Morning answer: how is your mood? 1 very low to 5 very good. Higher is better.", "single item, 1 to 5", "wellness_form"),
         ("session_rpe_cr10", "au", "Rating of the whole session on the CR-10 scale, about 30 minutes after it ends.", "Foster session RPE", "rpe_form"),
-        ("session_duration", "min", "Minutes the athlete took part in the session.", "session log", "session_log"),
+        ("session_duration", "min", "Minutes the athlete took part in the session. For a match, minutes played, with 0 for an athlete who did not play.", "session log", "session_log"),
         ("total_distance", "m", "Distance covered in the session.", "vendor export", "gps"),
         ("hsr_distance", "m", "Distance above the high-speed threshold set in the device software.", "vendor export, threshold set by user", "gps"),
+        ("top_speed", "m/s", "Highest speed the device recorded in the session. The sample holds it for matches only.", "vendor export", "gps"),
         ("accelerations", "count", "Accelerations above the threshold set in the device software.", "vendor export, threshold set by user", "gps"),
         ("cmj_jump_height", "cm", "Countermovement jump height, hands on hips, one value for each trial.", "takeoff velocity method", "force_plate"),
     ]
@@ -293,6 +316,7 @@ def make_settings():
         ("cmj_baseline_end", "2026-07-28", "Last day of the fixed baseline period for jump height."),
         ("cmj_min_baseline_tests", "3", "Fewest baseline test days before a change state is shown."),
         ("cmj_direction", "drop", "Direction of change that matters for jump height."),
+        ("season_start", FIRST_MATCH.isoformat(), "First day of the season. The game report compares a game with the earlier games on or after this day."),
         ("retest_day_1", RETEST_DAYS[0].isoformat(), "First day of the preseason retest used for typical error."),
         ("retest_day_2", RETEST_DAYS[1].isoformat(), "Second day of the preseason retest used for typical error."),
     ]
@@ -306,6 +330,8 @@ def main():
     sessions = make_sessions()
     availability = make_availability(athletes, rng)
     measures = make_measures(athletes, sessions, availability, rng)
+    speeds = make_top_speed(athletes, sessions, measures, np.random.default_rng(SEED_TOP_SPEED))
+    measures = pd.concat([measures, speeds, make_did_not_play(athletes, sessions, measures)], ignore_index=True)
     dictionary = make_dictionary()
     log = make_import_log(measures)
     settings = make_settings()

@@ -1,6 +1,6 @@
 ---
 name: ams-dashboards
-description: "Build your own AMS screens in Power BI or Tableau: squad board, athlete profile, load, wellness, testing, availability, check-in forms, athlete-only views, and leaving a paid AMS."
+description: "Build your own AMS screens in Power BI or Tableau: squad board, athlete profile, load, game report, wellness, testing, availability, check-in forms, athlete-only views, and leaving a paid AMS."
 license: CC-BY-4.0. Scripts are MIT.
 metadata:
   version: "1"
@@ -14,7 +14,7 @@ This skill helps you build the screens of an athlete management system (AMS) you
 
 Use this skill when the user asks to:
 
-- Build a squad readiness board, athlete profile, load, wellness, testing, availability, or data health dashboard.
+- Build a squad readiness board, athlete profile, load, game report, wellness, testing, availability, or data health dashboard.
 - Rebuild a screen from a commercial AMS in Power BI or Tableau.
 - Set up a morning wellness form or a session RPE form that feeds a dashboard.
 - Show athletes only their own data.
@@ -25,7 +25,7 @@ This skill covers these topics:
 
 | Topic | Reference file |
 |---|---|
-| The eight core screens, what each shows, and the tables they read | [references/core-screens.md](references/core-screens.md) |
+| The nine core screens, what each shows, and the tables they read | [references/core-screens.md](references/core-screens.md) |
 | Building the screens in Power BI, row-level security, publishing, and refresh | [references/power-bi-build.md](references/power-bi-build.md) |
 | Building the screens in Tableau, user filters, publishing, and refresh | [references/tableau-build.md](references/tableau-build.md) |
 | Morning wellness and session RPE forms, and turning responses into rows | [references/athlete-forms.md](references/athlete-forms.md) |
@@ -84,7 +84,7 @@ Follow these limits:
 
 Load these files when needed:
 
-- [references/core-screens.md](references/core-screens.md): the eight core screens and the tables they read.
+- [references/core-screens.md](references/core-screens.md): the nine core screens and the tables they read.
 - [references/power-bi-build.md](references/power-bi-build.md): Power BI model, pages, row-level security, publishing, and refresh.
 - [references/tableau-build.md](references/tableau-build.md): Tableau data source, dashboards, user filters, publishing, and refresh.
 - [references/athlete-forms.md](references/athlete-forms.md): wellness and session RPE forms, and the import into the measures table.

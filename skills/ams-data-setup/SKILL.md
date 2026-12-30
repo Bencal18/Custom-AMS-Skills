@@ -16,6 +16,7 @@ Use this skill when the user asks to:
 
 - Set up a spreadsheet, database, Power BI model, or Tableau data source to track athletes, sessions, and test results.
 - Combine exports from several devices, forms, or files into one dataset.
+- Match heart rate to tracking data by time, with one row for each shift or drill.
 - Clean messy athlete data, fix duplicate rows, or fix dates that look wrong.
 - Decide how to store missing values, units, or athlete names.
 - Audit an existing monitoring workbook for broken formulas, or roll it over to a new season.
@@ -26,6 +27,7 @@ This skill covers these topics:
 |---|---|
 | Athlete, session, and measure tables; IDs; key codes; units; duplicates | [references/table-layout.md](references/table-layout.md) |
 | Joining sources by athlete and date; time zones; dates | [references/joining-sources.md](references/joining-sources.md) |
+| Matching heart rate to tracking data by time: clock checks and one row for each shift | [references/matching-by-time.md](references/matching-by-time.md) |
 | Missing data, coverage, and zeros | [references/missing-data.md](references/missing-data.md) |
 | Power BI: import, date table, relationships, units, refresh, and traps | [references/power-bi.md](references/power-bi.md) |
 | Tableau: import, calendar scaffold, relationships and joins, units, refresh, and traps | [references/tableau.md](references/tableau.md) |
@@ -47,7 +49,7 @@ Follow these steps in order:
 10. Store results in a long storage format: one row per athlete, date, session, measure, side, and trial.
 11. Put the unit in a `unit` column on every row.
 12. Pivot to one column for each measure before you analyze.
-13. When the user combines two or more sources, load [references/joining-sources.md](references/joining-sources.md).
+13. When the user combines two or more sources, load [references/joining-sources.md](references/joining-sources.md). To match two devices within one session, also load [references/matching-by-time.md](references/matching-by-time.md).
 14. Join on `athlete_id` and the local session date.
 15. Confirm the row counts before and after the join.
 16. Load [references/missing-data.md](references/missing-data.md).
@@ -105,6 +107,7 @@ Load these files when needed:
 
 - [references/table-layout.md](references/table-layout.md): the athlete, session, and measure tables, IDs, codes in key columns, units, and duplicates.
 - [references/joining-sources.md](references/joining-sources.md): joining sources by athlete and date, and handling time zones.
+- [references/matching-by-time.md](references/matching-by-time.md): putting heart rate and tracking data on one clock, with one row for each shift or drill.
 - [references/missing-data.md](references/missing-data.md): marking, counting, and reporting missing data.
 - [references/power-bi.md](references/power-bi.md): setting up the tables in Power BI, with the date table, relationships, units, refresh, and the traps that give a wrong number.
 - [references/tableau.md](references/tableau.md): setting up the tables in Tableau, with the calendar scaffold, relationships and joins, units, refresh, and the traps that give a wrong number.
