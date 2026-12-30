@@ -940,11 +940,15 @@
         <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
           <zone h="8000" id="3" type-v2='text' w='100000' x='0' y="0">
             <formatted-text>
-              <run>Squad board for the latest day. Staff only. Jump state compares the latest test with the athlete's baseline and the noise band.
-ACWR describes how recent load compares with longer-term load. It does not predict injury.</run>
+              <run>Squad board for the latest day. Staff only. Jump state compares the latest test with the athlete's baseline and the noise band.</run>
             </formatted-text>
           </zone>
-          <zone h="92000" id="4" name="Squad board table" w='100000' x='0' y="8000" />
+          <zone h="84000" id="4" name="Squad board table" w='100000' x='0' y="8000" />
+          <zone h="8000" id="5" type-v2='text' w='100000' x='0' y="92000">
+            <formatted-text>
+              <run>ACWR describes how recent load compares with longer-term load. It does not predict injury.</run>
+            </formatted-text>
+          </zone>
         </zone>
       </zones>
       <simple-id uuid="{B9F6B30C-2DE1-55AB-ABCE-EE59142F4B3D}" />

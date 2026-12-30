@@ -56,13 +56,13 @@ Use one sheet with one row per athlete per calendar day, sorted by athlete and t
 Use these formulas in row 8, then fill down. They work in Excel and Google Sheets:
 
 ```text
-Recorded days in last 7, D8:   =COUNT(C2:C8)
+Recorded days in last 7, D8:   =IF(COUNTIF(A2:A8,A8)<7,"",COUNT(C2:C8))
 Rolling 7-day total, E8:       =IF(OR(COUNTIF(A2:A8,A8)<7,B8-B2<>6,COUNT(C2:C8)<7),"",SUM(C2:C8))
 Partial 7-day total, F8:       =IF(OR(COUNTIF(A2:A8,A8)<7,B8-B2<>6),"",SUM(C2:C8)&" ("&COUNT(C2:C8)&" of 7 days)")
 Week start (Monday), G2:       =B2-WEEKDAY(B2,3)
 ```
 
-`COUNTIF(A2:A8,A8)<7` keeps the window inside one athlete. `B8-B2<>6` returns a blank when a date row is missing, so the window always covers 7 calendar days. `WEEKDAY(B2,3)` numbers Monday as 0 in Excel and Google Sheets, so `G2` is the Monday of that week. For a 28-day window, change the ranges to 28 rows and the date test to `B29-B2<>27`.
+`COUNTIF(A2:A8,A8)<7` keeps the window inside one athlete. `B8-B2<>6` returns a blank when a date row is missing, so the window always covers 7 calendar days. `WEEKDAY(B2,3)` numbers Monday as 0 in Excel and Google Sheets, so `G2` is the Monday of that week. For a 28-day window, enter the formulas in row 29. Change every range to 28 rows, such as `C2:C29`, and `A8` to `A29`. Change the date test to `B29-B2<>27`, every `<7` to `<28`, and `of 7 days` to `of 28 days`.
 
 For a weekly table, list each athlete and week start once. With `athlete_id` in `I2` and the week start in `J2`, use:
 

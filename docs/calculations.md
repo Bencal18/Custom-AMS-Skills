@@ -169,7 +169,7 @@ Apply the SWC interval rule to decide whether a change is worthwhile:
 
 - A change is clearly beyond the SWC only when its interval lies beyond the SWC in the chosen direction (Swinton et al., 2018). Put another way, the change minus the noise band is still beyond the SWC.
 - Batterham and Hopkins (2006) describe a related probability method. The interval rule comes from Swinton et al. (2018).
-- A change beyond the noise band but not clearly beyond the SWC reads: "larger than measurement error; may or may not be worthwhile".
+- A change beyond the noise band but not clearly beyond the SWC reads: "larger than measurement error; may or may not be worthwhile". When its whole interval stays inside ±SWC, "real, but smaller than the SWC" is more exact.
 
 Know the false-flag rates:
 
@@ -1054,7 +1054,7 @@ Follow these steps from raw inputs:
 4. Calculate the baseline mean, the change in points, and the sample SD.
 5. If the SD is 0, report "no variation in baseline" and the change in points.
 6. Calculate z = (today's answer − baseline mean) ÷ baseline SD.
-7. For a total z-score, add the flipped items into a daily total first, then repeat steps 2 to 6 on the totals.
+7. For a total z-score, add the flipped items into a daily total first, then repeat steps 2 to 6 on the totals. If any item is missing, leave that day's total missing.
 8. For a squad flag list, flag on the total z-score or on the practitioner's raw-answer rule, not on single-item z-scores. Beside each flagged athlete, show each item's raw answer and change in points, with the total z-score, status, baseline window, and baseline day count.
 9. In the athlete detail view, report each item's raw answer, change in points, z-score labeled approximate, status, baseline window, and baseline day count.
 
@@ -1348,7 +1348,7 @@ Follow these steps from raw inputs:
 
 **What changes the number.** These choices change the estimate when the athlete's game does not:
 
-- Playing time: in elite ice hockey, players with more TOI had lower intensity per minute (r = −0.63 to −0.18) (Rago et al., 2022), so a constant rate can overestimate long games.
+- Playing time: in elite ice hockey, players with more TOI had fewer accelerations and decelerations per minute and less time above 85% of maximal heart rate (r = −0.63 to −0.18), but higher mean and peak heart rate (r = 0.20 to 0.53) (Rago et al., 2022). A constant rate may not fit a long or a short game.
 - Position: defensemen had lower load per minute than forwards (Allard et al., 2022). Do not share a rate across positions.
 - Denominator: a rate per recording minute multiplied by playing minutes underestimates the load, as the worked example shows.
 - Game type: a rate built on training sessions does not fit games.
@@ -2577,7 +2577,7 @@ Follow these steps from raw inputs:
 1. Identify which measure each column holds: MV, MPV, or PV. Use the device's per-rep values if they exist.
 2. To recalculate, find the start and end of the concentric phase. Starting when upward velocity begins and ending when it returns to zero is common practice, not a published rule. State the rule.
 3. For MV, divide the concentric displacement by the concentric duration.
-4. For MPV, work out acceleration with a forward difference. Find the first value below −9.81 m/s². Average the velocity samples up to and including the sample before it.
+4. For MPV, work out acceleration with a forward difference. Find the first value below −9.81 m/s². That value sits between two samples. Average the velocity samples up to and including the earlier one.
 5. For PV, take the highest velocity sample in the concentric phase.
 6. For a load-velocity profile, keep the fastest rep at each load, and fit a straight line of velocity against load.
 7. To estimate 1RM, confirm the lift has a published 1RM velocity and validation, and solve the line for the load at that velocity. Do not estimate 1RM for the squat or deadlift.
@@ -2975,7 +2975,7 @@ Result: both days read −0.5. On Day A, one poor night of sleep drives the scor
 - Grouping: average related items into one group score first, then combine the groups. Equal weights per input are not equal weights per construct. With three wellness items and one jump test, wellness carries 75% of the weight.
 - Composite z: the optional fifth step, used only on request.
 
-The composite is not a z-score. A mean of k unrelated z-scores has an SD of 1 ÷ √k, which is 0.50 for 4 inputs and 0.447 for 5. For 4 inputs that each correlate at r = 0.5, the SD is 0.79. The spread of a composite depends on the variances and covariances of its inputs (Song et al., 2013). In a simulation of 4 unrelated inputs, 2.3% of days fell below a composite of −1, against 15.9% for a single z-score. Across 25 athletes at that cut-off, that is 0.57 flags a day by chance, with a 43.7% chance of at least one. Report the expected number next to the number found, and recommend a repeat measurement or a conversation before anyone acts on a single flag (Barnett et al., 2005).
+The composite is not a z-score. A mean of k unrelated z-scores has an SD of 1 ÷ √k, which is 0.50 for 4 inputs and 0.447 for 5. For 4 inputs that each correlate at r = 0.5, the SD is 0.79. The spread of a composite depends on the variances and covariances of its inputs (Song et al., 2013). In a simulation of 4 unrelated inputs, 2.3% of days fell below a composite of −1, against 15.9% for a single z-score. Across 25 athletes at that cut-off, that is 0.57 flags a day by chance, with a 43.7% chance of at least one. Those figures assume each baseline mean and SD is known exactly. Estimated baselines raise the rate. In a simulation with 10 baseline values for each of the 4 inputs, 4.6% of days fell below −1: 1.1 flags a day across 25 athletes, with a 69% chance of at least one. With 28 values it was 2.9%. Report the expected number next to the number found, and recommend a repeat measurement or a conversation before anyone acts on a single flag (Barnett et al., 2005).
 
 **What changes the number.** These choices change the result when the athlete has not changed:
 

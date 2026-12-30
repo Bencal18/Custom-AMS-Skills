@@ -66,7 +66,7 @@ ams/
 
 Name each raw file `YYYY-MM-DD_<source>_<export>.<ext>`, with the date the data describes. Do not rename or edit a raw file after you save it.
 
-Names appear in three places: the raw layer, because exports arrive with names, and the `athletes` and `source_ids` tables. Give `raw/`, `reference/athletes.xlsx`, and `reference/source_ids.xlsx` the tightest sharing. Keep names out of the clean and metric layers. Join names back in only in reports for staff who may see them.
+Names appear in three places: the raw layer, because exports arrive with names, and the `athletes` and `source_ids` tables. Give `raw/`, `reference/athletes.xlsx`, and `reference/source_ids.xlsx` the tightest sharing. Keep names out of the clean and metric layers. Join names back in only in reports for staff who may see them. If a dashboard tool needs names or sign-in emails in its own files, treat those files as part of the report, and give them the tightest sharing too.
 
 Do not share the `reports/weekly_report.pbix` file itself. A Power BI file that imports data holds a copy of all of it. Publish the report to a workspace with access rules instead.
 
@@ -144,7 +144,7 @@ Run these checks on the layout:
 - Delete a copy of the clean and metric layers, rebuild them, and confirm the values match.
 - Import the same raw file twice into a test copy. Confirm the row count does not change on the second import.
 - Pick one metric. Confirm it is calculated in exactly one place.
-- Confirm names appear only in the raw layer, the `athletes` and `source_ids` tables, and reports for staff who may see them.
+- Confirm names appear only in the raw layer, the `athletes` and `source_ids` tables, and reports for staff who may see them, including the files that feed them.
 
 ## Sources
 

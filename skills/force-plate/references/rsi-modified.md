@@ -67,7 +67,7 @@ MAXX (
 )
 ```
 
-With `trial_number` in the visual, the measure gives that trial. Without it, the measure gives the highest trial value that day. If the user picks the best trial by jump height instead, change the rule and name it.
+With `trial_number` in the visual, the measure gives that trial. Without it, the measure gives the highest RSImod that day. That trial may not be the best trial, which is the one with the highest jump height. If the user wants the best trial, take RSImod from the highest jump, and name the rule.
 
 In Tableau, put `athlete_id`, `measure_date`, `session_id`, and `trial_number` on the view. Use these aggregate calculations:
 

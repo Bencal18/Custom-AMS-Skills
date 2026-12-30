@@ -60,10 +60,12 @@ Run these checks on every analysis:
 7. **Plausible ranges.** Compare each value to physical limits, to the user's own history, and to a cited range in a reference file. Flag values that are impossible or far outside.
 8. **Change versus noise.** Confirm every reported change is compared with the noise band, `1.96 x TE x sqrt(1 + 1/n)`, where TE is the typical error and `n` is the number of values in the baseline mean. Adding variances gives this band. Hopkins (2017) uses the same error, `TE x sqrt(1 + 1/n)`, for a change from the mean of several tests. The 95 percent level is this skill's choice. For the method, see [references/change-versus-noise.md](references/change-versus-noise.md). Apply these rules:
    - Confirm the assumptions behind the band are stated.
-   - Confirm TE comes from a short-term retest with no true change expected, on the user's test, device, and population. Do not build a band from a published TE that does not match them, even as an illustration. Say the change cannot be judged until the user supplies a TE.
+   - Confirm TE comes from a short-term retest with no true change expected, on the user's test, device, and population. Do not build a band from a published TE that does not match them, even as an illustration. Without a TE, say the change cannot be judged against measurement error until the user supplies one.
+   - Require a t multiplier in place of 1.96 when TE comes from few athletes, with the degrees of freedom of the TE study.
+   - Accept a usual-variation band when no TE exists, if it follows the rules in the change-versus-noise reference. It must not be called measurement error.
    - Pass a change as larger than error only when it lies beyond the band.
    - Pass a change as larger than the smallest worthwhile change only when the change minus the band is beyond it.
-   - Make any other change read as not larger, or as larger than error that may or may not be worthwhile.
+   - Make any other change read as not larger, or as larger than error that may or may not be worthwhile. Also accept "real, but smaller than the SWC" when the whole likely range is inside the smallest worthwhile change (SWC) on both sides of zero.
 9. **Chart axes.** Confirm axes start where they should, have labels and units, and use the same scale when charts are compared.
 10. **Overreach.** Confirm the text does not diagnose, predict injury, clear an athlete, or interpret a mood, stress, or free-text answer as a mental-health state.
 11. **Reproducibility.** Confirm you can follow the steps from the raw data to the output with no hidden steps.

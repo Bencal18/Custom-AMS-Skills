@@ -368,7 +368,7 @@ VAR mss = SELECTEDVALUE ( athletes[mss_m_s] )
 RETURN IF ( NOT ISBLANK ( mss ), [Top speed %] / 100 * mss * 3.6 )
 ```
 
-Use `[Top speed threshold (km/h)]` as `[HSR threshold (km/h)]` to get distance at or above the threshold. For effort counts, use the Power Query `efforts` method in [accelerations-decelerations.md](accelerations-decelerations.md), with speed in place of acceleration: mark a sample when `speed_kmh ÷ 3.6` is at or above the athlete's threshold, group runs with `GroupKind.Local`, and keep runs that last at least the minimum duration. Store the percent and the MSS used with each row.
+Use `[Top speed threshold (km/h)]` as `[HSR threshold (km/h)]` to get distance at or above the threshold. For effort counts, use the Power Query `efforts` method in [accelerations-decelerations.md](accelerations-decelerations.md), with speed in place of acceleration: mark a sample when `speed_kmh ÷ 3.6` is at or above the athlete's threshold, group runs with `GroupKind.Local`, and keep runs that last at least the minimum duration. Sort each session by `time_s`. Leave athletes with no `mss_m_s` out of the query, so they show as blank, not 0. Store the percent and the MSS used with each row.
 
 In Tableau, add `mss_m_s` to `athletes`, and make a parameter `Top speed %` set to 90. Use this calculation in place of `[hsr_threshold_kmh]` for distance:
 
@@ -377,7 +377,18 @@ Top speed threshold (km/h):
 IF ISNULL([mss_m_s]) THEN NULL ELSE [Top speed %] / 100 * [mss_m_s] * 3.6 END
 ```
 
-For effort counts in Tableau, use the table calculations for `Accel sample`, `Accel run samples`, and `Accel effort ends here` in [accelerations-decelerations.md](accelerations-decelerations.md). Replace the acceleration test with `ROUND(MIN([speed_kmh]) / 3.6, 6) >= ROUND([Top speed %] / 100 * MIN([mss_m_s]), 6)`.
+For effort counts in Tableau, use the table calculations for `Accel sample`, `Accel run samples`, `Accel effort ends here`, and `Accelerations` in [accelerations-decelerations.md](accelerations-decelerations.md). Use `time_s` in place of `sample_index`, and replace `Accel sample` with this calculation. Show `Top speed efforts` in place of `Accelerations`, so an athlete with no MSS gets a blank, not 0:
+
+```text
+Accel sample (table calculation):
+IF ISNULL(MIN([mss_m_s])) THEN NULL
+ELSEIF ROUND(MIN([speed_kmh]) / 3.6, 6) >= ROUND([Top speed %] / 100 * MIN([mss_m_s]), 6) THEN 1
+ELSE 0
+END
+
+Top speed efforts (table calculation):
+IF ISNULL(MIN([mss_m_s])) THEN NULL ELSE [Accelerations] END
+```
 
 This example uses four seconds of one athlete's speed at 10 Hz (40 samples), with two sprints. Every value below came from running the calculation in Python.
 
@@ -493,7 +504,7 @@ Run these checks:
 - Confirm distance above a higher threshold is no more than distance above a lower threshold for the same session.
 - Recalculate one short run of samples by hand: speed in m/s × 0.1 s at 10 Hz, added over the samples at or above the threshold.
 - For MAS zones, recalculate one athlete's edges by hand: f × MAS. Confirm the edges rise from band to band.
-- For top-speed exposure, confirm the count at 95% is no more than the count at 90%, and so on down. Confirm the MSS value, source, and date appear with the result.
+- For top-speed exposure, confirm the distance at or above the threshold at 95% is no more than at 90%, and so on down. Effort counts can rise as the percent rises, because a dip below the higher threshold splits one run into two. Confirm the MSS value, source, and date appear with the result.
 
 ## Sources
 

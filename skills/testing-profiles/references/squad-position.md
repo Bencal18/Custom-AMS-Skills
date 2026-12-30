@@ -347,7 +347,7 @@ Work out A07's 10 m sprint against the squad, as percent of squad slower:
 
 Result: write A07's profile in plain words, one test per line:
 
-- CMJ: 58th percentile of 12 squad athletes (definition C, steps of 8.3). With measurement error, 21st to 79th. In SD units, 0.08 from the squad mean (−0.76 to 0.91). This is inside ±0.2 SD units, the default SWC, so it is at the squad mean for practical purposes.
+- CMJ: 58th percentile of 12 squad athletes (definition C, steps of 8.3). With measurement error, 21st to 79th. In SD units, 0.08 from the squad mean (−0.76 to 0.91). The value is inside ±0.2 SD units, the default SWC. The error range is much wider than that, so it does not show that the athlete is at the squad mean.
 - CMJ within the backs: 70th percentile of 5 (steps of 20). With measurement error, 50th to 70th.
 - 10 m sprint: faster than 79% of 12 squad athletes. With measurement error, 46% to 96%. The sprint TE is large next to the squad's spread, so the range covers about half the squad.
 

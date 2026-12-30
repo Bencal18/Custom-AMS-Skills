@@ -98,11 +98,11 @@ Use one row per athlete per calendar day, sorted by athlete and then date. Put `
 
 ```text
 Days recorded, D8: =COUNT(C2:C8)
-Weekly load, E8:   =IF(AND(COUNTIF(A2:A8,A8)=7,B8-B2=6,COUNT(C2:C8)=7),SUM(C2:C8),"")
+Weekly load, E8:   =IF(AND(COUNTIF(A2:A8,A8)=7,B8-B2=6,SUMPRODUCT(--(B3:B8-B2:B7=1))=6,COUNT(C2:C8)=7),SUM(C2:C8),"")
 SD, F8:            =IF(E8="","",STDEV.S(C2:C8))
 Monotony, G8:      =IF(OR(F8="",F8=0),"",AVERAGE(C2:C8)/F8)
 Strain, H8:        =IF(G8="","",E8*G8)
-Status, I8:        =IF(OR(COUNTIF(A2:A8,A8)<7,B8-B2<>6),"not 7 days of one athlete",IF(COUNT(C2:C8)<7,"missing day",IF(F8=0,"no variation","ok")))
+Status, I8:        =IF(OR(COUNTIF(A2:A8,A8)<7,B8-B2<>6,SUMPRODUCT(--(B3:B8-B2:B7=1))<>6),"not 7 days of one athlete",IF(COUNT(C2:C8)<7,"missing day",IF(F8=0,"no variation","ok")))
 Week end, J8:      =WEEKDAY(B8,2)=7
 ```
 
@@ -111,7 +111,7 @@ These formulas give a rolling week on every row. For Monday-to-Sunday calendar w
 The tests in the formulas work this way:
 
 - `COUNTIF(A2:A8,A8)=7` checks that all 7 rows belong to one athlete.
-- `B8-B2=6` checks that the 7 rows span 7 calendar days. A day with no row, or a date entered twice, fails this test.
+- `B8-B2=6` and the `SUMPRODUCT` test check that the 7 rows are 7 days in a row. A day with no row, or a date entered twice, fails one of them.
 - `COUNT` counts numbers only, so a blank, `NA`, or a number stored as text counts as a missing day. `STDEV.S` ignores empty cells and text in a range (Microsoft, STDEV.S function).
 
 For the population SD, use `STDEV.P` in Excel. In Google Sheets, `STDEV` is the sample SD and `STDEVP` is the population SD.
@@ -410,7 +410,7 @@ Run these checks:
 - Confirm every week has exactly 7 calendar days, with `0` on rest days, and that no week with a missing day shows a monotony or strain.
 - Confirm the SD type and the window appear with every value, and that one SD type is used for the whole series.
 - Confirm that no week with a rest day at 0 AU shows a monotony above 2.27 (sample SD) or 2.45 (population SD). A higher value means a rest day was dropped or not entered as 0.
-- Confirm that no monotony is below 0.38 (sample SD) or 0.41 (population SD). A lower value means the window holds more than 7 days or the formula is wrong.
+- Confirm that no monotony is below 0.377 (sample SD) or 0.408 (population SD). A lower value means the window holds more than 7 days or the formula is wrong.
 - Confirm that strain equals the weekly load times the unrounded monotony.
 - Confirm the caveat sentence sits directly under each monotony or strain table or chart, and in the same paragraph as each value in text.
 

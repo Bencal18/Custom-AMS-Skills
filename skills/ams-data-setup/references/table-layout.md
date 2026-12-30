@@ -118,7 +118,7 @@ The `session_id` keeps a test before and after practice on the same day apart. T
 
 Treat these cases differently:
 
-- The same `source_record_id` appears twice, and it is not `NA`: the file was imported twice. Keep one row.
+- The same `source_record_id` appears twice on the same full key, it is not `NA`, and the `value` and `status` match: the file was imported twice. Keep one row. One record ID can cover many measures, such as every answer on one form, so never dedupe on the ID alone.
 - Two rows both have `NA` in `source_record_id`: this alone does not make them duplicates. Compare the full key.
 - The same key appears with two different values: the data conflicts. Do not pick one. Ask the user which is correct. Until the user answers, keep both rows with `status` set to `held`, show that athlete's summary as pending, and list each candidate value.
 - Two trials of one test have the same value: these are two real trials. Keep both.

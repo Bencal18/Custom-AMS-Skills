@@ -67,17 +67,18 @@ CALCULATE ( AVERAGE ( measures[value] ), measures[measure_name] = "rsa_sprint_ti
     measures[unit] = "s", measures[status] = "ok" )
 
 RSA percent decrement (%) =
+VAR expected = 6  -- sprints in the protocol
 VAR n = [RSA sprints counted]
 VAR total =
     CALCULATE ( SUM ( measures[value] ), measures[measure_name] = "rsa_sprint_time",
         measures[unit] = "s", measures[status] = "ok" )
 VAR best = [RSA best time (s)]
-RETURN IF ( n >= 2 && best > 0, ( total / ( n * best ) - 1 ) * 100 )
+RETURN IF ( n = expected && best > 0, ( total / ( n * best ) - 1 ) * 100 )
 ```
 
 Show `RSA sprints counted` in the same visual, so a set with a missing sprint is visible.
 
-In Tableau, put `athlete_id`, `measure_date`, and `session_id` on the view. Use these aggregate calculations:
+In Tableau, put `athlete_id`, `measure_date`, and `session_id` on the view. Make an integer parameter `Expected sprints`, set to the number in the protocol. Use these aggregate calculations:
 
 ```text
 RSA sprints counted:
@@ -90,15 +91,15 @@ RSA total time (s):
 SUM(IF [measure_name] = "rsa_sprint_time" AND [unit] = "s" AND [status] = "ok" THEN [value] END)
 
 RSA percent decrement (%):
-IF [RSA sprints counted] < 2 OR ISNULL([RSA best time (s)]) OR [RSA best time (s)] <= 0 THEN NULL
+IF [RSA sprints counted] <> [Expected sprints] OR ISNULL([RSA best time (s)]) OR [RSA best time (s)] <= 0 THEN NULL
 ELSE ([RSA total time (s)] / ([RSA sprints counted] * [RSA best time (s)]) - 1) * 100
 END
 ```
 
 Blanks behave this way in each tool:
 
-- Power BI: a sprint with no row is not counted, so the count shows it. The decrement is blank with fewer than 2 sprints.
-- Tableau: `COUNT` skips nulls, so a missing sprint lowers the count. The decrement is null with fewer than 2 sprints.
+- Power BI: a sprint with no row is not counted, so the count shows it. The decrement is blank unless the count equals the number of sprints in the protocol.
+- Tableau: `COUNT` skips nulls, so a missing sprint lowers the count. The decrement is null unless the count equals `Expected sprints`.
 
 ### Calculate it in Python
 

@@ -246,7 +246,7 @@ Follow these steps to calculate the metric from raw inputs:
 7. Calculate the baseline mean, the change in points, and the sample SD of the baseline answers.
 8. If the SD is 0, report "no variation in baseline" and the change in points, and stop for that day.
 9. Calculate z = (today's answer − baseline mean) ÷ baseline SD.
-10. For a total z-score, add the flipped items into a daily total first, then repeat steps 5 to 9 on the totals.
+10. For a total z-score, add the flipped items into a daily total first, then repeat steps 5 to 9 on the totals. If any item is missing, leave that day's total missing.
 11. For a squad flag list, flag on the total z-score or on the practitioner's raw-answer rule, not on single-item z-scores. Beside each flagged athlete, show each item's raw answer and change in points, with the total z-score, status, baseline window, and baseline day count.
 12. In the athlete detail view, report each item's raw answer, change in points, z-score labeled approximate, status, baseline window, and baseline day count.
 

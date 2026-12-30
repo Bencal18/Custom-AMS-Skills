@@ -155,7 +155,7 @@ In R, take `mean()` of the samples in the window, and subtract the two recovery 
 Follow these steps to calculate the metric from raw inputs:
 
 1. Record the test conditions and the `test_drill` code.
-2. Load the heart rate samples at 1 Hz, with time from the stage start.
+2. Load the heart rate samples at 1 Hz, with time from the stage start. Turn every 0 bpm into a blank, because it is a dropout.
 3. Find the second at which the stage ended.
 4. Check the last 60 s of the stage for gaps and artifacts. Stop if any sample is missing.
 5. Average the 60 samples to get HRex in bpm.

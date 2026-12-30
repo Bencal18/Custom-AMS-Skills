@@ -159,13 +159,14 @@ FT:CT best trial =
 VAR best =
     TOPN (
         1,
-        VALUES ( measures[trial_number] ),
-        CALCULATE (
-            MAX ( measures[value] ),
-            measures[measure_name] = "cmj_jump_height",
-            measures[unit] = "m",
-            measures[status] = "ok"
-        ),
+        FILTER ( ADDCOLUMNS ( VALUES ( measures[trial_number] ), "@h",
+            CALCULATE (
+                MAX ( measures[value] ),
+                measures[measure_name] = "cmj_jump_height",
+                measures[unit] = "m",
+                measures[status] = "ok"
+            ) ), NOT ISBLANK ( [@h] ) ),
+        [@h],
         DESC
     )
 RETURN AVERAGEX ( best, [FT:CT per trial] )

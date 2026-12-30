@@ -93,7 +93,9 @@ Follow these steps to turn Oura API output into the athlete, session, and measur
 
 1. Build the athletes table with your own `athlete_id`. Do not store the email or personal fields.
 2. Pull `sleep`, `daily_readiness`, and `daily_sleep` for each athlete, one to three months at a time. Page with `next_token` until it is null.
-3. Use the Oura `day` field as `measure_date`. Oura sets it in the athlete's local time. Write this rule in the measure dictionary.
+3. Set `measure_date` with one of these two rules, and write both in the measure dictionary:
+   - For sleep times, sleep minutes, and naps, use the night date: the date of `bedtime_start` minus 12 hours. This matches [sleep-trends.md](sleep-trends.md) and other devices.
+   - For HRV, heart rate, and scores, use the Oura `day` field. Oura sets it in the athlete's local time, and it can be the wake date. It can then be one day later than the night date of the same sleep.
 4. Pick one sleep period for each athlete and `day`. Use the period with `type` equal to `long_sleep`. If two exist, use the longest `total_sleep_duration`, and record the rule.
 5. Report nap time in minutes in its own column beside total sleep time. A `sleep` period is a confirmed nap or short sleep. A `late_nap` ended after 6 pm and counts toward the next day. Drop `rest` and `deleted` periods. Never add a nap into total sleep time, and never average a nap into the night.
 6. Keep `average_hrv` in ms, `lowest_heart_rate` and `average_heart_rate` in bpm, and convert durations from seconds to minutes.

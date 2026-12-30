@@ -173,6 +173,34 @@ def test_two_ok_ratings_for_one_session_stop_the_build():
         bm.session_loads(measures)
 
 
+def rows(*values):
+    """Measure rows with one athlete, day, and session. Each value is (name, trial, value, status)."""
+    return pd.DataFrame([{"athlete_id": "A1", "measure_date": "2026-09-01", "session_id": "S1", "side": "bilateral",
+                          "measure_name": n, "trial_number": str(t), "value": v, "status": s} for n, t, v, s in values])
+
+
+@pytest.mark.parametrize("status", ["device_failure", "excused", "held", "not_measured", "rejected"])
+def test_ok_rating_wins_over_a_row_with_any_other_status(status):
+    m = rows(("session_rpe_cr10", 1, "NA", status), ("session_rpe_cr10", 1, "6", "ok"), ("session_duration", 1, "90", "ok"))
+    assert bm.session_loads(m).srpe_load_au.iloc[0] == 540
+
+
+def test_repeated_gps_and_jump_rows_stop_the_build():
+    roster = pd.DataFrame({"athlete_id": ["A1"], "date": pd.to_datetime(["2026-09-01"])})
+    with pytest.raises(ValueError, match="GPS distance"):
+        bm.external_daily(rows(("total_distance", 1, "5000", "ok"), ("total_distance", 1, "5000", "ok")), roster)
+    with pytest.raises(ValueError, match="jump trials"):
+        bm.test_day_values(rows(("cmj_jump_height", 1, "40", "ok"), ("cmj_jump_height", 1, "40", "ok"),
+                                ("cmj_jump_height", 2, "43", "ok")))
+
+
+def test_week_with_no_data_has_no_total():
+    daily = pd.DataFrame({"athlete_id": "A1", "date": pd.date_range("2026-09-07", periods=7, freq="D"),
+                          "srpe_load_au": np.nan, "distance_m": 0.0, "hsr_m": 0.0, "availability": "full"})
+    w = bm.weekly_load(daily).iloc[0]
+    assert np.isnan(w.srpe_week_au) and w.week_label == "No data, 0 of 7 days"
+
+
 def make_tests():
     """Three athletes, mean of 1 trial each day for simplicity. Baseline 2026-07-07 to 2026-07-21."""
     rows = []

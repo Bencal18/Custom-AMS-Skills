@@ -88,7 +88,7 @@ In Power BI, put `athletes[athlete_id]`, `dates[date]`, and `measures[session_id
 ```text
 Jump height sum (m) =
 SUMX (
-    VALUES ( measures[session_id] ),
+    SUMMARIZE ( measures, measures[athlete_id], measures[measure_date], measures[session_id] ),
     VAR n =
         CALCULATE (
             MAX ( measures[value] ),

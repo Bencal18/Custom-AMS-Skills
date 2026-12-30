@@ -13,7 +13,7 @@ Each skill folder has this layout:
 
 ## Version 1, 1.1, and 1.2 skills
 
-Versions 1, 1.1, and 1.2 have these 20 skills:
+Versions 1, 1.1, and 1.2 have these 21 skills:
 
 | Skill | What it covers | Status |
 |---|---|---|
@@ -30,6 +30,7 @@ Versions 1, 1.1, and 1.2 have these 20 skills:
 | [`athlete-data-visualization`](athlete-data-visualization/SKILL.md) | Chart choice, time series, complex relationships, uncertainty, color and accessibility, and squad views | Reviewed |
 | [`ams-dashboards`](ams-dashboards/SKILL.md) | The core AMS screens in Power BI and Tableau, athlete check-in forms, athlete-only views, and moving off a commercial AMS | Draft |
 | [`ams-architecture`](ams-architecture/SKILL.md) | The parts of an AMS, spreadsheet, low-code, or database setups, hosting, data layers, data intake, access and privacy, backups and handover, and buy versus build | Reviewed |
+| [`database-integration`](database-integration/SKILL.md) | Free databases (Supabase, Neon, PostgreSQL, MySQL, SQLite, SQL Server Express, MongoDB, Firebase), loading CSV exports without doubled rows, report connections, access rules, and backups | Draft |
 | [`testing-profiles`](testing-profiles/SKILL.md) | Where an athlete's test result sits against the squad, a position group, or a matched published norm, with measurement error | Draft |
 | [`sprint-testing`](sprint-testing/SKILL.md) | Sprint profiles from splits, radar, or GPS, change of direction deficit, and repeated sprint scores | Draft |
 | [`conditioning-speeds`](conditioning-speeds/SKILL.md) | Maximal aerobic speed from field tests, anaerobic speed reserve, and interval run distances | Draft |

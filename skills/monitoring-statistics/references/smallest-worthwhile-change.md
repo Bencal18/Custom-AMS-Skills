@@ -65,7 +65,7 @@ Label the change with the first row that fits:
 
 This follows the rule that a change counts as worthwhile when its interval lies beyond the SWC (Swinton et al., 2018). Batterham and Hopkins (2006) describe a related probability method. A change is clearly larger than the SWC only when the change minus the noise band is beyond the SWC, in the chosen direction.
 
-Write "larger than measurement error; may or may not be worthwhile" for a change beyond the noise band but not clearly beyond the SWC. Name the rule and the confidence level you used.
+For a change whose interval excludes zero and crosses the SWC, you can also write "larger than measurement error; may or may not be worthwhile". When the whole interval stays inside ±SWC, write "real, but smaller than the SWC". Name the rule and the confidence level you used.
 
 If TE comes from few athletes, replace z with t. Take the degrees of freedom from the TE study: athletes − 1 for two trials, or (athletes − 1) × (trials − 1) for the two-way model.
 

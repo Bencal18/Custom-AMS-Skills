@@ -237,17 +237,17 @@ All 4 baseline weeks are complete for every athlete. This table is shown wide to
 
 ```text
 B2 (usual, m):           =AVERAGEIFS(weekly[hsr_m],weekly[athlete_id],A2,weekly[week_start],">="&DATE(2026,8,31),weekly[week_start],"<="&DATE(2026,9,21),weekly[complete],TRUE)
-C2 (this week, m):       =SUMIFS(weekly[hsr_m],weekly[athlete_id],A2,weekly[week_start],DATE(2026,9,28))
+C2 (this week, m):       =IF(COUNTIFS(weekly[athlete_id],A2,weekly[week_start],DATE(2026,9,28))=0,"",SUMIFS(weekly[hsr_m],weekly[athlete_id],A2,weekly[week_start],DATE(2026,9,28)))
 D2 (sessions with data): =SUMIFS(weekly[sessions_with_data],weekly[athlete_id],A2,weekly[week_start],DATE(2026,9,28))
-E2 (change, m):          =C2-B2
-F2 (% of usual):         =C2/B2*100
-G2 (note):               =IF(D2<4,"incomplete week","")
+E2 (change, m):          =IF(C2="","",C2-B2)
+F2 (% of usual):         =IF(C2="","",C2/B2*100)
+G2 (note):               =IF(C2="","no data this week",IF(D2<4,"incomplete week",""))
 ```
 
-`SUMIFS` returns 0 for an athlete with no row this week. Check `D2` before you read `C2`. Sort with complete weeks first, by percent of usual:
+`SUMIFS` returns 0 for an athlete with no row this week. The `COUNTIFS` test shows a blank instead. Sort with complete weeks first, by percent of usual:
 
 ```text
-=SORTBY(A2:G7,G2:G7="incomplete week",1,F2:F7,1)
+=SORTBY(A2:G7,G2:G7<>"",1,F2:F7,1)
 ```
 
 **Google Sheets.** Use `QUERY` for each athlete's usual week. The `D = E` test keeps complete weeks only:

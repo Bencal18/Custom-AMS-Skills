@@ -121,7 +121,8 @@ for key, s in df.groupby(g):
             sums = np.where(ok & ~drops, sums, np.nan)
             if not np.isnan(sums).all():
                 peak = np.nanmax(sums)
-                rows.append((*key, w, col, peak, peak / (w / 60)))
+                name = "acc_efforts" if col == "acc_start" else col
+                rows.append((*key, w, name, peak, peak / (w / 60)))
 peaks = pd.DataFrame(rows, columns=g + ["window_s", "measure", "peak", "peak_per_min"])
 session_peaks = peaks.groupby(["athlete_id", "session_id", "window_s", "measure"],
                               as_index=False)[["peak", "peak_per_min"]].max()
@@ -256,7 +257,8 @@ VAR w = SELECTEDVALUE ( peaks[window_s] )
 VAR p = MAX ( peaks[peak] )
 RETURN
     IF (
-        HASONEVALUE ( peaks[measure] ) && NOT ISBLANK ( w ) && NOT ISBLANK ( p ),
+        HASONEVALUE ( athletes[athlete_id] ) && HASONEVALUE ( peaks[measure] )
+            && NOT ISBLANK ( w ) && NOT ISBLANK ( p ),
         p / ( w / 60 )
     )
 
@@ -273,7 +275,8 @@ VAR tot = MAX ( peaks[period_total] )
 VAR mins = MAX ( peaks[period_min] )
 RETURN
     IF (
-        HASONEVALUE ( peaks[measure] ) && HASONEVALUE ( peaks[period] ) && mins > 0,
+        HASONEVALUE ( athletes[athlete_id] ) && HASONEVALUE ( peaks[measure] )
+            && HASONEVALUE ( peaks[period] ) && mins > 0,
         tot / mins
     )
 
@@ -335,7 +338,7 @@ The calculations work this way:
 - `INDEX()` counts samples from 1, so the first full window ends at sample `n`. There, `LOOKUP` reaches outside the period and returns null, and `ZN` makes it 0 (https://help.tableau.com/current/pro/desktop/en-us/functions_functions_tablecalculation.htm).
 - `WINDOW_MAX` ignores the null windows. To show one row per period, add a table calculation filter `FIRST() = 0`, as [accelerations-decelerations.md](accelerations-decelerations.md) does.
 
-For drills as a percent of the match peak in Tableau, export `session_peaks` from the Python code or `peaks` from Power Query. Use one row per athlete, session, window, and measure, with `session_type` and `peak_per_min`. Make a `drills` table with `athlete_id`, `measure`, `drill`, and `drill_per_min`. Relate the two tables on `athlete_id` and `measure`. Put `drills` fields on the view, and use these calculations:
+For drills as a percent of the match peak in Tableau, export `session_peaks` from the Python code, and add `session_type` from the sessions table. If you start from the Power Query `peaks` table, first take the highest `peak` across periods for each athlete, session, window, and measure. Then divide it by `window_s ÷ 60` to get `peak_per_min`. Use one row per athlete, session, window, and measure. Make a `drills` table with `athlete_id`, `measure`, `drill`, and `drill_per_min`. Relate the two tables on `athlete_id` and `measure`. Put `drills` fields on the view, and use these calculations:
 
 ```text
 Match peak reference (per min):

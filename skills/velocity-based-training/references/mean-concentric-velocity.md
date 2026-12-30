@@ -157,8 +157,8 @@ Follow these steps to calculate the metric from raw inputs:
 7. For mean velocity, divide the concentric displacement in metres by the concentric duration in seconds.
 8. State whether you used the sample mean or the time integral.
 9. For mean propulsive velocity, calculate acceleration between samples with a forward difference.
-10. Find the first value below −9.81 m/s². If no value drops below −9.81 m/s², MPV equals MV.
-11. Average the velocity samples up to and including the sample before that first value.
+10. Find the first value below −9.81 m/s². Each value sits between two samples. If no value drops below −9.81 m/s², MPV equals MV.
+11. Average the velocity samples up to and including the earlier of the two samples that give that value.
 12. For peak velocity, take the highest velocity sample in the concentric phase.
 13. For a load-velocity profile, keep the fastest rep at each load.
 14. Fit a straight line of velocity against load for each athlete, exercise, and equipment.

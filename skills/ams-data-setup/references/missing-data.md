@@ -43,18 +43,20 @@ An athlete whose only values are `held` is pending, not covered. Report settled,
 
 Report coverage for each measure and each week. Show the numbers, for example `18 of 24 athletes (75%)`. Put the date of each athlete's last value in the report.
 
-In a spreadsheet, make a sheet with one row for each expected athlete, with `athlete_id` in column A and the date in `$D$1`. Count that athlete's `ok` rows in column B, and all rows in column C:
+In a spreadsheet, make a sheet with one row for each expected athlete, with `athlete_id` in column A and the date in `$F$1`. Count that athlete's `ok` rows in column B, all rows in column C, and `held` rows in column D:
 
 ```text
-B2: =COUNTIFS(measures[athlete_id],A2,measures[measure_name],"wellness_score",measures[measure_date],$D$1,measures[status],"ok")
-C2: =COUNTIFS(measures[athlete_id],A2,measures[measure_name],"wellness_score",measures[measure_date],$D$1)
+B2: =COUNTIFS(measures[athlete_id],A2,measures[measure_name],"wellness_score",measures[measure_date],$F$1,measures[status],"ok")
+C2: =COUNTIFS(measures[athlete_id],A2,measures[measure_name],"wellness_score",measures[measure_date],$F$1)
+D2: =COUNTIFS(measures[athlete_id],A2,measures[measure_name],"wellness_score",measures[measure_date],$F$1,measures[status],"held")
 ```
 
 Then count athletes, with the expected athletes in rows 2 to 25:
 
 ```text
 with a value:             =COUNTIF(B2:B25,">0")
-with only a reason code:  =COUNTIFS(B2:B25,0,C2:C25,">0")
+pending:                  =COUNTIFS(B2:B25,0,D2:D25,">0")
+with only a reason code:  =COUNTIFS(B2:B25,0,D2:D25,0,C2:C25,">0")
 with no row:              =COUNTIF(C2:C25,0)
 ```
 
@@ -66,13 +68,14 @@ m = pd.read_csv("measures.csv", dtype=str)
 expected = set(pd.read_csv("expected.csv", dtype=str)["athlete_id"])  # athletes expected that day
 day = m[(m["measure_name"] == "cmj_jump_height") & (m["measure_date"] == "2026-10-02")]
 ok = set(day.loc[day["status"] == "ok", "athlete_id"]) & expected
-coded = (set(day["athlete_id"]) & expected) - ok  # only reason-coded rows, such as device_failure
-no_row = expected - ok - coded
+held = (set(day.loc[day["status"] == "held", "athlete_id"]) & expected) - ok  # pending: a question is open
+coded = (set(day["athlete_id"]) & expected) - ok - held  # only reason-coded rows, such as device_failure
+no_row = expected - ok - held - coded
 print(f"{len(ok)} of {len(expected)} athletes with a value ({len(ok) / len(expected):.0%})")
-print(f"{len(coded)} with a reason code, {len(no_row)} with no row")
+print(f"{len(held)} pending, {len(coded)} with a reason code, {len(no_row)} with no row")
 ```
 
-Take 4 expected athletes. Of these, 2 have 3 trial rows each, and one of those has a failed trial. Of the rest, 1 has only a `device_failure` row and 1 has no row. For this data, the snippet prints `2 of 4 athletes with a value (50%)` and `1 with a reason code, 1 with no row`. A count of `ok` rows for the same data gives 5, more than the 4 athletes expected.
+Take 4 expected athletes. Of these, 2 have 3 trial rows each, and one of those has a failed trial. Of the rest, 1 has only a `device_failure` row and 1 has no row. For this data, the snippet prints `2 of 4 athletes with a value (50%)` and `0 pending, 1 with a reason code, 1 with no row`. A count of `ok` rows for the same data gives 5, more than the 4 athletes expected.
 
 ### Count coverage in Power BI and Tableau
 
@@ -80,7 +83,7 @@ These versions count athletes, not rows, and they keep athletes with no row on t
 
 Both versions assume the `measures` table and the `athletes` table from the table layout reference. They also assume that `NA` in `value` and in `end_date` became a true blank on import. See the `power-bi.md` and `tableau.md` references.
 
-In Power BI, select one date in a slicer on the `dates` table. `OK rows` and `All rows` count only that date because `dates[Date]` filters `measures[measure_date]` through their relationship. Use these DAX measures. They are measures, not calculated columns, because the date comes from the slicer, and a calculated column cannot see a slicer:
+In Power BI, select one date in a slicer on the `dates` table. `OK rows`, `Held rows`, and `All rows` count only that date because `dates[Date]` filters `measures[measure_date]` through their relationship. Use these DAX measures. They are measures, not calculated columns, because the date comes from the slicer, and a calculated column cannot see a slicer:
 
 ```text
 OK rows =
@@ -88,6 +91,13 @@ CALCULATE (
     COUNTROWS ( measures ),
     measures[measure_name] = "wellness_score",
     measures[status] = "ok"
+)
+
+Held rows =
+CALCULATE (
+    COUNTROWS ( measures ),
+    measures[measure_name] = "wellness_score",
+    measures[status] = "held"
 )
 
 All rows =
@@ -124,6 +134,22 @@ RETURN
         COUNTROWS ( FILTER ( expected, COALESCE ( [OK rows], 0 ) > 0 ) ) + 0
     )
 
+Athletes pending =
+VAR d = SELECTEDVALUE ( dates[date] )
+VAR expected =
+    FILTER (
+        athletes,
+        athletes[start_date] <= d
+            && ( ISBLANK ( athletes[end_date] ) || athletes[end_date] >= d )
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( d ),
+        COUNTROWS (
+            FILTER ( expected, COALESCE ( [OK rows], 0 ) = 0 && COALESCE ( [Held rows], 0 ) > 0 )
+        ) + 0
+    )
+
 Athletes with only a reason code =
 VAR d = SELECTEDVALUE ( dates[date] )
 VAR expected =
@@ -136,7 +162,12 @@ RETURN
     IF (
         NOT ISBLANK ( d ),
         COUNTROWS (
-            FILTER ( expected, COALESCE ( [OK rows], 0 ) = 0 && COALESCE ( [All rows], 0 ) > 0 )
+            FILTER (
+                expected,
+                COALESCE ( [OK rows], 0 ) = 0
+                    && COALESCE ( [Held rows], 0 ) = 0
+                    && COALESCE ( [All rows], 0 ) > 0
+            )
         ) + 0
     )
 
@@ -155,7 +186,7 @@ RETURN
     )
 ```
 
-For the per-athlete check, put `athletes[athlete_id]`, `OK rows`, and `All rows` in a table visual. Turn on **Show items with no data** for `athlete_id`, so athletes with no row stay in the table.
+For the per-athlete check, put `athletes[athlete_id]`, `OK rows`, `Held rows`, and `All rows` in a table visual. Turn on **Show items with no data** for `athlete_id`, so athletes with no row stay in the table.
 
 In Tableau, make a date parameter named `Report date`. Double-click the `athletes` table on the data source canvas to open the physical layer. Join `measures` to it with a left join on `athlete_id`, with `athletes` on the left. A left join keeps every athlete, including athletes with no row. The join gives two `athlete_id` fields. Use the one from `athletes` everywhere below, written `[athlete_id (athletes)]` if Tableau renames it. The `measures` one is null for athletes with no row. Use these calculated fields:
 
@@ -163,11 +194,15 @@ In Tableau, make a date parameter named `Report date`. Double-click the `athlete
 ok_row (row-level):
 IIF([measure_name] = "wellness_score" AND [measure_date] = [Report date] AND [status] = "ok", 1, 0, 0)
 
+held_row (row-level):
+IIF([measure_name] = "wellness_score" AND [measure_date] = [Report date] AND [status] = "held", 1, 0, 0)
+
 any_row (row-level):
 IIF([measure_name] = "wellness_score" AND [measure_date] = [Report date], 1, 0, 0)
 
 Coverage group (row-level, built on FIXED LOD expressions):
 IF { FIXED [athlete_id (athletes)] : SUM([ok_row]) } > 0 THEN "with a value"
+ELSEIF { FIXED [athlete_id (athletes)] : SUM([held_row]) } > 0 THEN "pending"
 ELSEIF { FIXED [athlete_id (athletes)] : SUM([any_row]) } > 0 THEN "with only a reason code"
 ELSE "with no row"
 END
@@ -176,14 +211,14 @@ Expected on report date (row-level, use as a filter set to True):
 [start_date] <= [Report date] AND (ISNULL([end_date]) OR [end_date] >= [Report date])
 ```
 
-Put `Coverage group` on Rows and `COUNTD([athlete_id (athletes)])` on Text. The three counts must add up to the number expected.
+Put `Coverage group` on Rows and `COUNTD([athlete_id (athletes)])` on Text. The four counts must add up to the number expected.
 
 Put the measure name and the report date inside the calculations, as above. Do not filter `measure_name` or `measure_date` on the Filters shelf. That filter removes the rows of athletes with no row, so they drop out of the count.
 
 Blanks behave this way in each tool:
 
 - Power BI: `COUNTROWS` returns blank for an athlete with no rows, not 0. `COALESCE` turns that blank into 0 for the comparison only. The `+ 0` makes a count of no athletes print as 0, which is a real count here.
-- Tableau: an athlete with no row has null in every `measures` field. `IIF` returns its fourth argument, 0, when the test is null. So that athlete gets 0 in both counts and lands in `with no row`.
+- Tableau: an athlete with no row has null in every `measures` field. `IIF` returns its fourth argument, 0, when the test is null. So that athlete gets 0 in every count and lands in `with no row`.
 
 ### Handle averages and sums
 
@@ -230,7 +265,7 @@ Run these checks on the result:
 
 - Count the `0` values in each measure. Confirm each zero is a real zero, such as a score of zero that the form allows, not a gap.
 - Recompute one athlete's weekly average by hand from the raw values. Confirm it ignores missing days and that `n` is correct.
-- Sort the expected athletes into three groups: athletes with at least one `ok` value, athletes with only reason-coded rows, and athletes with no row. Confirm the three counts add up to the number expected.
+- Sort the expected athletes into four groups: athletes with at least one `ok` value, pending athletes with `held` rows and no `ok` value, athletes with only reason-coded rows, and athletes with no row. Confirm the four counts add up to the number expected.
 
 ## Sources
 

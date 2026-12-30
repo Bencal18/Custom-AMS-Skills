@@ -56,14 +56,14 @@ If the user asks whether a group change was "significant", follow these steps in
 3. Report how many athletes improved, declined, or stayed inside the noise.
 4. If you report a p-value, put it after the individual results, with the sample size.
 
-In the spreadsheet version, put daily load in column B from row 2, with rest days as 0 and missing days blank. Put the acute EWMA in column C, the chronic EWMA in column D, and the ratio in column E from row 29, day 28. On a missing day, each EWMA keeps the previous day's value instead of counting the day as 0, and the ratio stays blank on that day and the 27 days after it. Fill each formula down from the row shown:
+In the spreadsheet version, put daily load in column B from row 2, with rest days as 0 and missing days blank. Put the acute EWMA in column C, the chronic EWMA in column D, and the ratio in column E from row 57, day 56. Before day 56, the ratio depends on the start value. On a missing day, each EWMA keeps the previous day's value instead of counting the day as 0, and the ratio stays blank on that day and the 27 days after it. Fill each formula down from the row shown:
 
 ```text
 C2:  =IF(ISNUMBER(B2),B2,"")
 D2:  =IF(ISNUMBER(B2),B2,"")
 C3:  =IF(ISNUMBER(B3),IF(ISNUMBER(C2),B3*(2/(7+1))+(1-2/(7+1))*C2,B3),C2)
 D3:  =IF(ISNUMBER(B3),IF(ISNUMBER(D2),B3*(2/(28+1))+(1-2/(28+1))*D2,B3),D2)
-E29: =IF(COUNT(B2:B29)<28,"",C29/D29)
+E57: =IF(COUNT(B30:B57)<28,"",C57/D57)
 ```
 
 Python version:
@@ -77,18 +77,20 @@ def ewma(load, n):
     return load.ewm(alpha=2 / (n + 1), adjust=False, ignore_na=True).mean()
 
 # load: daily pd.Series, one row per calendar day, rest days as 0, missing days as NaN.
-# Each ratio is blank before day 28, on a missing day, and on the 27 days after it.
+# Rolling ratios are blank before day 28, and the EWMA ratio before day 56.
+# Every ratio is blank on a missing day and on the 27 days after it.
 full_28 = load.notna().rolling(28).sum() == 28
-acwr_ewma = (ewma(load, 7) / ewma(load, 28)).where(full_28)
+day = pd.Series(range(1, len(load) + 1), index=load.index)
+acwr_ewma = (ewma(load, 7) / ewma(load, 28)).where(full_28 & (day >= 56))
 acwr_coupled = load.rolling(7).mean() / load.rolling(28).mean()
 acwr_uncoupled = load.rolling(7).sum() / (load.shift(7).rolling(21).sum() / 3)
 ```
 
-Keep `ignore_na=True`. With the pandas default, `ignore_na=False`, `ewm()` gives the first day after a gap extra weight, and the EWMA no longer matches the spreadsheet. On the worked example below, this code gives an EWMA ACWR of 1.0761 on day 42, the same as the spreadsheet.
+Keep `ignore_na=True`. With the pandas default, `ignore_na=False`, `ewm()` gives the first day after a gap extra weight, and the EWMA no longer matches the spreadsheet. The worked example below has only 42 days, so this code leaves its EWMA ACWR blank. To check your code against it, divide `ewma(load, 7)` by `ewma(load, 28)` on day 42. The result is 1.0761.
 
 ### Calculate it in Power BI and Tableau
 
-These versions follow steps 1 to 7 above. The series starts on the athlete's first day with a load row with status `ok`, at that day's load. Each value needs one athlete and one date in the visual. Rest days must be rows with a load of 0. A day with no load row is missing. As in the spreadsheet version, each EWMA keeps the previous day's value on a missing day, and the ratio is blank on that day and the 27 days after it. The ratio is also blank before day 28 and when the chronic EWMA is 0.
+These versions follow steps 1 to 7 above. The series starts on the athlete's first day with a load row with status `ok`, at that day's load. Each value needs one athlete and one date in the visual. Rest days must be rows with a load of 0. A day with no load row is missing. As in the spreadsheet version, each EWMA keeps the previous day's value on a missing day, and the ratio is blank on that day and the 27 days after it. The ratio is also blank before day 56 and when the chronic EWMA is 0.
 
 Report the acute and chronic loads next to the ratio, and add the limits from the sections below. Do not label the ratio as injury risk.
 
@@ -188,9 +190,17 @@ RETURN
 EWMA ratio =
 VAR a = [Acute EWMA (AU)]
 VAR c = [Chronic EWMA (AU)]
+VAR start =
+    CALCULATE (
+        MIN ( measures[measure_date] ),
+        measures[measure_name] = "daily_load",
+        measures[status] = "ok",
+        REMOVEFILTERS ( dates )
+    )
+VAR day_number = INT ( MAX ( dates[date] ) - start ) + 1
 RETURN
     IF (
-        [Recorded days in last 28] = 28 && NOT ISBLANK ( a ) && NOT ISBLANK ( c ) && c <> 0,
+        NOT ISBLANK ( start ) && day_number >= 56 && [Recorded days in last 28] = 28 && NOT ISBLANK ( a ) && NOT ISBLANK ( c ) && c <> 0,
         a / c
     )
 ```
@@ -221,14 +231,14 @@ Recorded days in last 28 (table calculation):
 WINDOW_SUM(IIF(ISNULL([Daily load (AU)]), 0, 1), -27, 0)
 
 EWMA ratio (table calculation):
-IF [Recorded days in last 28] < 28 THEN NULL
+IF INDEX() < 56 OR [Recorded days in last 28] < 28 THEN NULL
 ELSEIF ISNULL([Acute EWMA (AU)]) OR ISNULL([Chronic EWMA (AU)]) THEN NULL
 ELSEIF [Chronic EWMA (AU)] = 0 THEN NULL
 ELSE [Acute EWMA (AU)] / [Chronic EWMA (AU)]
 END
 ```
 
-`PREVIOUS_VALUE` returns this calculation's value on the previous day. On the first day it returns its argument, the first day's load, so the EWMA starts at λ × x0 + (1 − λ) × x0 = x0, as `C2` does in the spreadsheet. On a day with a null load, the EWMA returns the previous day's value. `Recorded days in last 28` counts the days with a load in the 28 days ending on each day. Before day 28 the window holds fewer than 28 days, so the ratio is null.
+`PREVIOUS_VALUE` returns this calculation's value on the previous day. On the first day it returns its argument, the first day's load, so the EWMA starts at λ × x0 + (1 − λ) × x0 = x0, as `C2` does in the spreadsheet. On a day with a null load, the EWMA returns the previous day's value. `Recorded days in last 28` counts the days with a load in the 28 days ending on each day. `INDEX()` counts the days from the first load day, so the ratio is null before day 56.
 
 Put the scaffold's `athlete_id` on Rows and the scaffold `date` as an exact day on Columns. Use the scaffold's fields, not the `measures` fields, in the view and in `First load date`, so days with no row keep their athlete and date. Set **Compute Using** for each table calculation to **Specific Dimensions**, with `date` checked and `athlete_id` unchecked. The `On or after first load` filter is a dimension filter on purpose: it runs before the table calculations, so each series starts on its first load day. FIXED expressions run before dimension filters, so the first load date is not cut by that filter. Use a table calculation filter, not a date filter, to show a shorter range.
 
@@ -372,7 +382,7 @@ You need these data to compute an ACWR:
 
 - Source: daily training load for one athlete, in one unit
 - Sampling: every calendar day, with rest days as 0 and missing days marked missing
-- Minimum data: 28 days for both rolling ratios. The uncoupled ratio uses 7 acute days plus 21 chronic days. For EWMA, early values depend on the start value. Say so.
+- Minimum data: 28 days for both rolling ratios. The uncoupled ratio uses 7 acute days plus 21 chronic days. EWMA needs 56 days, because earlier values depend on the start value.
 
 ## Common mistakes
 

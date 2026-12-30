@@ -114,7 +114,7 @@ The formulas work this way:
 - `AVERAGEIFS` takes the mean of the player's matches with at least the minimum minutes. It returns an error when no match qualifies, and `IFERROR` turns that into a blank.
 - `J2` gives no percent when the reference is at or below the minimum in `M3`.
 
-For a position reference or a reference from the last few matches only, add the condition to `AVERAGEIFS`, and label the column.
+For a reference from the last few matches only, add a date condition to `AVERAGEIFS`. For a position reference, first put each player's reference on a sheet with one row per player and a `position` column. Then take `AVERAGEIFS` of those references by position. Do not average the match rows by position, because players with more matches would then count more. Label the column.
 
 Use this Python code. `sessions` has one row per player and session with `session_date`, `athlete_id`, `session_type`, `minutes_played`, and the measure columns. `matches` has one row per match with `match_date`:
 

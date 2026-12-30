@@ -45,7 +45,16 @@ Define every term in the formula:
 - `T.DIST(t, n − 1, TRUE)`: the share of a t distribution below `t`.
 - `percentile`: the estimated percentage of the norm population below `x`.
 
-The standard method treats the norm mean and SD as exact, and reads `z = (x − mean) / SD` from the normal curve. Crawford and Howell (1998) suggest the t method when `n` is under 50. Both methods assume the norm results follow a normal distribution, and Crawford and Howell (1998) advise against the t method for markedly skewed data. For a timed test, use `(norm mean − x)` in place of `(x − norm mean)`, so the percentile reads as "percent of the norm slower".
+The standard method treats the norm mean and SD as exact, and reads `z = (x − mean) / SD` from the normal curve. Crawford and Howell (1998) suggest the t method when `n` is under 50. Both methods assume the norm results follow a normal distribution, and Crawford and Howell (1998) advise against the t method for markedly skewed data.
+
+For a timed test, flip the sign everywhere, so the percentile reads as "percent of the norm slower":
+
+- **Formulas:** Use `(norm mean − x)` in place of `(x − norm mean)`, in `t` and in the interval's `c`.
+- **Spreadsheet and DAX:** Use the norm mean minus the result in place of the result minus the norm mean. The low end of the error range then gives the high percentile.
+- **Python:** Pass `-x` and `-mean` to both norm functions.
+- **Raw norm values:** Count `m` as the norm athletes with a slower time.
+
+For example, take a 1.76 s sprint against a norm of 1.80 ± 0.05 s with `n` = 18. The percentile is 77.7, with a 95% interval of 60.2 to 90.7.
 
 ### Interval on the percentile
 

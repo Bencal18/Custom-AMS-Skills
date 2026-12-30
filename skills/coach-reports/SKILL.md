@@ -73,7 +73,7 @@ Follow these steps in order:
 Apply these rules to every report:
 
 - Compare an athlete to that athlete's own baseline before you compare to the squad.
-- Show a change only with its typical error and the smallest worthwhile change next to it.
+- Show each change with its typical error next to it, and with the smallest worthwhile change when one is set. Without a typical error, say the change cannot be judged against measurement error.
 - Show missing data as missing. Never show it as zero, green, or normal.
 - Use plain words. Write `below her usual range`, not `negative z-score`.
 - Put the raw value and its unit beside every flag, score, and color.

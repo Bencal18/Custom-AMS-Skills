@@ -99,7 +99,7 @@ Fill `test_info` with one row for each test. Use these result kinds:
 Put this formula in `tests!E2`, and fill it down. It works in Excel 2019 or later and in Google Sheets. It returns a blank when the result is blank, text, or 0, and for `no_speed` tests:
 
 ```text
-=IF(NOT(ISNUMBER(C2)),"",IFERROR(SWITCH(VLOOKUP(B2,test_info!$A:$B,2,FALSE),"time_s",VLOOKUP(B2,test_info!$A:$C,3,FALSE)/C2,"distance_m",C2/VLOOKUP(B2,test_info!$A:$D,4,FALSE),"speed_kmh",C2/3.6,"speed_m_s",C2),""))
+=IF(NOT(ISNUMBER(C2)),"",IF(C2<=0,"",IFERROR(SWITCH(VLOOKUP(B2,test_info!$A:$B,2,FALSE),"time_s",VLOOKUP(B2,test_info!$A:$C,3,FALSE)/C2,"distance_m",C2/VLOOKUP(B2,test_info!$A:$D,4,FALSE),"speed_kmh",C2/3.6,"speed_m_s",C2),"")))
 ```
 
 The column holds MAS only for `time_s` and `distance_m` rows. For `ift_30_15` rows it holds VIFT in m/s. Never average or chart `ift_30_15` rows with time trial rows.

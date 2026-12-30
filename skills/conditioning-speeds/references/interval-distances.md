@@ -82,7 +82,7 @@ Sheet `run_sheet` has one row for each athlete. Put athlete IDs in column `A`, t
 | `F` | Distance (m) | `=IF(AND(ISNUMBER(D2),ISNUMBER(settings!$B$2),ISNUMBER(settings!$B$3)),D2*settings!$B$2/100*settings!$B$3,"")` |
 | `G` | Latest sprint test date | `=IF(MAXIFS(tests!$D:$D,tests!$A:$A,$A2,tests!$B:$B,settings!$B$4)=0,"",MAXIFS(tests!$D:$D,tests!$A:$A,$A2,tests!$B:$B,settings!$B$4))` |
 | `H` | MSS (m/s), best on that date | `=IF(G2="","",IF(MAXIFS(tests!$E:$E,tests!$A:$A,$A2,tests!$B:$B,settings!$B$4,tests!$D:$D,G2)=0,"no valid result",MAXIFS(tests!$E:$E,tests!$A:$A,$A2,tests!$B:$B,settings!$B$4,tests!$D:$D,G2)))` |
-| `I` | ASR (m/s) | `=IF(AND(ISNUMBER(D2),ISNUMBER(H2)),H2-D2,"")` |
+| `I` | ASR (m/s) | `=IF(AND(ISNUMBER(D2),ISNUMBER(H2),settings!$B$1<>"ift_30_15"),H2-D2,"")` |
 | `J` | Speed at chosen % ASR (m/s) | `=IF(AND(ISNUMBER(I2),ISNUMBER(settings!$B$5)),D2+settings!$B$5/100*I2,"")` |
 | `K` | Days between the two tests | `=IF(AND(ISNUMBER(B2),ISNUMBER(G2)),ABS(G2-B2),"")` |
 | `L` | Group | `=IF(AND(ISNUMBER(D2),COUNT(settings!$B$6:$B$7)>0),1+COUNTIF(settings!$B$6:$B$7,"<="&D2),"")` |
@@ -92,11 +92,11 @@ Read the run sheet this way:
 - Column `D` shows "check" when one athlete has 2 or more rows for the chosen test on the same date. Resolve the duplicate before you use the row.
 - Column `D` is blank for an athlete with no result for the chosen test. List those athletes for the coach.
 - Column `F` stays blank until the coach enters a percentage and a work time.
-- Column `I` is only a true ASR when the reference test is a continuous MAS test, not `ift_30_15`.
+- Columns `I` and `J` stay blank when the reference test is `ift_30_15`, because ASR needs a continuous MAS test.
 - Column `L` gives group 1 to the slowest band. Each boundary in `B6:B7` starts a new group at that speed. Add cells for more boundaries, and widen the range.
 - Format columns `B` and `G` as dates.
 
-For a target time over a set distance, put the distance in `settings!B8` and use `=IF(AND(ISNUMBER(D2),ISNUMBER(settings!$B$2),ISNUMBER(settings!$B$8)),settings!$B$8/(D2*settings!$B$2/100),"")`.
+For a target time over a set distance, put the distance in `settings!D1` and use `=IF(AND(ISNUMBER(D2),ISNUMBER(settings!$B$2),ISNUMBER(settings!$D$1)),settings!$D$1/(D2*settings!$B$2/100),"")`.
 
 Rounding is the coach's choice. To round a distance to the nearest metre, use `=IF(ISNUMBER(F2),ROUND(F2,0),"")`. Show the unrounded value next to it.
 

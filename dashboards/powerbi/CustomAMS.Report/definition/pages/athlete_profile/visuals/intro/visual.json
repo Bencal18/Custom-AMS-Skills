@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pick one athlete. Every chart compares the athlete with their own data. Rest days show as 0. Missing days show as gaps."
+                    "value": "Pick one athlete. Every chart compares the athlete with their own data. A rest day is 0 and a missing day is blank, so neither shows a column. A line can join across missing days. The Load page counts them."
                   }
                 ]
               }

@@ -94,11 +94,11 @@ Do not invent a range. If you have no source, ask the user for the range they ex
 
 Every measurement has random error. A difference between two tests can come from error alone. Load the change-versus-noise reference and run these tests:
 
-- Find the typical error (TE) for the measure. If the analysis has none, mark `could not check` and say so.
+- Find the typical error (TE) for the measure. If the analysis has none, mark `could not check` and say so. Accept a usual-variation band in its place only if it follows the change-versus-noise reference and is not called measurement error.
 - Confirm the TE comes from a short-term retest in which no true change is expected, with the same summary as the values compared, such as best of 3. Confirm any t multiplier takes its degrees of freedom from the TE study, not from the baseline.
 - Compare each reported change to the noise band, `1.96 x TE x sqrt(1 + 1/n)`, where `n` is the number of values in the baseline mean. Adding variances gives this band. Hopkins (2017) uses the same error for a change from the mean of several tests. The 95 percent level is this skill's choice. Confirm the assumptions behind the band are stated.
 - Across a squad, confirm the report shows the number of flags expected by chance next to the number found, and recommends a repeat test before anyone acts on a single flag.
-- Confirm a change is called larger than the smallest worthwhile change only when the change minus the noise band is beyond it. Otherwise it must read as larger than error, and may or may not be worthwhile.
+- Confirm a change is called larger than the smallest worthwhile change only when the change minus the noise band is beyond it. Otherwise it must read as larger than error, and may or may not be worthwhile. Also accept "real, but smaller than the SWC" when the whole likely range is inside ±SWC.
 - Check any z-score: the SD must not include the new value, must not come from few values, and a squad z-score must not be read as individual change.
 - Check any rolling baseline. A slow decline moves the baseline with it and never flags.
 - Check any noise band on a 1 to 5 wellness item. These items move in whole steps, so call the band a rough guide.

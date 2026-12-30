@@ -142,13 +142,13 @@ Follow these steps to turn Hawkin data into the athlete, session, and measure ta
 3. Map each Hawkin athlete to your `athlete_id` in the source ID table. Use `athlete_id` from Hawkin as `source_athlete_id`. A custom `external` property can hold your own ID.
 4. Convert `timestamp` from Unix seconds to the local date and time of the session. The API gives no time zone, so store each team's time zone yourself.
 5. Build sessions by local date. Hawkin's own exports treat one day as one session.
-6. Reshape to one row per athlete, trial `id`, metric, and side. Read `side` from the label: `Left` gives `left`, `Right` gives `right`, everything else `NA`. Store `L|R` metrics as their own asymmetry measures, not as a side.
-7. Name each measure from the API column name, label plus unit, not the metric ID. Some IDs mean different metrics in different test types. The label alone is not enough: the weigh-in has two metrics labeled `Weight`, one in kgs and one in lbs.
+6. Reshape to one row per athlete, trial `id`, metric, and side. Read `side` from the label: `Left` gives `left`, `Right` gives `right`, everything else `bilateral`. Never write `NA` in `side`, because it is a key column. Store `L|R` metrics as their own asymmetry measures, not as a side.
+7. Identify each metric by its API column name, label plus unit, not by the metric ID. Then store it under the `measure_name` that your formulas use, such as `cmj_jump_height`, with its unit in `unit`. Some IDs mean different metrics in different test types. The label alone is not enough: the weigh-in has two metrics labeled `Weight`, one in kgs and one in lbs.
 8. Read the unit from the label or the dictionary `units` field. Convert ms to s for `Time to Stabilization` (spelled `Time To Stabilization` in the drop landing), `Time to Peak Braking Force`, `Rebound Time to Peak Braking Force`, `Rebound Flight Time`, and `Rebound Contact Time` before you combine them with other times. Match on the unit in the column name, not on the label text.
 9. Convert values to numbers. Treat `"N/A"` text and nulls as missing.
 10. Remove duplicates by trial `id`. When a sync pull returns a trial you already have, replace the old row. Mark trials with `active` false as excluded.
 11. Take the trial number from the end of `segment`, or rank trials by `timestamp` within the session.
-12. Choose one trial rule per metric, such as the best trial or the mean of all trials, and state it. The cloud **Averages** export uses the mean of the day's trials.
+12. Choose one trial rule per metric, such as the best trial or the mean of all trials, and state it. For a CMJ, the best trial is the one with the highest jump height, and every metric comes from that trial. The cloud **Averages** export uses the mean of the day's trials.
 13. Keep the drop jump method tag and ``Drop Height`` with each drop jump trial. Hawkin adds the tag automatically (Hawkin blog, drop jump method).
 14. Recompute asymmetry from the `Left` and `Right` values with one stated formula and sign convention. Keep Hawkin's `L|R` value beside it for comparison.
 
@@ -160,7 +160,7 @@ These are the mistakes most often made with Hawkin data:
 - Comparing Hawkin CMJ `mRSI` with VALD `RSI-modified`. Hawkin uses take-off velocity jump height, so it matches VALD `RSI-modified (Imp-Mom)`. VALD `RSI-modified` uses flight-time jump height.
 - Treating Hawkin CMJ `RSI` as any VALD RSI. It is flight time divided by time to take-off, which VALD calls `Flight Time:Contraction Time`.
 - Comparing Hawkin `Positive Impulse` with VALD `Positive Impulse`, or Hawkin `Stiffness` with VALD `CMJ Stiffness`. The names look alike but the definitions differ.
-- Comparing `Time To Takeoff` in s with VALD `Contraction Time` in ms, or depth in m with VALD depth in cm. The start-of-movement rules also differ: Hawkin uses 5 standard deviations. VALD does not publish a single start-of-movement threshold; its 20 N figure is the take-off and landing threshold.
+- Comparing `Time To Takeoff` in s with VALD `Contraction Time` in ms, or depth in m with VALD depth in cm. The start-of-movement rules also differ: Hawkin uses 5 standard deviations. VALD's default is a 20 N move from measured body weight, traced backwards, and the user can select another method (VALD, Customise Start of Movement Analysis). Ask which method the VALD export used.
 - Treating Hawkin relative force as N/kg. Hawkin `Relative` force metrics are percentages of system weight. Only the isometric `(BW)` metrics are N/kg.
 - Mapping by metric ID. In the CMJ, ID `positiveImpulse` is `Positive Net Impulse`, and `relativeBrakingImpulse` and `relativePropulsiveImpulse` are net impulses. In the drop jump, the same IDs are gross impulses. Map by label.
 - Mixing multi rebound jump heights, which use flight time, with CMJ jump heights, which use take-off velocity.
@@ -198,6 +198,7 @@ These sources support the facts in this file:
 
 - Hawkin Beta API Specification 1.12, in the Hawkin power-query repository: <https://github.com/HawkinDynamics/power-query>, accessed 2026-10-02.
 - Hawkin Power Query script for the free run, which states the API's `includeInactive` default: <https://github.com/HawkinDynamics/power-query/blob/HEAD/Generics/Tests%20by%20Test%20Type/FreeRun.pq>, accessed 2026-10-02.
+- VALD help center, Customise Start of Movement Analysis: <https://support.vald.com/hc/en-au/articles/5000196381209-Customise-Start-of-Movement-Analysis>, accessed 2026-12-29.
 - `hawkinR` 2.0.1 on CRAN: <https://cran.r-project.org/web/packages/hawkinR/index.html>, accessed 2026-10-02.
 - `hawkinR` manual: <https://cran.r-universe.dev/hawkinR/doc/manual.html>, accessed 2026-10-02.
 - `hawkinR` source: <https://github.com/HawkinDynamics/hawkinR>, accessed 2026-10-02.

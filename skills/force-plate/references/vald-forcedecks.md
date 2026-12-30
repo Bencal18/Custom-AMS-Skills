@@ -92,7 +92,7 @@ Follow these steps to turn ForceDecks data into the athlete, session, and measur
 6. Read each metric's unit from `resultUnitName`. Multiply `value` by `resultUnitScaleFactor` to get the display unit. Convert inches to centimeters when a CSV reports jump height in inches.
 7. Compute the local test date from the UTC time plus `recordedDateOffset` or `recordedDateTimezone`. Do not take the date from the UTC time alone, because evening tests move to the next day.
 8. Remove duplicates. Keep one row per `testId`, using the row with the latest `modifiedDateUtc`. For CSV files, drop rows that are exact copies.
-9. Choose one trial rule per metric, such as the best trial or the mean of all trials, and state it. VALD does not define which trial to report. Where the result definition has a `trendDirection` of `Positive` or `Negative`, use it to decide which direction is better. A `trendDirection` of `None` marks no good direction. For time metrics such as `Contraction Time`, the lowest value is the best.
+9. Choose one trial rule per metric, such as the best trial or the mean of all trials, and state it. VALD does not define which trial to report. Where the result definition has a `trendDirection` of `Positive` or `Negative`, use it to decide which direction is better. A `trendDirection` of `None` marks no good direction. For a CMJ, the best trial is the one with the highest jump height, and every metric comes from that trial. Do not pick the best value metric by metric.
 10. Recompute asymmetry from the left and right values with one stated formula and sign convention. Keep VALD's `Asym` value beside it for comparison.
 
 ## Common mistakes

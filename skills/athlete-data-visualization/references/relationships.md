@@ -200,7 +200,7 @@ For a lag of 2 days on a complete daily calendar, sort first with `d = d.sort_va
 
 Use these notes for other tools:
 
-- **Spreadsheet:** Build athlete means with a pivot table for the between-athlete chart. For the within-athlete chart, add columns `load minus athlete mean` and `jump minus athlete mean` with `AVERAGEIF`, then plot those two columns. For a lag, sort by athlete and date, confirm every calendar day has a row, and reference the cell 2 rows up only when the athlete ID matches.
+- **Spreadsheet:** Build athlete means with a pivot table for the between-athlete chart. For the within-athlete chart, add columns `load minus athlete mean` and `jump minus athlete mean`, then plot those two columns. Use only rows that have both values. For the load mean, use `AVERAGEIFS` with the athlete ID and a second condition of `"<>"` on the jump column, and the reverse for the jump mean. For a lag, sort by athlete and date, confirm every calendar day has a row, and reference the cell 2 rows up only when the athlete ID matches.
 - **Python plotly:** Use `px.scatter(..., facet_col="athlete", facet_col_wrap=4)` for small multiples with shared axes.
 - **R ggplot2:** Use `facet_wrap(~ athlete)` for small multiples. Use `geom_point()` with `geom_segment()` for the paired limb chart.
 - **Power BI:** Small multiples do not support scatter charts. Use the centered within-athlete chart, or one scatter chart with an athlete slicer. Build a lag against the date table, not by row. See [bi-charts.md](bi-charts.md).

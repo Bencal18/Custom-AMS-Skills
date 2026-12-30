@@ -110,7 +110,7 @@ Some formulas need two measures on one row, such as session RPE and minutes. Bui
 
 1. Duplicate the `measures` query and filter it to the measure names you need.
 2. Replace `value` with `null` on rows whose `status` is not `ok`.
-3. Remove every column except the key columns, `measure_name`, and `value`.
+3. Keep one `source` for each measure. Then remove every column except `athlete_id`, `measure_date`, `session_id`, `side`, `trial_number`, `measure_name`, and `value`. If you keep `source`, a rating from a form and minutes from a session log land on two rows, and the load comes out blank.
 4. Select `measure_name`, then **Transform**, then **Pivot column**, with `value` as the value column.
 5. Under **Advanced**, choose **Don't aggregate**. The default is a sum, which would silently add two rows for one key. With **Don't aggregate**, a duplicate shows as an error in that cell.
 

@@ -175,7 +175,7 @@ def taper_reduction(weeks, value="volume"):
 
 def polarization_index(z1, z2, z3):
     total = z1 + z2 + z3
-    if total <= 0:
+    if pd.isna(total) or total <= 0:
         return None                      # incomplete or empty week
     f1, f2, f3 = z1 / total, z2 / total, z3 / total
     if f3 == 0:
@@ -187,7 +187,7 @@ def polarization_index(z1, z2, z3):
     return math.log10(f1 / f2 * f3 * 100)
 
 def distribution_label(z1, z2, z3):
-    if z1 + z2 + z3 <= 0:
+    if pd.isna(z1 + z2 + z3) or z1 + z2 + z3 <= 0:
         return None, None
     pi = polarization_index(z1, z2, z3)
     if z3 == 0 and z1 > z2:

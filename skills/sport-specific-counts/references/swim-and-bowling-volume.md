@@ -125,7 +125,10 @@ ELSE SUM([Set distance (m)])
 END
 
 Zone share (%) (aggregate, with zone on the view, daily view shown):
-SUM([Set distance (m)]) / MIN({ FIXED [athlete_id], [measure_date] : SUM([Set distance (m)]) }) * 100
+IF MIN({ FIXED [athlete_id], [measure_date] : COUNT([Set distance (m)]) })
+   = MIN({ FIXED [athlete_id], [measure_date] : COUNT([session_id]) })
+THEN SUM([Set distance (m)]) / MIN({ FIXED [athlete_id], [measure_date] : SUM([Set distance (m)]) }) * 100
+END
 
 Valid balls (row-level):
 IF ISNULL([whole_overs]) OR ISNULL([part_over_balls]) OR [part_over_balls] > 5 THEN NULL

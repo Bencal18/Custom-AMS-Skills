@@ -113,9 +113,12 @@ Follow these steps to turn WHOOP API output into the athlete, session, and measu
 4. Split sleeps by `nap`. Use the sleep with `nap` equal to `false` for overnight HRV, resting heart rate, and sleep measures. Report nap time in minutes in its own column beside total sleep time. Never add a nap into total sleep time, and never average a nap into the night.
 5. Join each Recovery to its sleep on `sleep_id`, and to its cycle on `cycle_id`.
 6. Convert units. Divide `_milli` durations by 60,000 for minutes. Keep `hrv_rmssd_milli` in ms. It is already in ms.
-7. Reshape to one row per athlete, date, and measure, with `session_id` set to `none`. Set `source` to `whoop` and `source_record_id` to the sleep `id` for night measures, or the cycle `id` for cycle measures.
-8. Flag rows where `user_calibrating` is `true`. Leave them out of the athlete's baseline.
-9. Check for edits. WHOOP rescores Recovery when an athlete edits a sleep. Pull the last 7 days again on each import, and replace rows whose `updated_at` changed.
+7. Convert `start` and `end` to local time with `timezone_offset`. WHOOP gives them in UTC. Then set `measure_date` with one of these two rules, and write both in the measure dictionary:
+   - For sleep times, sleep minutes, and naps, use the night date: the date of `start` minus 12 hours, as [sleep-trends.md](sleep-trends.md) does.
+   - For HRV, resting heart rate, and Recovery, use the local date of the sleep's `end`, the morning the value describes. It can be one day later than the night date of the same sleep.
+8. Reshape to one row per athlete, date, and measure, with `session_id` set to `none`. Set `source` to `whoop` and `source_record_id` to the sleep `id` for night measures, or the cycle `id` for cycle measures.
+9. Flag rows where `user_calibrating` is `true`. Leave them out of the athlete's baseline.
+10. Check for edits. WHOOP rescores Recovery when an athlete edits a sleep. Pull the last 7 days again on each import, and replace rows whose `updated_at` changed.
 
 ## Common mistakes
 

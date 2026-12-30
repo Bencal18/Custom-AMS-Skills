@@ -31,9 +31,11 @@ force-plate/
 ├── SKILL.md                          Instructions the AI follows
 └── references/
     ├── cmj-jump-height.md            One file for each metric
+    ├── cmj-strategy-metrics.md
     ├── rsi-modified.md
     ├── imtp-peak-force.md
     ├── eccentric-hamstring-force.md
+    ├── strength-ratios.md
     ├── vald-forcedecks.md            One file for each device export
     ├── vald-nordbord.md
     └── hawkin-dynamics.md
@@ -70,7 +72,7 @@ The repository is laid out like this:
 
 ```text
 Custom-AMS-Skills/
-├── skills/                      The 20 skills you install
+├── skills/                      The 21 skills you install
 │   ├── ams-architecture/
 │   ├── ams-dashboards/
 │   ├── ams-data-setup/
@@ -78,6 +80,7 @@ Custom-AMS-Skills/
 │   ├── check-ai-analysis/
 │   ├── coach-reports/
 │   ├── conditioning-speeds/
+│   ├── database-integration/
 │   ├── force-plate/
 │   ├── gps-running-load/
 │   ├── heart-rate-and-sleep/

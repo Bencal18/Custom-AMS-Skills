@@ -54,7 +54,7 @@ Follow these steps in order:
 9. Confirm the speed unit.
 10. Convert to metres per second (m/s) before you apply any threshold: km/h ÷ 3.6, mph × 0.44704, or ft/s × 0.3048.
 11. Confirm the distance unit is metres.
-12. Convert kilometres × 1,000, yards × 0.9144, and yd/min × 0.9144 to get m/min.
+12. Convert kilometres × 1,000, miles × 1,609.344, and yards × 0.9144 to get metres. Convert yd/min × 0.9144 to get m/min.
 13. For high-speed running, ask for the speed threshold, its unit, and whether it is the same for every athlete (absolute) or set per athlete (individualized).
 14. For accelerations and decelerations, ask for the threshold in m/s², the minimum time beyond the threshold, and the software or filter that produced the counts.
 15. Ask for the vendor's boundary rule: does a value exactly on a threshold count?
@@ -83,7 +83,7 @@ Run these checks on your own result before you show it:
 - Method check: no trend mixes distance from vendor totals, speed × time, odometer differences, or summed positions. No comparison mixes rolling and fixed peak periods, for any measure. Each distance result names its method.
 - Reference check: every percent of match names its match reference rule, the number of matches in it, the measure, and for peaks the window. Goalkeepers are reported on their own.
 - Label check: every match date is MD, and congested weeks are compared only with weeks of the same shape.
-- Top-speed check: every top-speed count names the percent, the maximal sprint speed value, its source, and its date. Counts fall as the percent rises.
+- Top-speed check: every top-speed count names the percent, the maximal sprint speed value, its source, and its date. Distance at or above the threshold never rises as the percent rises. Effort counts can.
 - Range check: compare each value with the athlete's own history on the same device and settings. For distance per minute, and for high-speed running with a matching threshold, also compare with the published figures in the reference file. Do not compare acceleration counts with published figures. Flag values far outside the comparison.
 - Setting check: values compared across devices, units, software versions, or seasons share the same thresholds and settings. If they do not, or a setting is unknown, say which, next to the comparison.
 - Vendor check: if a device reference file says no source supports a cross-vendor comparison of a metric, such as Kinexon `Max. Speed` or Accumulated Acceleration Load, do not show a difference column for it and do not read the direction of the difference. Show each system's values in its own column or table, and quote the reason from the reference file.

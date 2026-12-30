@@ -269,16 +269,18 @@ CARDS = (
     "      </cards>\n")
 
 
-def dashboard(name, zones, title=None, param=False):
-    """Stack the sheets top to bottom, with an optional parameter control at the top."""
+def dashboard(name, zones, title=None, param=False, note=None):
+    """Stack the sheets top to bottom, with an optional parameter control at the top and a note at the bottom."""
     parts, y, n = [], 0, 3
     items = []
     if title:
         items.append(("text", title, 8000))
     if param:
         items.append(("param", None, 8000))
-    share = (100000 - sum(h for _, _, h in items)) // max(len(zones), 1)
+    share = (100000 - sum(h for _, _, h in items) - (8000 if note else 0)) // max(len(zones), 1)
     items += [("sheet", z, share) for z in zones]
+    if note:
+        items.append(("text", note, 8000))
     for kind, val, h in items:
         if kind == "text":
             parts.append(f"          <zone h={a(h)} id={a(n)} type-v2='text' w='100000' x='0' y={a(y)}>\n"
@@ -299,7 +301,7 @@ def dashboard(name, zones, title=None, param=False):
 
 
 def write_workbook(path, sources, sheets, dashboards, params=""):
-    """Write one workbook. Each dashboard is (name, sheet names, title, show the athlete parameter)."""
+    """Write one workbook. Each dashboard is (name, sheet names, title, show the athlete parameter), then an optional note under the sheets."""
     windows = "".join(
         f"    <window class='worksheet' hidden='true' name={a(s.name)}>\n" + CARDS +
         f"      <simple-id uuid={a(uid('win', path.name, s.name))} />\n    </window>\n"
@@ -308,8 +310,8 @@ def write_workbook(path, sources, sheets, dashboards, params=""):
         f"    <window class='dashboard'{' maximized=' + a('true') if i == 0 else ''} name={a(name)}>\n      <viewpoints>\n"
         + "".join(f"        <viewpoint name={a(z)} />\n" for z in zones)
         + f"      </viewpoints>\n      <active id='-1' />\n      <simple-id uuid={a(uid('wind', path.name, name))} />\n    </window>\n"
-        for i, (name, zones, _, _) in enumerate(dashboards))
-    dash_xml = "".join(dashboard(name, zones, title, param) for name, zones, title, param in dashboards)
+        for i, (name, zones, *_) in enumerate(dashboards))
+    dash_xml = "".join(dashboard(*d) for d in dashboards)
     xml = (
         "<?xml version='1.0' encoding='utf-8' ?>\n"
         f"<workbook original-version={a(VERSION)} source-build='0.0.0 (0000.0.0.0)' source-platform='mac' "
@@ -378,7 +380,7 @@ def staff_workbook(athletes):
     dashboards = [
         ("Squad board", ["Squad board table"],
          "Squad board for the latest day. Staff only. Jump state compares the latest test with the athlete's "
-         "baseline and the noise band.\n" + ACWR_NOTE, False),
+         "baseline and the noise band.", False, ACWR_NOTE),
         ("Athlete profile", ["Profile load", "Profile jump", "Profile wellness"],
          "Pick one athlete. Every chart compares the athlete with their own data.", True),
         ("Load", ["Weekly load"], "Weekly session RPE load and the days with complete data.", False),

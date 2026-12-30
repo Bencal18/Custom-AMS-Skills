@@ -24,7 +24,7 @@ This metric has these fields:
 
 - **What it measures:** Net push above body weight during the upward phase.
 - **Window or phase:** Concentric phase. Glossary: start of movement to take-off ([Glossary V2.0 p.14](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The User Guide describes the SJ concentric phase as zero velocity to take-off ([User Guide p.27](https://support.vald.com/hc/en-au/article_attachments/31298911123353/VALD%20ForceDecks%20User%20Guide%20v2.pdf)). The metric's definition names this window ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD defines it as the net impulse across the concentric phase ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_TO] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD defines it as the net impulse across the concentric phase ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_TO] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** `Concentric Impulse – Asymmetry` is a 2026 default SJ and LSJ metric, and also a CMJ default ([Default metrics](https://support.vald.com/hc/en-au/articles/59342932219289-Default-result-metrics-in-ForceDecks-iOS)). VALD describes the asymmetry as the percent difference in left and right net impulse ([Updated ForceDecks Default Metrics for Streamlined Assessments](https://valdhealth.com/news/smarter-defaults-for-aligned-decision-making-in-forcedecks)).
@@ -52,7 +52,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse in the first 100 ms of the upward phase.
 - **Window or phase:** First 100 ms of the concentric phase, which for the SJ starts at start of movement ([Glossary V2.0 p.14](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The metric's definition names this window ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD defines it as the net impulse over the opening 100ms of the concentric phase ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_SoM+0.1 s] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD defines it as the net impulse over the opening 100ms of the concentric phase ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_SoM+0.1 s] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** None published.
@@ -80,7 +80,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse in the first 50 ms of the upward phase.
 - **Window or phase:** First 50 ms of the concentric phase, which for the SJ starts at start of movement ([Glossary V2.0 p.14](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The metric's definition names this window ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD defines it as the net impulse over the opening 50ms of the concentric phase ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_SoM+0.05 s] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD defines it as the net impulse over the opening 50ms of the concentric phase ([Glossary V2.0 p.15](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_SoM+0.05 s] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** None published.
@@ -458,7 +458,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse in the first half (by time) of the upward phase.
 - **Window or phase:** First half of the concentric phase, split by time. For the SJ the concentric phase starts at start of movement ([Glossary V2.0 p.14](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The metric's definition names this window ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD defines it as the net impulse across the initial 50% of the concentric phase, measured in terms of time ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_mid] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). `t_mid = (t_SoM + t_TO) / 2`.
+- **Calculation:** VALD defines it as the net impulse across the initial 50% of the concentric phase, measured in terms of time ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_SoM to t_mid] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity. `t_mid = (t_SoM + t_TO) / 2`.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** None published.
@@ -472,7 +472,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse in the second half (by time) of the upward phase.
 - **Window or phase:** Second half of the concentric phase, split by time. For the SJ the concentric phase ends at take-off ([Glossary V2.0 p.14](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The metric's definition names this window ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD defines it as the net impulse across the second 50% portion of the concentric phase, measured in terms of time ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_mid to t_TO] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD defines it as the net impulse across the second 50% portion of the concentric phase, measured in terms of time ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_mid to t_TO] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** None published.
@@ -556,7 +556,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse over the whole rep.
 - **Window or phase:** Entire repetition, as the definition states ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The definition does not list the phases.
-- **Calculation:** VALD defines it as the net impulse over the full repetition ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[whole rep] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD defines it as the net impulse over the full repetition ([Glossary V2.0 p.16](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[whole rep] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** None published.
@@ -1194,7 +1194,7 @@ This metric has these fields:
 
 - **What it measures:** Compares landing speed and take-off speed.
 - **Window or phase:** Combines `Vertical Velocity at Contact` and `Vertical Velocity at Take-off`, as the definition states ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Each term uses its own window.
-- **Calculation:** VALD describes it as `Vertical Velocity at Contact` set against `Vertical Velocity at Take-off` as a ratio ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: As written: `v_contact / v_TO`.
+- **Calculation:** VALD describes it as `Vertical Velocity at Contact` set against `Vertical Velocity at Take-off` as a ratio ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: As written: `v_contact / v_TO`. The usual coefficient of restitution is the inverse, `|v_TO| / |v_contact|`. Check one export to see which one you have.
 - **Inputs:** Vertical Velocity at Contact, Vertical Velocity at Take-off.
 - **Units:** Unitless.
 - **Variants:** None published.
@@ -1264,7 +1264,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse while absorbing the landing.
 - **Window or phase:** Eccentric phase: drop landing (force above 20 N) to zero velocity ([Glossary V2.0 p.10](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The metric's definition names this window ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD says it is the net impulse over the Eccentric Phase ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_DL to t_ZV] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD says it is the net impulse over the Eccentric Phase ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_DL to t_ZV] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** Asymmetry variant listed as commonly used ([User Guide p.36](https://support.vald.com/hc/en-au/article_attachments/31298911123353/VALD%20ForceDecks%20User%20Guide%20v2.pdf)).
@@ -1278,7 +1278,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse while pushing up.
 - **Window or phase:** Concentric phase: zero velocity (minimum displacement) to take-off ([Glossary V2.0 p.10](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). The metric's definition names this window ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD defines it as the net impulse over the Concentric Phase ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_ZV to t_TO] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD defines it as the net impulse over the Concentric Phase ([Glossary V2.0 p.11](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_ZV to t_TO] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** Asymmetry variant listed as commonly used ([User Guide p.36](https://support.vald.com/hc/en-au/article_attachments/31298911123353/VALD%20ForceDecks%20User%20Guide%20v2.pdf)).
@@ -1586,7 +1586,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse over the rep from drop landing on.
 - **Window or phase:** Drop landing ([Glossary V2.0 p.10](https://support.vald.com/hc/en-au/article_attachments/31552911571353)) to the end of the repetition. The metric's definition names this window ([Glossary V2.0 p.12](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD describes it as the net impulse across the whole repetition, running from Drop Landing until the repetition finishes ([Glossary V2.0 p.12](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_DL to end of rep] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD describes it as the net impulse across the whole repetition, running from Drop Landing until the repetition finishes ([Glossary V2.0 p.12](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_DL to end of rep] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** None published.
@@ -1600,7 +1600,7 @@ This metric has these fields:
 
 - **What it measures:** Net impulse across the contact.
 - **Window or phase:** Drop landing and take-off phases combined. The metric's definition names this window ([Glossary V2.0 p.12](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
-- **Calculation:** VALD says it is the net impulse over the Drop Landing phase and the Take-off phase together ([Glossary V2.0 p.12](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_DL to t_TO] max(F - BW, 0) dt`, the area above body weight only. This restates the glossary net impulse definition, area under the force curve "only above body weight" ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)).
+- **Calculation:** VALD says it is the net impulse over the Drop Landing phase and the Take-off phase together ([Glossary V2.0 p.12](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). Restatement: `∫[t_DL to t_TO] (F - BW) dt`. The glossary defines net impulse as the area under the force curve above body weight ([Glossary V2.0 p.3](https://support.vald.com/hc/en-au/article_attachments/31552911571353)). It uses the words "only above body weight" for positive impulse, not net impulse. VALD does not publish whether net impulse subtracts the parts where force is below body weight. If it leaves them out, the number is larger and does not equal body mass × change in velocity.
 - **Inputs:** Total vertical force, body weight, and the phase events.
 - **Units:** N s.
 - **Variants:** None published.
